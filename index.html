@@ -342,6 +342,8 @@
     gamesByDate: {},
     teamRawCache: {},
     gameSummary: {},
+    prevSummaryCache: {},
+    prevLoading: {},
     fallbackMap: {},
     fallbackDateGroups: {},
     remoteBacktest: [],
@@ -432,7 +434,6 @@
     return String(name).slice(0, 6);
   }
 
-  // ===== 自動備援讀取 JSON（先讀 GitHub Pages，404 自動改抓 GitHub 原始檔） =====
   function getRepoCandidates(relPath) {
     const ts = Date.now();
     const urls = [`./${relPath}?t=${ts}`];
@@ -459,17 +460,11 @@
       const tag = i === 0 ? "Pages" : (url.includes("/master/") ? "GitHub(master)" : "GitHub(main)");
       try {
         const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) {
-          errs.push(`${tag}:${res.status}`);
-          continue;
-        }
+        if (!res.ok) { errs.push(`${tag}:${res.status}`); continue; }
         const txt = await res.text();
         let data;
-        try {
-          data = JSON.parse(txt);
-        } catch {
-          data = JSON.parse(txt.replace(/:\s*(?:NaN|-?Infinity)(?=\s*[,}\]])/g, ": null"));
-        }
+        try { data = JSON.parse(txt); }
+        catch { data = JSON.parse(txt.replace(/:\s*(?:NaN|-?Infinity)(?=\s*[,}\]])/g, ": null")); }
         return { ok: true, data, source: tag, errs };
       } catch {
         errs.push(`${tag}:無法連線`);
@@ -913,6 +908,75 @@
     } catch { return null; }
   }
 
+  // 解析 ESPN summary 的先發名單（動態依 labels 找欄位，避免得分與投籃錯位）
+  function extractStartersFromSummary(sumData, teamId) {
+    const bp = sumData?.boxscore?.players || [];
+    const blk = bp.find(x => String(x.team?.id) === String(teamId));
+    if (!blk) return [];
+    const statGrp = blk.statistics?.[0];
+    if (!statGrp) return [];
+    const labels = (statGrp.labels || []).map(x => String(x).toUpperCase());
+    const minIdx = labels.indexOf("MIN");
+    const ptsIdx = labels.indexOf("PTS");
+    const rebIdx = labels.indexOf("REB");
+    const astIdx = labels.indexOf("AST");
+    return (statGrp.athletes || [])
+      .filter(a => a.starter)
+      .map(a => {
+        const stats = a.stats || [];
+        return {
+          name: a.athlete?.displayName || "",
+          pos: a.athlete?.position?.abbreviation || "",
+          min: minIdx >= 0 ? (stats[minIdx] ?? "") : "",
+          pts: ptsIdx >= 0 ? (stats[ptsIdx] ?? "") : "",
+          reb: rebIdx >= 0 ? (stats[rebIdx] ?? "") : "",
+          ast: astIdx >= 0 ? (stats[astIdx] ?? "") : ""
+        };
+      })
+      .filter(x => x.name);
+  }
+
+  // 賽前若本場尚未公布先發，自動抓兩隊上一場已完賽的 summary 取參考先發
+  async function ensurePrevStartersForGame(g) {
+    if (!g) return;
+    const sum = state.gameSummary[g.id]?.data;
+    const hasCurrHome = extractStartersFromSummary(sum, g.home.id).length > 0;
+    const hasCurrAway = extractStartersFromSummary(sum, g.away.id).length > 0;
+    if (hasCurrHome && hasCurrAway) return;
+
+    let needRender = false;
+    if (!state.teamRawCache[g.home.id] || !state.teamRawCache[g.away.id]) {
+      await Promise.allSettled([fetchTeamSchedule(g.home.id), fetchTeamSchedule(g.away.id)]);
+      needRender = true;
+    }
+    const hSt = computeTeamStats(g.home.id, g.etDateKey);
+    const aSt = computeTeamStats(g.away.id, g.etDateKey);
+    const lastHome = hSt?.allGames?.[hSt.allGames.length - 1];
+    const lastAway = aSt?.allGames?.[aSt.allGames.length - 1];
+    const tasks = [];
+    for (const lg of [lastHome, lastAway]) {
+      if (lg?.id && state.prevSummaryCache[lg.id] === undefined && !state.prevLoading[lg.id]) {
+        state.prevLoading[lg.id] = true;
+        tasks.push((async () => {
+          try {
+            const res = await fetch(`${ESPN_BASE}/summary?event=${lg.id}`, { cache: "no-store" });
+            state.prevSummaryCache[lg.id] = res.ok ? await res.json() : null;
+          } catch {
+            state.prevSummaryCache[lg.id] = null;
+          } finally {
+            delete state.prevLoading[lg.id];
+            needRender = true;
+          }
+        })());
+      }
+    }
+    if (tasks.length) {
+      if (state.view === "detail" && state.activeGameId === g.id && state.activeTab === "players") render();
+      await Promise.allSettled(tasks);
+    }
+    if (needRender && state.view === "detail" && state.activeGameId === g.id) render();
+  }
+
   function findGameById(id) {
     for (const list of Object.values(state.gamesByDate)) {
       const found = list.find(x => x.id === id);
@@ -939,6 +1003,7 @@
       const pa = parseNum(opp.score?.value ?? opp.score);
       if (pf === null || pa === null) continue;
       completed.push({
+        id: String(ev.id || ""),
         etDate: et.dateKey, twMmdd: getTzParts(ev.date, TW_TZ).mmdd,
         isHome: me.homeAway === "home",
         oppAbbr: opp.team?.abbreviation || "", oppZh: teamZh(opp.team?.abbreviation),
@@ -1351,7 +1416,15 @@
         `<button class="tab ${state.activeTab===k?"active":""}" data-tab="${k}">${lbl}</button>`
       ).join("");
       tabbar.querySelectorAll(".tab").forEach(btn => {
-        btn.onclick = () => { state.activeTab = btn.dataset.tab; render(); window.scrollTo(0,0); };
+        btn.onclick = () => {
+          state.activeTab = btn.dataset.tab;
+          render();
+          window.scrollTo(0,0);
+          if (state.activeTab === "players") {
+            const curG = findGameById(state.activeGameId);
+            if (curG) ensurePrevStartersForGame(curG);
+          }
+        };
       });
       document.getElementById("btnBack").onclick = () => { state.view = "list"; render(); scheduleRefresh(); };
       document.getElementById("btnEditTop").onclick = () => openManualModal(state.activeGameId);
@@ -1406,6 +1479,10 @@
         loadFallbackJson(), loadRemoteBacktest(), fetchGamesForDate(state.selectedDate),
         state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
       ]);
+      if (state.view === "detail" && state.activeGameId) {
+        const curG = findGameById(state.activeGameId);
+        if (curG) await ensurePrevStartersForGame(curG);
+      }
       render(); toast("已重新整理");
     };
   }
@@ -1526,7 +1603,10 @@
         state.activeGameId = c.dataset.gid; state.view = "detail"; state.activeTab = "live";
         render(); window.scrollTo(0,0);
         await fetchGameSummary(state.activeGameId);
-        render(); scheduleRefresh();
+        render();
+        const curG = findGameById(state.activeGameId);
+        if (curG) ensurePrevStartersForGame(curG);
+        scheduleRefresh();
       };
     });
   }
@@ -1713,22 +1793,87 @@
   }
 
   function renderTabPlayers(g, ana, sum) {
+    const findInj = (list, name) => {
+      const target = String(name || "").trim().toLowerCase();
+      return (list || []).find(p => String(p.name || "").trim().toLowerCase() === target);
+    };
+
+    const renderStarterCard = (teamLabel, teamId, injList, teamSt) => {
+      const curr = extractStartersFromSummary(sum, teamId);
+      let list = curr;
+      let title = `${teamLabel} 本場先發（${curr.length}）`;
+      let subNote = g.state === "pre" && curr.length ? "※ 官方已更新本場先發" : "";
+      let isFallbackPrev = false;
+      let loading = false;
+
+      if (!list.length) {
+        isFallbackPrev = true;
+        if (!teamSt && !state.teamRawCache[teamId]) {
+          loading = true;
+          title = `${teamLabel} 參考先發`;
+        } else {
+          const lastG = teamSt?.allGames?.[teamSt.allGames.length - 1];
+          if (lastG?.id) {
+            if (state.prevLoading[lastG.id] || state.prevSummaryCache[lastG.id] === undefined) {
+              loading = true;
+              title = `${teamLabel} 參考先發`;
+            } else if (state.prevSummaryCache[lastG.id]) {
+              list = extractStartersFromSummary(state.prevSummaryCache[lastG.id], teamId);
+              title = `${teamLabel} 參考先發（${lastG.twMmdd} 對${lastG.oppZh}）`;
+              subNote = "※ NBA 通常在開打前約 30 分鐘才提交正式先發；此處先列上一場先發並比對本場傷兵供參考。";
+            }
+          }
+        }
+      }
+      if (!list.length && !loading) {
+        const fbKey = teamId === g.home.id ? "home" : "away";
+        const fbList = state.fallbackMap[g.id]?.starters?.[fbKey] || [];
+        if (fbList.length) {
+          list = fbList;
+          title = `${teamLabel} 參考先發（底表）`;
+        }
+      }
+
+      if (loading) {
+        return `<div class="card"><div class="card-hd"><span>${esc(title)}</span></div><div class="muted-note">正在讀取上一場先發名單…</div></div>`;
+      }
+      if (!list.length) {
+        return `<div class="card"><div class="card-hd"><span>${esc(teamLabel)} 先發名單</span></div><div class="muted-note">目前尚未取得本場或上一場先發資料，可於開打前約 30 分鐘再按「立即更新」。</div></div>`;
+      }
+
+      const rows = list.map(a => {
+        const inj = findInj(injList, a.name);
+        const injBadge = inj
+          ? `<span class="badge ${inj.statusEn==="Out"||inj.statusEn==="Doubtful"?"b-red":(inj.statusEn==="Questionable"||inj.statusEn==="Day-To-Day"?"b-amber":"b-slate")}">${esc(inj.statusZh)}</span>`
+          : (isFallbackPrev ? `<span class="badge b-green">暫無傷情</span>` : "");
+        const parts = [];
+        if (a.min) parts.push(`${isFallbackPrev ? "上戰 " : ""}${a.min}分`);
+        if (a.pts !== "" && a.pts !== undefined) parts.push(`得分 ${a.pts}`);
+        if (a.reb !== "" && a.reb !== undefined) parts.push(`板 ${a.reb}`);
+        if (a.ast !== "" && a.ast !== undefined) parts.push(`助 ${a.ast}`);
+        return `
+          <div class="player-row">
+            <div>
+              <div class="p-name">${esc(a.name)} <span style="font-size:11px;color:var(--muted);">${esc(a.pos)}</span></div>
+              <div class="p-sub">${esc(parts.join(" · ") || (isFallbackPrev ? "上一場先發" : "本場先發"))}</div>
+            </div>
+            ${injBadge}
+          </div>`;
+      }).join("");
+
+      return `<div class="card"><div class="card-hd"><span>${esc(title)}</span></div>${rows}${subNote ? `<div class="muted-note">${esc(subNote)}</div>` : ""}</div>`;
+    };
+
     const renderInjBlock = (label, list) => `
       <div class="card">
         <div class="card-hd"><span>${esc(label)} 傷兵名單（${list.length}）</span></div>
         ${list.length ? list.map(p => `<div class="player-row"><div><div class="p-name">${esc(p.name)} <span style="font-size:11px;color:var(--muted);">${esc(p.pos)}</span></div><div class="p-sub">${esc(p.detail || "無詳細說明")}${p.ret ? ` · 預計 ${esc(p.ret)}` : ""}</div></div><span class="badge ${p.statusEn==="Out"?"b-red":(p.statusEn==="Questionable"||p.statusEn==="Day-To-Day"?"b-amber":"b-slate")}">${esc(p.statusZh)}</span></div>`).join("") : `<div class="muted-note">目前名單無傷兵</div>`}
       </div>`;
-    let startersHtml = "";
-    const bp = sum?.boxscore?.players || [];
-    if (bp.length) {
-      startersHtml = bp.map(blk => {
-        const zh = teamZh(blk.team?.abbreviation, blk.team?.displayName);
-        const ath = (blk.statistics?.[0]?.athletes || []).filter(a => a.starter);
-        if (!ath.length) return "";
-        return `<div class="card"><div class="card-hd"><span>${esc(zh)} 先發/參考先發</span></div>${ath.map(a => `<div class="player-row"><div class="p-name">${esc(a.athlete?.displayName || "")} <span style="font-size:11px;color:var(--muted);">${esc(a.athlete?.position?.abbreviation || "")}</span></div><div class="p-sub">${esc((a.stats || [])[0] ? `時間 ${(a.stats||[])[0]} · 得分 ${(a.stats||[])[1]||"-"}` : "")}</div></div>`).join("")}</div>`;
-      }).join("");
-    }
-    return renderInjBlock(g.home.zh, ana.inj.home) + renderInjBlock(g.away.zh, ana.inj.away) + startersHtml;
+
+    return renderStarterCard(`${g.home.zh}(主)`, g.home.id, ana.inj.home, ana.hSt)
+      + renderStarterCard(`${g.away.zh}(客)`, g.away.id, ana.inj.away, ana.aSt)
+      + renderInjBlock(`${g.home.zh}(主)`, ana.inj.home)
+      + renderInjBlock(`${g.away.zh}(客)`, ana.inj.away);
   }
 
   function renderTabLog(g, sum) {
