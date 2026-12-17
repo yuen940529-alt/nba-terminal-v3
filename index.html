@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>NBA 即時看盤終端 v3</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --header-bg: #111315;
+      --header-text: #ffffff;
+      --tab-bg: #111315;
+      --tab-accent: #f59e0b;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --link: #2563eb;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --blue-bg: #eff6ff;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* List View Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      color: var(--header-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      padding: 0 8px;
+    }
+
+    .top-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .top-btn:active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .date-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .date-label-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .date-label-wrap:active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .date-picker-hidden {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #1f2937;
+      color: #d1d5db;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: #9ca3af;
+      vertical-align: middle;
+    }
+
+    .status-dot.live { background: #22c55e; }
+    .status-dot.warn { background: #f59e0b; }
+    .status-dot.err { background: #ef4444; }
+
+    .strip-refresh {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Schedule List */
+    .games-list {
+      background: var(--surface);
+      min-height: calc(100vh - 90px);
+    }
+
+    .game-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 78px 66px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      min-height: 86px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .game-row:active {
+      background: #f9fafb;
+    }
+
+    .game-state-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 14px;
+      padding-left: 4px;
+    }
+
+    .state-arrow {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .state-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 4px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .state-pill.in {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .state-pill.post {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .game-teams-col {
+      padding: 10px 8px 10px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .team-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .team-line .t-name-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .team-line .t-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-line .t-spread {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .team-line .t-score {
+      font-size: 19px;
+      font-weight: 700;
+      min-width: 30px;
+      text-align: right;
+    }
+
+    .team-line.winner .t-name,
+    .team-line.winner .t-score {
+      color: var(--green);
+    }
+
+    .game-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px 10px 8px 0;
+      text-align: right;
+      gap: 4px;
+    }
+
+    .meta-time {
+      font-size: 15px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .meta-time.live {
+      color: var(--red);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .meta-ou {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .move-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .manual-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--link);
+      background: var(--blue-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .game-data-col {
+      height: 100%;
+      border-left: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1f2937;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Detail View */
+    .detail-view {
+      min-height: 100vh;
+      background: var(--surface);
+      padding-bottom: calc(74px + var(--safe-bottom));
+    }
+
+    .detail-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      padding: 0 6px;
+    }
+
+    .detail-header .dh-title {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 4px;
+    }
+
+    .detail-header .dh-title .green-lead {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .detail-header .dh-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .detail-poll-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Tab 1: Live */
+    .matchup-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 14px 4px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .matchup-banner .side-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 4px;
+    }
+
+    .score-hero {
+      display: grid;
+      grid-template-columns: 1fr 110px 1fr;
+      align-items: center;
+      padding: 16px 14px 10px;
+      text-align: center;
+    }
+
+    .score-hero .big-score {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    .score-hero .big-score.lead {
+      color: var(--text);
+    }
+
+    .score-hero .big-score.trail {
+      color: #4b5563;
+    }
+
+    .score-hero .center-clock {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2937;
+      line-height: 1.35;
+    }
+
+    .score-hero .center-clock.live {
+      color: var(--red);
+    }
+
+    .last-play-bar {
+      text-align: center;
+      font-size: 13px;
+      color: #374151;
+      padding: 4px 16px 12px;
+      min-height: 26px;
+    }
+
+    /* Quarter Table */
+    .q-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .q-table th {
+      font-weight: 500;
+      color: #6b7280;
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--line);
+      background: #fafafa;
+      font-size: 12px;
+    }
+
+    .q-table td {
+      text-align: center;
+      padding: 9px 4px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .q-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .q-table td.team-cell {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      width: 78px;
+    }
+
+    .q-table td.total-cell {
+      font-weight: 700;
+      border-left: 1px solid var(--line);
+      width: 44px;
+    }
+
+    .q-table td.combined-cell {
+      font-weight: 700;
+      border-left: 1px solid var(--line);
+      width: 46px;
+      vertical-align: middle;
+    }
+
+    .q-table td.diff-cell {
+      font-size: 12px;
+      font-weight: 600;
+      border-left: 1px solid var(--line);
+      width: 58px;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+
+    /* Odds Card */
+    .odds-card {
+      margin: 12px 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .odds-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .odds-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .odds-toggle-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      color: #374151;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .odds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .odds-box {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .odds-box .ob-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .odds-box .ob-main {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .odds-box .ob-sub {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .odds-cover-line {
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef2ff;
+      color: #1e3a8a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .odds-cover-line.cover-good {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .odds-cover-line.cover-bad {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .odds-note {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .manual-odds-form {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #d1d5db;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .manual-odds-form label {
+      display: block;
+      font-size: 11px;
+      color: #4b5563;
+      margin-bottom: 3px;
+    }
+
+    .manual-odds-form input {
+      width: 100%;
+      height: 36px;
+      padding: 0 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .manual-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 36px;
+      border: none;
+      border-radius: 6px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      height: 36px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Team Stats Comparison */
+    .stats-head-row {
+      display: grid;
+      grid-template-columns: 1fr 96px 1fr;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 14px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 92px 1fr;
+      align-items: center;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    .stat-left {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 8px;
+      padding-right: 10px;
+    }
+
+    .stat-right {
+      display: flex;
+      justify-content: flex-start;
+      align-items: baseline;
+      gap: 8px;
+      padding-left: 10px;
+    }
+
+    .stat-label {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .stat-fraction {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .stat-main {
+      font-size: 16px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .stat-main.better {
+      color: #111827;
+      font-weight: 700;
+    }
+
+    /* Tab 2: Data Comparison */
+    .section-title-center {
+      text-align: center;
+      font-size: 16px;
+      color: #6b7280;
+      padding: 16px 0 8px;
+      font-weight: 500;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: -4px;
+      padding-bottom: 10px;
+    }
+
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 1fr 104px 1fr;
+      align-items: center;
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .cmp-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .cmp-label {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.3;
+    }
+
+    .cmp-link {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background: transparent;
+      border: none;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-family: inherit;
+    }
+
+    .query-btn-wrap {
+      padding: 22px 24px 12px;
+    }
+
+    .query-btn {
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+      color: #374151;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Tab 3: Players (Injuries & Starters) */
+    .split-list-row {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      padding: 12px 12px;
+      gap: 0 12px;
+      align-items: start;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .split-divider {
+      background: var(--line);
+      width: 1px;
+      height: 100%;
+      min-height: 42px;
+    }
+
+    .player-cell-away {
+      text-align: right;
+    }
+
+    .player-cell-home {
+      text-align: left;
+    }
+
+    .p-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .p-meta {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .p-detail {
+      font-size: 12px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .p-warn {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .p-warn.out {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .p-pts {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 3px;
+    }
+
+    .section-divider {
+      height: 8px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    /* Tab 4: History / Logs */
+    .log-card {
+      margin: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .log-card-title {
+      padding: 10px 12px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .log-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 13px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+    }
+
+    .log-item-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .log-item-body {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .log-item-sub {
+      color: #6b7280;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--tab-bg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: var(--safe-bottom);
+      height: calc(52px + var(--safe-bottom));
+    }
+
+    .bnav-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+    }
+
+    .bnav-btn.active {
+      color: var(--tab-accent);
+      font-weight: 700;
+    }
+
+    .bnav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 3px;
+      background: var(--tab-accent);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      background: #ffffff;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f3f4f6;
+      color: #374151;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 8px 14px 18px;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
+    }
+
+    .history-table th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      background: #fafafa;
+      position: sticky;
+      top: 0;
+    }
+
+    .res-w { color: var(--green); font-weight: 700; }
+    .res-l { color: var(--red); font-weight: 700; }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toggle-switch {
+      appearance: none;
+      width: 44px;
+      height: 26px;
+      background: #d1d5db;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: transform 0.15s ease;
+    }
+
+    .toggle-switch:checked {
+      background: var(--green);
+    }
+
+    .toggle-switch:checked::after {
+      transform: translateX(18px);
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        max-width: 520px;
+        margin: 0 auto;
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+        min-height: 100vh;
+        background: var(--surface);
+      }
+
+      .bottom-nav {
+        max-width: 520px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LIST VIEW -->
+    <section id="listView">
+      <header class="top-bar">
+        <button class="top-btn" id="prevDateBtn" aria-label="前一天">‹</button>
+        <div class="date-switcher">
+          <div class="date-label-wrap">
+            <span id="dateLabel">載入中...</span>
+            <span aria-hidden="true">📅</span>
+            <input type="date" id="datePicker" class="date-picker-hidden" aria-label="選擇日期" />
+          </div>
+        </div>
+        <button class="top-btn" id="nextDateBtn" aria-label="後一天">›</button>
+        <button class="top-btn" id="menuBtn" aria-label="設定選單">≡</button>
+      </header>
+
+      <div class="status-strip">
+        <div>
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">初始化資料中...</span>
+        </div>
+        <button class="strip-refresh" id="listRefreshBtn">立即更新</button>
+      </div>
+
+      <main class="games-list" id="gamesList"></main>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="detailView" class="hidden">
+      <header class="detail-header">
+        <button class="top-btn" id="backToListBtn" aria-label="返回賽程">←</button>
+        <div class="dh-title" id="detailHeaderTitle"></div>
+        <button class="top-btn" id="detailRefreshBtn" aria-label="刷新本場">↻</button>
+      </header>
+
+      <div class="detail-poll-bar">
+        <span id="detailSyncText">等待更新...</span>
+        <span id="detailAutoText">自動更新開啟</span>
+      </div>
+
+      <div id="tabContent"></div>
+
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="bnav-btn active" data-tab="live">實況</button>
+        <button class="bnav-btn" data-tab="data">數據</button>
+        <button class="bnav-btn" data-tab="players">球員</button>
+        <button class="bnav-btn" data-tab="logs">紀錄</button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <span id="modalTitle"></span>
+        <button class="modal-close" id="modalCloseBtn" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+     * 設定區（未來升級 B 方案時，只要把付費代理網址填進這裡）
+     * ============================================================ */
+    const CONFIG = {
+      STATIC_JSON_URL: "./data/latest_games.json",
+      ESPN_SCOREBOARD_URL: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      ESPN_SUMMARY_URL: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary",
+      // 未來 B 方案：填入你的 Cloudflare Worker 網址（例如 https://your-worker.workers.dev/nba-odds）
+      // 回傳格式建議為：{ updated_at, games: [{ tw_date, home_abbr, away_abbr, home_spread, away_spread, over_under, provider }] }
+      EXTERNAL_ODDS_API_URL: "",
+      LIVE_POLL_MS: 20000,   // 有進行中賽事：每 20 秒抓一次
+      PRE_POLL_MS: 60000,    // 僅未開打賽事：每 60 秒抓一次（追蹤賽前盤口異動）
+      FETCH_TIMEOUT_MS: 10000,
+      MAX_LOCAL_ODDS_HIST: 30,
+      STORAGE_AUTO_KEY: "nba_terminal_v3_auto_refresh",
+      STORAGE_MANUAL_ODDS_KEY: "nba_terminal_v3_manual_odds",
+      STORAGE_ODDS_HIST_KEY: "nba_terminal_v3_odds_hist",
+    };
+
+    const WEEKDAY_ZH = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+
+    const TEAM_ZH = {
+      ATL: "老鷹", BOS: "塞爾提克", BKN: "籃網", CHA: "黃蜂",
+      CHI: "公牛", CLE: "騎士", DAL: "獨行俠", DEN: "金塊",
+      DET: "活塞", GSW: "勇士", GS: "勇士", HOU: "火箭",
+      IND: "溜馬", LAC: "快艇", LAL: "湖人", MEM: "灰熊",
+      MIA: "熱火", MIL: "公鹿", MIN: "灰狼", NOP: "鵜鶘",
+      NO: "鵜鶘", NYK: "尼克", NY: "尼克", OKC: "雷霆",
+      ORL: "魔術", PHI: "76人", PHX: "太陽", POR: "拓荒者",
+      SAC: "國王", SAS: "馬刺", SA: "馬刺", TOR: "暴龍",
+      UTA: "爵士", UTAH: "爵士", WAS: "巫師", WSH: "巫師",
+    };
+
+    const POSITION_ZH = {
+      PG: "後", SG: "後", G: "後",
+      SF: "前", PF: "前", F: "前",
+      C: "中",
+      "G-F": "後/前", "F-G": "後/前",
+      "F-C": "前/中", "C-F": "前/中",
+    };
+
+    const INJURY_STATUS_ZH = {
+      out: "缺陣",
+      doubtful: "高機率缺陣",
+      questionable: "出戰成疑",
+      "day-to-day": "賽前決定是否上場",
+      probable: "大概率出戰",
+      suspension: "禁賽",
+    };
+
+    const INJURY_PART_ZH = [
+      ["achilles", "阿基里斯腱"], ["hamstring", "腿筋"], ["quadricep", "大腿"],
+      ["quad", "大腿"], ["thigh", "大腿"], ["concussion", "腦震盪"],
+      ["shoulder", "肩傷"], ["ankle", "腳踝"], ["knee", "膝部"],
+      ["calf", "小腿"], ["groin", "鼠蹊部"], ["wrist", "手腕"],
+      ["elbow", "手肘"], ["finger", "手指"], ["thumb", "手指"],
+      ["hand", "手部"], ["foot", "腳傷"], ["toe", "腳趾"],
+      ["hip", "臀部"], ["back", "背部"], ["neck", "頸部"],
+      ["rib", "肋骨"], ["chest", "胸部"], ["abdom", "腹部"],
+      ["leg", "腿傷"], ["illness", "生病"], ["flu", "生病"],
+      ["sick", "生病"], ["personal", "個人因素"], ["rest", "輪休"],
+    ];
+
+    const state = {
+      selectedDate: "",
+      todayTw: "",
+      staticUpdatedAt: "",
+      lastLiveSyncAt: "",
+      lastSourceMode: "init", // init | live | static | error
+      autoRefresh: loadBool(CONFIG.STORAGE_AUTO_KEY, true),
+      gamesById: {},
+      teamsById: {},
+      playsByGameId: {},
+      activeGameId: null,
+      activeTab: "live",
+      manualOddsMap: loadJson(CONFIG.STORAGE_MANUAL_ODDS_KEY, {}),
+      localOddsHist: loadJson(CONFIG.STORAGE_ODDS_HIST_KEY, {}),
+      manualFormOpen: false,
+      pollTimer: null,
+      isFetching: false,
+    };
+
+    /* ======================== 工具函式 ======================== */
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function loadBool(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        return raw === "1";
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveBool(key, val) {
+      try {
+        localStorage.setItem(key, val ? "1" : "0");
+      } catch {}
+    }
+
+    function toTwDateObj(input) {
+      const d = input instanceof Date ? input : new Date(input);
+      if (Number.isNaN(d.getTime())) return null;
+      return new Date(d.getTime() + 8 * 60 * 60 * 1000);
+    }
+
+    function formatYmdFromTw(twDate) {
+      const y = twDate.getUTCFullYear();
+      const m = String(twDate.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(twDate.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayTwYmd() {
+      return formatYmdFromTw(toTwDateObj(new Date()));
+    }
+
+    function shiftYmd(ymd, deltaDays) {
+      const [y, m, d] = ymd.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return formatYmdFromTw(dt);
+    }
+
+    function diffDaysYmd(a, b) {
+      const [ay, am, ad] = a.split("-").map(Number);
+      const [by, bm, bd] = b.split("-").map(Number);
+      const ms = Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd);
+      return Math.round(ms / 86400000);
+    }
+
+    function formatDateHeader(ymd) {
+      const [y, m, d] = ymd.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const wk = WEEKDAY_ZH[dt.getUTCDay()];
+      const md = `${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}`;
+      const diff = diffDaysYmd(ymd, state.todayTw);
+      if (diff === -1) return `昨日 ${md} ${wk}`;
+      if (diff === 0) return `今日 ${md} ${wk}`;
+      if (diff === 1) return `明日 ${md} ${wk}`;
+      return `${y}/${md} ${wk}`;
+    }
+
+    function formatTwTime(iso, withSec = false) {
+      if (!iso) return "";
+      const tw = toTwDateObj(iso);
+      if (!tw) return "";
+      const hh = String(tw.getUTCHours()).padStart(2, "0");
+      const mm = String(tw.getUTCMinutes()).padStart(2, "0");
+      if (!withSec) return `${hh}:${mm}`;
+      const ss = String(tw.getUTCSeconds()).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function formatTwMonthDayTime(iso) {
+      if (!iso) return "";
+      const tw = toTwDateObj(iso);
+      if (!tw) return "";
+      const mo = String(tw.getUTCMonth() + 1).padStart(2, "0");
+      const da = String(tw.getUTCDate()).padStart(2, "0");
+      const hh = String(tw.getUTCHours()).padStart(2, "0");
+      const mm = String(tw.getUTCMinutes()).padStart(2, "0");
+      return `${mo}/${da} ${hh}:${mm}`;
+    }
+
+    function toZh(abbr, fallback = "") {
+      return TEAM_ZH[String(abbr || "").toUpperCase()] || fallback;
+    }
+
+    function posToZh(abbr) {
+      const k = String(abbr || "").trim().toUpperCase();
+      return POSITION_ZH[k] || k;
+    }
+
+    function statusToZh(text) {
+      const k = String(text || "").trim().toLowerCase();
+      return INJURY_STATUS_ZH[k] || text || "未知";
+    }
+
+    function partToZh(text) {
+      const raw = String(text || "").trim();
+      if (!raw) return "";
+      const low = raw.toLowerCase();
+      for (const [eng, zh] of INJURY_PART_ZH) {
+        if (low.includes(eng)) return zh;
+      }
+      return raw;
+    }
+
+    function formatReturnDateLabel(dateStr) {
+      if (!dateStr) return "";
+      const s = String(dateStr).trim().slice(0, 10);
+      const parts = s.split("-");
+      if (parts.length === 3) return `${parts[1]}/${parts[2]}`;
+      return s;
+    }
+
+    function parseIntSafe(val) {
+      if (val === null || val === undefined || val === "") return null;
+      const n = Number(val);
+      return Number.isFinite(n) ? Math.trunc(n) : null;
+    }
+
+    function parseLineNum(val) {
+      if (val === null || val === undefined) return null;
+      if (typeof val === "number") return Number.isFinite(val) ? (val === 0 ? 0 : val) : null;
+      let s = String(val).trim().toUpperCase();
+      if (s === "" || s === "OFF" || s === "-") return null;
+      if (s === "PK" || s === "EVEN") return 0;
+      if ((s.startsWith("O") || s.startsWith("U")) && s.length > 1) s = s.slice(1).trim();
+      const n = Number(s);
+      if (!Number.isFinite(n)) return null;
+      return n === 0 ? 0 : n;
+    }
+
+    function formatLine(val, signed = false) {
+      const n = parseLineNum(val);
+      if (n === null) return "-";
+      if (n === 0 && signed) return "PK";
+      const txt = Number.isInteger(n) ? String(n) : n.toFixed(1);
+      if (signed && n > 0) return `+${txt}`;
+      return txt;
+    }
+
+    function formatAvgPair(a, b) {
+      const na = a === null || a === undefined ? null : Number(a);
+      const nb = b === null || b === undefined ? null : Number(b);
+      if (!Number.isFinite(na) || !Number.isFinite(nb)) return "-";
+      return `${Number.isInteger(na) ? na : na.toFixed(1)} / ${Number.isInteger(nb) ? nb : nb.toFixed(1)}`;
+    }
+
+    function parseMadeAtt(val) {
+      if (!val) return [null, null];
+      const parts = String(val).trim().replace("/", "-").split("-");
+      if (parts.length !== 2) return [null, null];
+      return [parseIntSafe(parts[0]), parseIntSafe(parts[1])];
+    }
+
+    function calcPct(made, att) {
+      if (made === null || att === null || att <= 0) return null;
+      return Math.round((made / att) * 100);
+    }
+
+    function linesDiffer(a, b) {
+      if (!a || !b) return false;
+      return (
+        parseLineNum(a.home_spread) !== parseLineNum(b.home_spread) ||
+        parseLineNum(a.away_spread) !== parseLineNum(b.away_spread) ||
+        parseLineNum(a.over_under) !== parseLineNum(b.over_under)
+      );
+    }
+
+    function matchSide(teamObj, game) {
+      const tid = String(teamObj?.id || "");
+      if (tid && game.home_id && tid === String(game.home_id)) return "home";
+      if (tid && game.away_id && tid === String(game.away_id)) return "away";
+      const zh = toZh(teamObj?.abbreviation, "");
+      if (zh && zh === toZh(game.home_abbr, "")) return "home";
+      if (zh && zh === toZh(game.away_abbr, "")) return "away";
+      return null;
+    }
+
+    function translatePlayText(text) {
+      if (!text) return "";
+      const s = String(text).trim();
+      if (/End of the 1st Quarter/i.test(s)) return "第1節結束";
+      if (/End of the 2nd Quarter/i.test(s)) return "上半場（第2節）結束";
+      if (/End of the 3rd Quarter/i.test(s)) return "第3節結束";
+      if (/End of the 4th Quarter/i.test(s)) return "第4節結束";
+      if (/End of Game/i.test(s)) return "比賽結束";
+      if (/full timeout/i.test(s)) return s.replace(/full timeout/i, "教練 60 秒暫停");
+      if (/timeout/i.test(s)) return s.replace(/timeout/i, "暫停");
+      if (/makes.*three point/i.test(s)) return s.replace(/makes\s+.*three point.*/i, "命中三分球");
+      if (/misses.*three point/i.test(s)) return s.replace(/misses\s+.*three point.*/i, "三分球不進");
+      if (/makes free throw/i.test(s)) return s.replace(/makes free throw/i, "罰球命中");
+      if (/misses free throw/i.test(s)) return s.replace(/misses free throw/i, "罰球不進");
+      if (/makes/i.test(s)) return s.replace(/makes/i, "命中");
+      if (/misses/i.test(s)) return s.replace(/misses/i, "投籃不進");
+      if (/defensive rebound/i.test(s)) return s.replace(/defensive rebound/i, "防守籃板");
+      if (/offensive rebound/i.test(s)) return s.replace(/offensive rebound/i, "進攻籃板");
+      if (/turnover/i.test(s)) return s.replace(/turnover/i, "失誤");
+      if (/personal foul/i.test(s)) return s.replace(/personal foul/i, "個人犯規");
+      if (/shooting foul/i.test(s)) return s.replace(/shooting foul/i, "投籃犯規");
+      if (/enters the game for/i.test(s)) return s.replace(/enters the game for/i, "替換上場（下場：");
+      return s;
+    }
+
+    function fetchWithTimeout(url, timeoutMs = CONFIG.FETCH_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { cache: "no-store", signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
+    /* ======================== 盤口解析與合併 ======================== */
+    function extractOddsSnapshotFromList(candidates, homeAbbr, awayAbbr) {
+      if (!Array.isArray(candidates) || candidates.length === 0) {
+        return { current: null, opening: null };
+      }
+      const raw = candidates.find(
+        (c) => c && (c.details || c.spread != null || c.overUnder != null || c.pointSpread || c.total)
+      ) || candidates[0];
+      if (!raw) return { current: null, opening: null };
+
+      const provider = String(raw.provider?.name || "").trim();
+      const details = String(raw.details || "").trim();
+      const ps = raw.pointSpread || {};
+      const homePs = ps.home || {};
+      const awayPs = ps.away || {};
+      const homeObj = raw.homeTeamOdds || {};
+      const awayObj = raw.awayTeamOdds || {};
+
+      let homeSpread = parseLineNum(homePs.close?.line);
+      let awaySpread = parseLineNum(awayPs.close?.line);
+      const openHomeSpread = parseLineNum(homePs.open?.line);
+      const openAwaySpread = parseLineNum(awayPs.open?.line);
+
+      if (homeSpread === null || awaySpread === null) {
+        const rawSpread = parseLineNum(raw.spread);
+        if (rawSpread !== null) {
+          const abs = Math.abs(rawSpread);
+          if (abs === 0) {
+            homeSpread = 0;
+            awaySpread = 0;
+          } else if (homeObj.favorite === true) {
+            homeSpread = -abs;
+            awaySpread = abs;
+          } else if (awayObj.favorite === true) {
+            homeSpread = abs;
+            awaySpread = -abs;
+          } else if (details) {
+            const token = details.split(/\s+/)[0].toUpperCase();
+            const favZh = toZh(token, "");
+            if (favZh && favZh === toZh(homeAbbr, "")) {
+              homeSpread = -abs;
+              awaySpread = abs;
+            } else if (favZh && favZh === toZh(awayAbbr, "")) {
+              homeSpread = abs;
+              awaySpread = -abs;
+            } else {
+              homeSpread = rawSpread;
+              awaySpread = -rawSpread;
+            }
+          } else {
+            homeSpread = rawSpread;
+            awaySpread = -rawSpread;
+          }
+        }
+      }
+
+      if (homeSpread === null && ["EVEN", "PK"].includes(details.toUpperCase())) {
+        homeSpread = 0;
+        awaySpread = 0;
+      }
+
+      const totalObj = raw.total || {};
+      let overUnder = parseLineNum(raw.overUnder);
+      if (overUnder === null) overUnder = parseLineNum(totalObj.over?.close?.line);
+      const openOverUnder = parseLineNum(totalObj.over?.open?.line);
+
+      const opening =
+        openHomeSpread !== null || openAwaySpread !== null || openOverUnder !== null
+          ? { provider, home_spread: openHomeSpread, away_spread: openAwaySpread, over_under: openOverUnder }
+          : null;
+
+      const isEmpty = homeSpread === null && awaySpread === null && overUnder === null && !details;
+      if (isEmpty) return { current: null, opening };
+
+      const current = {
+        provider,
+        details,
+        home_spread: homeSpread,
+        away_spread: awaySpread,
+        home_spread_odds: homePs.close?.odds ?? homeObj.spreadOdds ?? null,
+        away_spread_odds: awayPs.close?.odds ?? awayObj.spreadOdds ?? null,
+        over_under: overUnder,
+        over_odds: totalObj.over?.close?.odds ?? null,
+        under_odds: totalObj.under?.close?.odds ?? null,
+      };
+      return { current, opening };
+    }
+
+    function appendOddsHistory(gameId, existingHist, phase, snap, atIso) {
+      const merged = [];
+      const pushUnique = (item) => {
+        if (!item) return;
+        const hs = parseLineNum(item.home_spread);
+        const as = parseLineNum(item.away_spread);
+        const ou = parseLineNum(item.over_under);
+        if (hs === null && as === null && ou === null) return;
+        const last = merged[merged.length - 1];
+        if (
+          last &&
+          parseLineNum(last.home_spread) === hs &&
+          parseLineNum(last.away_spread) === as &&
+          parseLineNum(last.over_under) === ou
+        ) {
+          return;
+        }
+        merged.push({
+          at: item.at || atIso,
+          phase: item.phase || phase,
+          home_spread: hs,
+          away_spread: as,
+          over_under: ou,
+          provider: item.provider || "",
+        });
+      };
+
+      const all = [
+        ...(Array.isArray(existingHist) ? existingHist : []),
+        ...(Array.isArray(state.localOddsHist[gameId]) ? state.localOddsHist[gameId] : []),
+      ].sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")));
+
+      all.forEach(pushUnique);
+      if (snap) {
+        pushUnique({
+          at: atIso,
+          phase,
+          home_spread: snap.home_spread,
+          away_spread: snap.away_spread,
+          over_under: snap.over_under,
+          provider: snap.provider || "",
+        });
+      }
+
+      const trimmed = merged.slice(-CONFIG.MAX_LOCAL_ODDS_HIST);
+      state.localOddsHist[gameId] = trimmed;
+      saveJson(CONFIG.STORAGE_ODDS_HIST_KEY, state.localOddsHist);
+      return trimmed;
+    }
+
+    function mergeOddsState(gameId, prevOdds, currentSnap, apiOpening, phase, nowIso) {
+      const prev = prevOdds || {};
+      let opening = prev.opening || null;
+      if (!opening) {
+        if (apiOpening) opening = { ...apiOpening, recorded_at: nowIso };
+        else if (currentSnap) {
+          opening = {
+            provider: currentSnap.provider || "",
+            home_spread: currentSnap.home_spread,
+            away_spread: currentSnap.away_spread,
+            over_under: currentSnap.over_under,
+            recorded_at: nowIso,
+          };
+        }
+      }
+
+      const history = appendOddsHistory(gameId, prev.history, phase, currentSnap, nowIso);
+      const effectiveCurrent = currentSnap || prev.current || null;
+      let lastMovedAt = prev.last_moved_at || null;
+      if (currentSnap && prev.current && linesDiffer(prev.current, currentSnap)) {
+        lastMovedAt = nowIso;
+      } else if (!lastMovedAt && history.length > 0) {
+        lastMovedAt = history[history.length - 1].at;
+      }
+
+      let pregameClosing = prev.pregame_closing || null;
+      if (phase === "pre" && effectiveCurrent) {
+        pregameClosing = { ...effectiveCurrent, recorded_at: nowIso };
+      } else if (!pregameClosing && effectiveCurrent) {
+        pregameClosing = { ...effectiveCurrent, recorded_at: nowIso };
+      }
+
+      return {
+        opening,
+        current: effectiveCurrent,
+        pregame_closing: pregameClosing,
+        has_fresh_odds: Boolean(currentSnap),
+        changed_from_opening: linesDiffer(opening, effectiveCurrent),
+        last_moved_at: lastMovedAt,
+        history,
+      };
+    }
+
+    function getEffectiveOdds(game) {
+      const manual = state.manualOddsMap[game.id];
+      if (manual) {
+        const hs = parseLineNum(manual.homeSpread);
+        return {
+          source: "manual",
+          home_spread: hs,
+          away_spread: hs === null ? null : (hs === 0 ? 0 : -hs),
+          over_under: parseLineNum(manual.overUnder),
+          provider: "手動輸入",
+          updatedAt: manual.updatedAt || "",
+        };
+      }
+      const odds = game.odds || {};
+      const base = game.status_state === "pre"
+        ? (odds.current || odds.pregame_closing)
+        : (odds.pregame_closing || odds.current);
+      if (!base) return null;
+      return {
+        source: "api",
+        home_spread: parseLineNum(base.home_spread),
+        away_spread: parseLineNum(base.away_spread),
+        over_under: parseLineNum(base.over_under),
+        provider: base.provider || "",
+        updatedAt: base.recorded_at || odds.last_moved_at || "",
+      };
+    }
+
+    function evaluateCoverStatus(game) {
+      const eff = getEffectiveOdds(game);
+      if (!eff) return { label: "", className: "", spreadText: "", ouText: "" };
+      const hs = eff.home_spread;
+      const ou = eff.over_under;
+      const awayScore = parseIntSafe(game.away_score);
+      const homeScore = parseIntSafe(game.home_score);
+
+      let spreadText = "";
+      let ouText = "";
+      let shortLabel = "";
+      let className = "";
+
+      if (hs !== null && awayScore !== null && homeScore !== null && game.status_state !== "pre") {
+        const adj = (homeScore - awayScore) + hs;
+        const abs = Math.abs(hs);
+        if (adj > 0) {
+          const verb = hs < 0 ? `讓 ${formatLine(abs)}` : (hs > 0 ? `受讓 ${formatLine(abs)}` : "平手");
+          spreadText = `${game.home_team}${verb} 過盤（+${Number.isInteger(adj) ? adj : adj.toFixed(1)}）`;
+          shortLabel = `${game.home_team}${verb} 領先`;
+          className = "cover-good";
+        } else if (adj < 0) {
+          const as = -hs;
+          const verb = as < 0 ? `讓 ${formatLine(abs)}` : (as > 0 ? `受讓 ${formatLine(abs)}` : "平手");
+          spreadText = `${game.away_team}${verb} 過盤（${game.home_team}差 ${Number.isInteger(Math.abs(adj)) ? Math.abs(adj) : Math.abs(adj).toFixed(1)} 分）`;
+          shortLabel = `${game.away_team}${verb} 領先`;
+          className = "cover-bad";
+        } else {
+          spreadText = "讓分平盤（走盤）";
+          shortLabel = "平盤";
+        }
+      }
+
+      if (ou !== null && awayScore !== null && homeScore !== null && game.status_state !== "pre") {
+        const sum = awayScore + homeScore;
+        if (game.status_state === "post") {
+          if (sum > ou) ouText = `總分 ${sum}（大分 ${formatLine(ou)} 過）`;
+          else if (sum < ou) ouText = `總分 ${sum}（小分 ${formatLine(ou)} 過）`;
+          else ouText = `總分 ${sum}（大小平盤）`;
+        } else {
+          const rem = ou - sum;
+          ouText = rem > 0
+            ? `目前總分 ${sum}｜距大 ${formatLine(ou)} 差 ${Number.isInteger(rem) ? rem : rem.toFixed(1)}`
+            : `目前總分 ${sum}｜已超過大小分 ${formatLine(ou)}`;
+        }
+      }
+
+      return { label: shortLabel, className, spreadText, ouText };
+    }
+
+    /* ======================== ESPN 資料抓取與合併 ======================== */
+    function extractRecords(comp) {
+      const out = { overall: "", home: "", road: "" };
+      const list = comp?.records || comp?.record || [];
+      for (const r of list) {
+        const t = String(r.type || r.name || "").toLowerCase();
+        const s = r.summary || "";
+        if (t === "total" || t === "overall") out.overall = s;
+        else if (t === "home") out.home = s;
+        else if (t === "road" || t === "away") out.road = s;
+      }
+      return out;
+    }
+
+    function extractLinescores(comp) {
+      return (comp?.linescores || [])
+        .map((it) => parseIntSafe(it?.value ?? it?.displayValue))
+        .filter((v) => v !== null);
+    }
+
+    function upsertGameFromEvent(event, nowIso) {
+      const id = String(event?.id || "");
+      if (!id) return;
+      const dtTw = toTwDateObj(event.date);
+      if (!dtTw) return;
+      const twDate = formatYmdFromTw(dtTw);
+      const twTime = `${String(dtTw.getUTCHours()).padStart(2, "0")}:${String(dtTw.getUTCMinutes()).padStart(2, "0")}`;
+      const twWeekday = WEEKDAY_ZH[dtTw.getUTCDay()];
+
+      const comp = (event.competitions || [])[0] || {};
+      const competitors = comp.competitors || [];
+      const home = competitors.find((c) => c.homeAway === "home") || {};
+      const away = competitors.find((c) => c.homeAway === "away") || {};
+      const hTeam = home.team || {};
+      const aTeam = away.team || {};
+      const hAbbr = hTeam.abbreviation || "";
+      const aAbbr = aTeam.abbreviation || "";
+      const statusObj = comp.status || {};
+      const st = statusObj.type || {};
+      const phase = String(st.state || "pre").toLowerCase();
+
+      const prev = state.gamesById[id] || {};
+      const hRec = extractRecords(home);
+      const aRec = extractRecords(away);
+      const { current, opening } = extractOddsSnapshotFromList(comp.odds || [], hAbbr, aAbbr);
+
+      state.gamesById[id] = {
+        ...prev,
+        id,
+        date: event.date,
+        league: prev.league || "NBA",
+        tw_date: twDate,
+        tw_time: twTime,
+        tw_weekday: twWeekday,
+        status: st.description || prev.status || "",
+        status_state: phase,
+        status_detail: st.shortDetail || prev.status_detail || "",
+        period: parseIntSafe(statusObj.period) ?? prev.period ?? null,
+        clock: statusObj.displayClock || (phase === "in" ? prev.clock : "") || "",
+        away_id: String(aTeam.id || prev.away_id || ""),
+        home_id: String(hTeam.id || prev.home_id || ""),
+        away_abbr: aAbbr || prev.away_abbr || "",
+        home_abbr: hAbbr || prev.home_abbr || "",
+        away_team: toZh(aAbbr, prev.away_team || aTeam.displayName || "客隊"),
+        home_team: toZh(hAbbr, prev.home_team || hTeam.displayName || "主隊"),
+        away_score: away.score !== undefined && away.score !== "" ? String(away.score) : prev.away_score,
+        home_score: home.score !== undefined && home.score !== "" ? String(home.score) : prev.home_score,
+        away_linescores: extractLinescores(away).length ? extractLinescores(away) : (prev.away_linescores || []),
+        home_linescores: extractLinescores(home).length ? extractLinescores(home) : (prev.home_linescores || []),
+        away_records: {
+          overall: aRec.overall || prev.away_records?.overall || "",
+          home: aRec.home || prev.away_records?.home || "",
+          road: aRec.road || prev.away_records?.road || "",
+        },
+        home_records: {
+          overall: hRec.overall || prev.home_records?.overall || "",
+          home: hRec.home || prev.home_records?.home || "",
+          road: hRec.road || prev.home_records?.road || "",
+        },
+        odds: mergeOddsState(id, prev.odds, current, opening, phase, nowIso),
+      };
+    }
+
+    function mergeSummaryIntoGame(gameId, summary, nowIso) {
+      const game = state.gamesById[gameId];
+      if (!game || !summary) return;
+
+      const headerComp = summary.header?.competitions?.[0];
+      if (headerComp) {
+        const stObj = headerComp.status || {};
+        const stType = stObj.type || {};
+        if (stType.state) game.status_state = String(stType.state).toLowerCase();
+        if (stType.description) game.status = stType.description;
+        if (stType.shortDetail) game.status_detail = stType.shortDetail;
+        if (stObj.period != null) game.period = parseIntSafe(stObj.period);
+        if (stObj.displayClock != null) game.clock = stObj.displayClock;
+
+        const comps = headerComp.competitors || [];
+        const h = comps.find((c) => c.homeAway === "home");
+        const a = comps.find((c) => c.homeAway === "away");
+        if (h) {
+          if (h.score !== undefined && h.score !== "") game.home_score = String(h.score);
+          const ls = extractLinescores(h);
+          if (ls.length) game.home_linescores = ls;
+          const hr = extractRecords(h);
+          game.home_records = {
+            overall: hr.overall || game.home_records?.overall || "",
+            home: hr.home || game.home_records?.home || "",
+            road: hr.road || game.home_records?.road || "",
+          };
+        }
+        if (a) {
+          if (a.score !== undefined && a.score !== "") game.away_score = String(a.score);
+          const ls = extractLinescores(a);
+          if (ls.length) game.away_linescores = ls;
+          const ar = extractRecords(a);
+          game.away_records = {
+            overall: ar.overall || game.away_records?.overall || "",
+            home: ar.home || game.away_records?.home || "",
+            road: ar.road || game.away_records?.road || "",
+          };
+        }
+      }
+
+      // 盤口
+      const oddsCandidates = [
+        ...(Array.isArray(summary.pickcenter) ? summary.pickcenter : []),
+        ...(Array.isArray(headerComp?.odds) ? headerComp.odds : []),
+      ];
+      const { current, opening } = extractOddsSnapshotFromList(oddsCandidates, game.home_abbr, game.away_abbr);
+      game.odds = mergeOddsState(gameId, game.odds, current, opening, game.status_state || "pre", nowIso);
+
+      // 技術統計（兩分／三分／罰球、三項籃板、失誤次數、助攻）
+      const teamBoxes = summary.boxscore?.teams || [];
+      if (teamBoxes.length) {
+        const statsOut = { ...(game.team_stats || { home: null, away: null }) };
+        for (const entry of teamBoxes) {
+          const side = matchSide(entry.team, game);
+          if (!side) continue;
+          const map = {};
+          for (const s of entry.statistics || []) {
+            if (s.name) map[s.name] = s.displayValue;
+          }
+          const [fgM, fgA] = parseMadeAtt(map["fieldGoalsMade-fieldGoalsAttempted"]);
+          const [t3M, t3A] = parseMadeAtt(map["threePointFieldGoalsMade-threePointFieldGoalsAttempted"]);
+          const [ftM, ftA] = parseMadeAtt(map["freeThrowsMade-freeThrowsAttempted"]);
+          const t2M = fgM !== null && t3M !== null && fgM >= t3M ? fgM - t3M : null;
+          const t2A = fgA !== null && t3A !== null && fgA >= t3A ? fgA - t3A : null;
+
+          statsOut[side] = {
+            two_pt: t2M !== null && t2A !== null ? `${t2M}/${t2A}` : null,
+            two_pt_pct: calcPct(t2M, t2A),
+            three_pt: t3M !== null && t3A !== null ? `${t3M}/${t3A}` : null,
+            three_pt_pct: calcPct(t3M, t3A),
+            ft: ftM !== null && ftA !== null ? `${ftM}/${ftA}` : null,
+            ft_pct: calcPct(ftM, ftA),
+            rebounds: parseIntSafe(map.totalRebounds),
+            off_rebounds: parseIntSafe(map.offensiveRebounds),
+            def_rebounds: parseIntSafe(map.defensiveRebounds),
+            turnovers: parseIntSafe(map.turnovers),
+            assists: parseIntSafe(map.assists),
+          };
+        }
+        game.team_stats = statsOut;
+      }
+
+      // 傷兵名單
+      const injBlocks = summary.injuries || [];
+      if (injBlocks.length) {
+        const injOut = { home: [], away: [] };
+        let latest = game.injuries_updated_at || "";
+        for (const tEntry of injBlocks) {
+          const side = matchSide(tEntry.team, game);
+          if (!side) continue;
+          for (const inj of tEntry.injuries || []) {
+            const a = inj.athlete || {};
+            const d = inj.details || {};
+            const rawStatus = inj.status || "";
+            const posAbbr = a.position?.abbreviation || "";
+            const ret = d.returnDate || "";
+            const dt = inj.date || "";
+            if (dt && dt > latest) latest = dt;
+            injOut[side].push({
+              id: String(a.id || ""),
+              name: a.displayName || a.shortName || "",
+              short_name: a.shortName || a.displayName || "",
+              position: posAbbr,
+              position_zh: posToZh(posAbbr),
+              status: rawStatus,
+              status_zh: statusToZh(rawStatus),
+              detail: d.type || "",
+              detail_zh: partToZh(d.type || ""),
+              return_date: ret,
+              return_date_label: formatReturnDateLabel(ret),
+              updated_at: dt,
+            });
+          }
+        }
+        game.injuries = injOut;
+        if (latest) game.injuries_updated_at = latest;
+      }
+
+      // 正式先發（僅在抓滿 5 人時覆蓋，避免蓋掉上一場參考先發）
+      const pBlocks = summary.boxscore?.players || [];
+      if (pBlocks.length) {
+        const prevStarters = game.starters || {
+          confirmed: false,
+          home_source: "none",
+          away_source: "none",
+          home_ref_date: "",
+          away_ref_date: "",
+          home: [],
+          away: [],
+        };
+        const nextStarters = { ...prevStarters };
+        for (const pEntry of pBlocks) {
+          const side = matchSide(pEntry.team, game);
+          if (!side) continue;
+          const list = [];
+          const seen = new Set();
+          for (const sb of pEntry.statistics || []) {
+            const labels = (sb.names || sb.labels || []).map((x) => String(x).toUpperCase());
+            const ptsIdx = labels.indexOf("PTS");
+            for (const ae of sb.athletes || []) {
+              if (ae.starter !== true) continue;
+              const ath = ae.athlete || {};
+              const aid = String(ath.id || "");
+              const name = ath.displayName || ath.shortName || "";
+              const key = aid || name.toLowerCase();
+              if (!name || seen.has(key)) continue;
+              seen.add(key);
+              const pts = ptsIdx >= 0 && ae.stats?.[ptsIdx] != null ? parseIntSafe(ae.stats[ptsIdx]) : null;
+              const posAbbr = ath.position?.abbreviation || "";
+              list.push({
+                id: aid,
+                name,
+                short_name: ath.shortName || name,
+                position: posAbbr,
+                position_zh: posToZh(posAbbr),
+                ppg: null,
+                last_game_pts: pts,
+                injury_status_zh: "",
+              });
+            }
+          }
+          if (list.length >= 5) {
+            const sideInj = game.injuries?.[side] || [];
+            nextStarters[side] = list.map((p) => {
+              const hit = sideInj.find((i) => (p.id && i.id === p.id) || (i.name && i.name.toLowerCase() === p.name.toLowerCase()));
+              return { ...p, injury_status_zh: hit ? hit.status_zh : "" };
+            });
+            nextStarters[`${side}_source`] = "official";
+            nextStarters[`${side}_ref_date`] = game.tw_date;
+          }
+        }
+        nextStarters.confirmed = nextStarters.home_source === "official" && nextStarters.away_source === "official";
+        game.starters = nextStarters;
+      }
+
+      // 逐球實況紀錄
+      if (Array.isArray(summary.plays) && summary.plays.length) {
+        const mapped = summary.plays.slice(-50).map((pl) => ({
+          period: parseIntSafe(pl.period?.number),
+          clock: pl.clock?.displayValue || "",
+          text: pl.text || "",
+          side: matchSide(pl.team, game),
+        }));
+        state.playsByGameId[gameId] = mapped;
+        game.last_play = mapped[mapped.length - 1];
+      }
+    }
+
+    async function loadStaticBaseline() {
+      const resp = await fetchWithTimeout(`${CONFIG.STATIC_JSON_URL}?t=${Date.now()}`);
+      if (!resp.ok) throw new Error(`static ${resp.status}`);
+      const data = await resp.json();
+      state.staticUpdatedAt = data.updated_at || "";
+      if (data.teams && typeof data.teams === "object") {
+        state.teamsById = { ...state.teamsById, ...data.teams };
+      }
+      for (const g of data.games || []) {
+        const id = String(g.id || "");
+        if (!id) continue;
+        // 向下相容舊版 JSON（若尚未執行新版 build_games_json.py）
+        let twDate = g.tw_date;
+        let twTime = g.tw_time;
+        let twWeekday = g.tw_weekday;
+        if (!twDate && g.date) {
+          const dt = toTwDateObj(g.date);
+          if (dt) {
+            twDate = formatYmdFromTw(dt);
+            twTime = `${String(dt.getUTCHours()).padStart(2, "0")}:${String(dt.getUTCMinutes()).padStart(2, "0")}`;
+            twWeekday = WEEKDAY_ZH[dt.getUTCDay()];
+          }
+        }
+        const statusDesc = String(g.status || "").toLowerCase();
+        const inferredState = g.status_state || (
+          statusDesc.includes("final") ? "post" :
+          (statusDesc.includes("in progress") || statusDesc.includes("halftime") || statusDesc.includes("end of")) ? "in" :
+          "pre"
+        );
+        state.gamesById[id] = {
+          ...g,
+          id,
+          tw_date: twDate || state.todayTw,
+          tw_time: twTime || "",
+          tw_weekday: twWeekday || "",
+          status_state: inferredState,
+        };
+        if (g.odds?.history) {
+          appendOddsHistory(id, g.odds.history, inferredState, null, data.updated_at || new Date().toISOString());
+        }
+      }
+    }
+
+    async function fetchExternalOddsIfConfigured() {
+      if (!CONFIG.EXTERNAL_ODDS_API_URL) return;
+      try {
+        const resp = await fetchWithTimeout(`${CONFIG.EXTERNAL_ODDS_API_URL}?t=${Date.now()}`);
+        if (!resp.ok) return;
+        const ext = await resp.json();
+        const nowIso = ext.updated_at || new Date().toISOString();
+        for (const row of ext.games || []) {
+          const match = Object.values(state.gamesById).find(
+            (g) =>
+              g.tw_date === row.tw_date &&
+              toZh(g.home_abbr, g.home_team) === toZh(row.home_abbr, "") &&
+              toZh(g.away_abbr, g.away_team) === toZh(row.away_abbr, "")
+          );
+          if (!match) continue;
+          const hs = parseLineNum(row.home_spread);
+          const as = parseLineNum(row.away_spread ?? (hs === null ? null : -hs));
+          const ou = parseLineNum(row.over_under);
+          if (hs === null && ou === null) continue;
+          const snap = {
+            provider: row.provider || "外接滾球盤",
+            details: "",
+            home_spread: hs,
+            away_spread: as,
+            over_under: ou,
+          };
+          match.odds = mergeOddsState(match.id, match.odds, snap, null, match.status_state || "pre", nowIso);
+        }
+      } catch {
+        // 外接失敗時自動維持原本資料，不中斷畫面
+      }
+    }
+
+    async function refreshLiveScoreboardForDate(targetYmd) {
+      const prevYmd = shiftYmd(targetYmd, -1);
+      const qDates = [prevYmd.replace(/-/g, ""), targetYmd.replace(/-/g, "")];
+      const nowIso = new Date().toISOString();
+      let okCount = 0;
+
+      await Promise.all(
+        qDates.map(async (qd) => {
+          try {
+            const resp = await fetchWithTimeout(`${CONFIG.ESPN_SCOREBOARD_URL}?dates=${qd}&_=${Date.now()}`);
+            if (!resp.ok) return;
+            const data = await resp.json();
+            okCount += 1;
+            for (const ev of data.events || []) {
+              upsertGameFromEvent(ev, nowIso);
+            }
+          } catch {
+            // single date failed
+          }
+        })
+      );
+
+      await fetchExternalOddsIfConfigured();
+
+      if (okCount > 0) {
+        state.lastLiveSyncAt = nowIso;
+        state.lastSourceMode = "live";
+      } else {
+        state.lastSourceMode = state.staticUpdatedAt ? "static" : "error";
+      }
+    }
+
+    async function refreshGameSummary(gameId) {
+      const nowIso = new Date().toISOString();
+      try {
+        const resp = await fetchWithTimeout(`${CONFIG.ESPN_SUMMARY_URL}?event=${encodeURIComponent(gameId)}&_=${Date.now()}`);
+        if (!resp.ok) throw new Error(`summary ${resp.status}`);
+        const data = await resp.json();
+        mergeSummaryIntoGame(gameId, data, nowIso);
+        await fetchExternalOddsIfConfigured();
+        state.lastLiveSyncAt = nowIso;
+        state.lastSourceMode = "live";
+      } catch {
+        state.lastSourceMode = state.staticUpdatedAt ? "static" : "error";
+      }
+    }
+
+    function getGamesForSelectedDate() {
+      return Object.values(state.gamesById)
+        .filter((g) => g.tw_date === state.selectedDate)
+        .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    }
+
+    function computeNextPollInterval() {
+      if (!state.autoRefresh || document.hidden) return null;
+      if (state.activeGameId) {
+        const g = state.gamesById[state.activeGameId];
+        if (!g || g.status_state === "post") return null;
+        return g.status_state === "in" ? CONFIG.LIVE_POLL_MS : CONFIG.PRE_POLL_MS;
+      }
+      const list = getGamesForSelectedDate();
+      if (list.some((g) => g.status_state === "in")) return CONFIG.LIVE_POLL_MS;
+      if (list.some((g) => g.status_state === "pre")) return CONFIG.PRE_POLL_MS;
+      return null;
+    }
+
+    function scheduleNextPoll() {
+      if (state.pollTimer) {
+        clearTimeout(state.pollTimer);
+        state.pollTimer = null;
+      }
+      const ms = computeNextPollInterval();
+      updateStatusBars();
+      if (ms === null) return;
+      state.pollTimer = setTimeout(async () => {
+        if (!document.hidden) {
+          await runRefreshCycle(false);
+        }
+        scheduleNextPoll();
+      }, ms);
+    }
+
+    async function runRefreshCycle(includeStatic = false) {
+      if (state.isFetching) return;
+      state.isFetching = true;
+      updateStatusBars("更新中...");
+      try {
+        if (includeStatic) {
+          try {
+            await loadStaticBaseline();
+          } catch {}
+        }
+        if (state.activeGameId) {
+          await refreshGameSummary(state.activeGameId);
+          renderDetail();
+        } else {
+          await refreshLiveScoreboardForDate(state.selectedDate);
+          renderList();
+        }
+      } finally {
+        state.isFetching = false;
+        updateStatusBars();
+      }
+    }
+
+    /* ======================== 畫面渲染 ======================== */
+    function updateStatusBars(overrideMsg = "") {
+      const dot = document.getElementById("statusDot");
+      const text = document.getElementById("statusText");
+      const syncEl = document.getElementById("detailSyncText");
+      const autoEl = document.getElementById("detailAutoText");
+
+      dot.className = "status-dot";
+      let msg = overrideMsg;
+      if (!msg) {
+        if (state.lastSourceMode === "live") {
+          dot.classList.add("live");
+          msg = `即時連線 · ${formatTwTime(state.lastLiveSyncAt, true)}`;
+        } else if (state.lastSourceMode === "static") {
+          dot.classList.add("warn");
+          msg = `顯示底表 · ${formatTwTime(state.staticUpdatedAt, false)}`;
+        } else if (state.lastSourceMode === "error") {
+          dot.classList.add("err");
+          msg = "連線失敗，請稍後重試";
+        } else {
+          msg = "載入中...";
+        }
+      } else {
+        dot.classList.add("warn");
+      }
+
+      text.textContent = msg;
+      syncEl.textContent = msg;
+
+      const ms = computeNextPollInterval();
+      if (!state.autoRefresh) autoEl.textContent = "自動更新已關閉";
+      else if (document.hidden) autoEl.textContent = "背景暫停中";
+      else if (ms === null) autoEl.textContent = "已完賽，停止自動刷新";
+      else autoEl.textContent = `每 ${Math.round(ms / 1000)} 秒自動更新`;
+    }
+
+    function renderList() {
+      document.getElementById("dateLabel").textContent = formatDateHeader(state.selectedDate);
+      document.getElementById("datePicker").value = state.selectedDate;
+
+      const container = document.getElementById("gamesList");
+      const games = getGamesForSelectedDate();
+      if (games.length === 0) {
+        container.innerHTML = `<div class="empty-state">這一天目前沒有 NBA 賽程</div>`;
+        return;
+      }
+
+      container.innerHTML = games.map((g) => {
+        const awayScore = parseIntSafe(g.away_score);
+        const homeScore = parseIntSafe(g.home_score);
+        const isLive = g.status_state === "in";
+        const isPost = g.status_state === "post";
+        const hasScore = awayScore !== null && homeScore !== null && (isLive || isPost);
+        const awayWin = hasScore && awayScore > homeScore;
+        const homeWin = hasScore && homeScore > awayScore;
+
+        const eff = getEffectiveOdds(g);
+        const awaySpreadTxt = eff && eff.away_spread !== null ? formatLine(eff.away_spread, true) : "";
+        const homeSpreadTxt = eff && eff.home_spread !== null ? formatLine(eff.home_spread, true) : "";
+        const ouTxt = eff && eff.over_under !== null ? `大/小 ${formatLine(eff.over_under)}` : "";
+        const moved = Boolean(g.odds?.changed_from_opening);
+
+        let leftIcon = `<span class="state-arrow">↑</span>`;
+        if (isLive) leftIcon = `<span class="state-pill in">LIVE</span>`;
+        else if (isPost) leftIcon = `<span class="state-pill post">完賽</span>`;
+
+        let metaTop = `<div class="meta-time tabular">${escapeHtml(g.tw_time || "--:--")}</div>`;
+        if (isLive) {
+          const periodTxt = g.period ? (g.period <= 4 ? `第${g.period}節` : `OT${g.period - 4}`) : "進行中";
+          metaTop = `<div class="meta-time live tabular">${escapeHtml(periodTxt)}<br>${escapeHtml(g.clock || "")}</div>`;
+        } else if (isPost) {
+          metaTop = `<div class="meta-time tabular">已結束</div>`;
+        }
+
+        const badgeHtml = eff?.source === "manual"
+          ? `<span class="manual-badge">手動盤</span>`
+          : (moved ? `<span class="move-badge">盤口異動</span>` : "");
+
+        return `
+          <div class="game-row" data-open-game="${escapeHtml(g.id)}" data-open-tab="live">
+            <div class="game-state-col">${leftIcon}</div>
+            <div class="game-teams-col">
+              <div class="team-line ${awayWin ? "winner" : ""}">
+                <span class="t-name-wrap">
+                  <span class="t-name">${escapeHtml(g.away_team)}</span>
+                  ${awaySpreadTxt ? `<span class="t-spread tabular">${escapeHtml(awaySpreadTxt)}</span>` : ""}
+                </span>
+                ${hasScore ? `<span class="t-score tabular">${awayScore}</span>` : ""}
+              </div>
+              <div class="team-line ${homeWin ? "winner" : ""}">
+                <span class="t-name-wrap">
+                  <span class="t-name">${escapeHtml(g.home_team)}</span>
+                  ${homeSpreadTxt ? `<span class="t-spread tabular">${escapeHtml(homeSpreadTxt)}</span>` : ""}
+                </span>
+                ${hasScore ? `<span class="t-score tabular">${homeScore}</span>` : ""}
+              </div>
+            </div>
+            <div class="game-meta-col">
+              ${metaTop}
+              ${ouTxt ? `<div class="meta-ou tabular">${escapeHtml(ouTxt)}</div>` : ""}
+              ${badgeHtml}
+            </div>
+            <div class="game-data-col" data-open-game="${escapeHtml(g.id)}" data-open-tab="data">數據</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetailHeader(g) {
+      const titleEl = document.getElementById("detailHeaderTitle");
+      const awayScore = parseIntSafe(g.away_score);
+      const homeScore = parseIntSafe(g.home_score);
+      const cover = evaluateCoverStatus(g);
+
+      if (g.status_state === "pre") {
+        titleEl.innerHTML = `${escapeHtml(g.away_team)} 客 ${escapeHtml(g.tw_time || "")} 主 ${escapeHtml(g.home_team)}`;
+        return;
+      }
+      const leadName = awayScore !== null && homeScore !== null
+        ? (homeScore > awayScore ? g.home_team : (awayScore > homeScore ? g.away_team : "平手"))
+        : "";
+      const subText = cover.label || (g.status_state === "post" ? "比賽結束" : g.status_detail || "");
+      titleEl.innerHTML = `
+        <span class="green-lead">${escapeHtml(leadName || `${g.away_team} vs ${g.home_team}`)}</span>
+        ${subText ? `<span class="dh-sub">${escapeHtml(subText)}</span>` : ""}
+      `;
+    }
+
+    function renderOddsCard(g) {
+      const odds = g.odds || {};
+      const opening = odds.opening;
+      const closing = odds.pregame_closing;
+      const current = odds.current;
+      const eff = getEffectiveOdds(g);
+      const cover = evaluateCoverStatus(g);
+      const manual = state.manualOddsMap[g.id];
+
+      const fmtPair = (obj) => {
+        if (!obj) return { sp: "尚無", ou: "-" };
+        const hs = parseLineNum(obj.home_spread);
+        const as = parseLineNum(obj.away_spread);
+        const sp = hs === null
+          ? (obj.details || "尚無")
+          : `${g.home_team} ${formatLine(hs, true)}`;
+        const ou = parseLineNum(obj.over_under) !== null ? `大/小 ${formatLine(obj.over_under)}` : "大小 -";
+        return { sp, ou, sub: as !== null ? `${g.away_team} ${formatLine(as, true)}` : "" };
+      };
+
+      const op = fmtPair(opening);
+      const cur = fmtPair(current);
+      const cl = fmtPair(closing);
+      const movedTag = odds.changed_from_opening ? `<span class="move-badge">較初盤有異動</span>` : "";
+      const manualTag = manual ? `<span class="manual-badge">已套用手動盤</span>` : "";
+      const movedAtTxt = odds.last_moved_at ? `最後變動：${formatTwMonthDayTime(odds.last_moved_at)}` : "";
+      const provTxt = (current?.provider || opening?.provider || "");
+      const staleNote = g.status_state === "in" && !odds.has_fresh_odds
+        ? "開打後免費來源未必即時跳動滾球盤，目前保留最近已知盤口；可按右上角手動填入你看的盤。"
+        : (provTxt ? `來源：${provTxt}${movedAtTxt ? `｜${movedAtTxt}` : ""}` : "免費公開來源未回傳此場盤口時，可手動輸入。");
+
+      const coverHtml = (cover.spreadText || cover.ouText)
+        ? `<div class="odds-cover-line ${cover.className}">
+             <span>${escapeHtml(cover.spreadText)}</span>
+             <span>${escapeHtml(cover.ouText)}</span>
+           </div>`
+        : "";
+
+      const formHtml = state.manualFormOpen
+        ? `<form class="manual-odds-form" id="manualOddsForm">
+             <div>
+               <label>${escapeHtml(g.home_team)}（主隊）讓受分<br><small>負數=讓分，正數=受讓</small></label>
+               <input type="number" step="0.5" id="manualHomeSpread" placeholder="例：-4.5 或 13" value="${manual?.homeSpread ?? (eff?.home_spread ?? "")}" />
+             </div>
+             <div>
+               <label>大小分門檻</label>
+               <input type="number" step="0.5" id="manualOverUnder" placeholder="例：225.5" value="${manual?.overUnder ?? (eff?.over_under ?? "")}" />
+             </div>
+             <div class="manual-form-actions">
+               <button type="submit" class="btn-primary">套用盤口</button>
+               <button type="button" class="btn-secondary" id="clearManualOddsBtn">清除手動</button>
+             </div>
+           </form>`
+        : "";
+
+      return `
+        <div class="odds-card">
+          <div class="odds-head">
+            <div class="odds-title">盤口追蹤 ${movedTag} ${manualTag}</div>
+            <button type="button" class="odds-toggle-btn" id="toggleManualOddsBtn">
+              ${state.manualFormOpen ? "收起手動" : "手動微調盤口"}
+            </button>
+          </div>
+          <div class="odds-grid tabular">
+            <div class="odds-box">
+              <div class="ob-label">初盤</div>
+              <div class="ob-main">${escapeHtml(op.sp)}</div>
+              <div class="ob-sub">${escapeHtml(op.ou)}</div>
+            </div>
+            <div class="odds-box">
+              <div class="ob-label">${g.status_state === "pre" ? "目前最新" : "即時/最後抓得"}</div>
+              <div class="ob-main">${escapeHtml(cur.sp)}</div>
+              <div class="ob-sub">${escapeHtml(cur.ou)}</div>
+            </div>
+            <div class="odds-box">
+              <div class="ob-label">賽前關盤線</div>
+              <div class="ob-main">${escapeHtml(cl.sp)}</div>
+              <div class="ob-sub">${escapeHtml(cl.ou)}</div>
+            </div>
+          </div>
+          ${coverHtml}
+          <div class="odds-note">${escapeHtml(staleNote)}</div>
+          ${formHtml}
+        </div>
+      `;
+    }
+
+    function renderStatRowPct(label, aFrac, aPct, hFrac, hPct) {
+      const aBetter = aPct !== null && hPct !== null && aPct > hPct;
+      const hBetter = aPct !== null && hPct !== null && hPct > aPct;
+      return `
+        <div class="stat-row tabular">
+          <div class="stat-left">
+            <span class="stat-fraction">${escapeHtml(aFrac ?? "-")}</span>
+            <span class="stat-main ${aBetter ? "better" : ""}">${aPct !== null ? `${aPct}%` : "-"}</span>
+          </div>
+          <div class="stat-label">${escapeHtml(label)}</div>
+          <div class="stat-right">
+            <span class="stat-main ${hBetter ? "better" : ""}">${hPct !== null ? `${hPct}%` : "-"}</span>
+            <span class="stat-fraction">${escapeHtml(hFrac ?? "-")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStatRowCount(label, aVal, hVal, lowerIsBetter = false) {
+      const an = aVal === null || aVal === undefined ? null : Number(aVal);
+      const hn = hVal === null || hVal === undefined ? null : Number(hVal);
+      let aBetter = false;
+      let hBetter = false;
+      if (an !== null && hn !== null && an !== hn) {
+        aBetter = lowerIsBetter ? an < hn : an > hn;
+        hBetter = lowerIsBetter ? hn < an : hn > an;
+      }
+      return `
+        <div class="stat-row tabular">
+          <div class="stat-left">
+            <span class="stat-main ${aBetter ? "better" : ""}">${an !== null ? an : "-"}</span>
+          </div>
+          <div class="stat-label">${escapeHtml(label)}</div>
+          <div class="stat-right">
+            <span class="stat-main ${hBetter ? "better" : ""}">${hn !== null ? hn : "-"}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTabLive(g) {
+      const awayScore = parseIntSafe(g.away_score);
+      const homeScore = parseIntSafe(g.home_score);
+      const hasScore = awayScore !== null && homeScore !== null;
+      const isLive = g.status_state === "in";
+      const isPost = g.status_state === "post";
+
+      let centerTxt = `未開打<br>${escapeHtml(g.tw_time || "")}`;
+      if (isLive) {
+        const pTxt = g.period ? (g.period <= 4 ? `第${g.period}節` : `延長第${g.period - 4}節`) : "進行中";
+        centerTxt = `${escapeHtml(pTxt)}<br>${escapeHtml(g.clock || "")}`;
+      } else if (isPost) {
+        centerTxt = `已結束<br>${escapeHtml(g.tw_time || "")}`;
+      }
+
+      const aLS = g.away_linescores || [];
+      const hLS = g.home_linescores || [];
+      const cols = Math.max(4, aLS.length, hLS.length);
+      const qHeaders = Array.from({ length: cols }, (_, i) => (i < 4 ? String(i + 1) : `OT${i - 3}`));
+      const combined = hasScore ? awayScore + homeScore : "-";
+      let diffHtml = "-";
+      if (hasScore) {
+        const d = awayScore - homeScore;
+        if (d > 0) diffHtml = `客贏<br>${d}`;
+        else if (d < 0) diffHtml = `主贏<br>${Math.abs(d)}`;
+        else diffHtml = "平手";
+      }
+
+      const lastPlay = g.last_play;
+      const playText = lastPlay?.text
+        ? `${lastPlay.clock ? lastPlay.clock + " " : ""}${translatePlayText(lastPlay.text)}`
+        : (g.status_state === "pre" ? "比賽尚未開打" : "");
+
+      const aSt = g.team_stats?.away || {};
+      const hSt = g.team_stats?.home || {};
+
+      return `
+        <div class="matchup-banner">
+          <span>${escapeHtml(g.away_team)}<span class="side-tag">客</span></span>
+          <span style="font-size:12px;color:#9ca3af;">vs</span>
+          <span><span class="side-tag">主</span>${escapeHtml(g.home_team)}</span>
+        </div>
+
+        <div class="score-hero tabular">
+          <div class="big-score ${hasScore && awayScore >= homeScore ? "lead" : "trail"}">${hasScore ? awayScore : "-"}</div>
+          <div class="center-clock ${isLive ? "live" : ""}">${centerTxt}</div>
+          <div class="big-score ${hasScore && homeScore >= awayScore ? "lead" : "trail"}">${hasScore ? homeScore : "-"}</div>
+        </div>
+
+        ${playText ? `<div class="last-play-bar">${escapeHtml(playText)}</div>` : ""}
+
+        <table class="q-table tabular">
+          <thead>
+            <tr>
+              <th></th>
+              ${qHeaders.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}
+              <th>總分</th>
+              <th>加總</th>
+              <th>分差</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="team-cell">${escapeHtml(g.away_team)}</td>
+              ${qHeaders.map((_, i) => `<td>${aLS[i] !== undefined ? aLS[i] : ""}</td>`).join("")}
+              <td class="total-cell">${hasScore ? awayScore : "-"}</td>
+              <td class="combined-cell" rowspan="2">${combined}</td>
+              <td class="diff-cell" rowspan="2">${diffHtml}</td>
+            </tr>
+            <tr>
+              <td class="team-cell">${escapeHtml(g.home_team)}</td>
+              ${qHeaders.map((_, i) => `<td>${hLS[i] !== undefined ? hLS[i] : ""}</td>`).join("")}
+              <td class="total-cell">${hasScore ? homeScore : "-"}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        ${renderOddsCard(g)}
+
+        <div class="stats-head-row">
+          <div>${escapeHtml(g.away_team)}</div>
+          <div style="font-size:12px;color:#9ca3af;align-self:center;">技術統計</div>
+          <div>${escapeHtml(g.home_team)}</div>
+        </div>
+        ${renderStatRowPct("兩分球", aSt.two_pt, aSt.two_pt_pct ?? null, hSt.two_pt, hSt.two_pt_pct ?? null)}
+        ${renderStatRowPct("三分球", aSt.three_pt, aSt.three_pt_pct ?? null, hSt.three_pt, hSt.three_pt_pct ?? null)}
+        ${renderStatRowPct("罰球", aSt.ft, aSt.ft_pct ?? null, hSt.ft, hSt.ft_pct ?? null)}
+        ${renderStatRowCount("籃板", aSt.rebounds, hSt.rebounds)}
+        ${renderStatRowCount("進攻籃板", aSt.off_rebounds, hSt.off_rebounds)}
+        ${renderStatRowCount("防守籃板", aSt.def_rebounds, hSt.def_rebounds)}
+        ${renderStatRowCount("失誤", aSt.turnovers, hSt.turnovers, true)}
+        ${renderStatRowCount("助攻", aSt.assists, hSt.assists)}
+      `;
+    }
+
+    function renderTabData(g) {
+      const aCmp = g.team_comparison?.away || {
+        overall: g.away_records?.overall || "",
+        road: g.away_records?.road || "",
+        home: g.away_records?.home || "",
+      };
+      const hCmp = g.team_comparison?.home || {
+        overall: g.home_records?.overall || "",
+        road: g.home_records?.road || "",
+        home: g.home_records?.home || "",
+      };
+      const h2h = g.head_to_head || { away_record: "0-0", home_record: "0-0", games: [] };
+      const hasAnyDetail = Boolean(g.team_comparison);
+
+      return `
+        <div class="section-title-center">數據</div>
+        ${!hasAnyDetail ? `<div class="section-subtitle">尚未載入近況統計（確認新版 build_games_json.py 已執行）</div>` : ""}
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">
+            <button type="button" class="cmp-link" data-modal-team="${escapeHtml(g.away_id)}" data-modal-scope="all">${escapeHtml(aCmp.overall || "-")}</button>
+            <button type="button" class="cmp-link" data-modal-team="${escapeHtml(g.away_id)}" data-modal-scope="away">客 ${escapeHtml(aCmp.road || "-")}</button>
+          </div>
+          <div class="cmp-label">戰績</div>
+          <div class="cmp-val">
+            <button type="button" class="cmp-link" data-modal-team="${escapeHtml(g.home_id)}" data-modal-scope="all">${escapeHtml(hCmp.overall || "-")}</button>
+            <button type="button" class="cmp-link" data-modal-team="${escapeHtml(g.home_id)}" data-modal-scope="home">主 ${escapeHtml(hCmp.home || "-")}</button>
+          </div>
+        </div>
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">
+            <button type="button" class="cmp-link" data-modal-h2h="${escapeHtml(g.id)}">${escapeHtml(h2h.away_record || "0-0")}</button>
+          </div>
+          <div class="cmp-label">對戰紀錄</div>
+          <div class="cmp-val">
+            <button type="button" class="cmp-link" data-modal-h2h="${escapeHtml(g.id)}">${escapeHtml(h2h.home_record || "0-0")}</button>
+          </div>
+        </div>
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">${escapeHtml(aCmp.streak || "-")}</div>
+          <div class="cmp-label">連勝敗</div>
+          <div class="cmp-val">${escapeHtml(hCmp.streak || "-")}</div>
+        </div>
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">${escapeHtml(aCmp.last_10 || "-")}</div>
+          <div class="cmp-label">近十場</div>
+          <div class="cmp-val">${escapeHtml(hCmp.last_10 || "-")}</div>
+        </div>
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">${escapeHtml(formatAvgPair(aCmp.avg_pts, aCmp.avg_opp_pts))}</div>
+          <div class="cmp-label">平均得/失分</div>
+          <div class="cmp-val">${escapeHtml(formatAvgPair(hCmp.avg_pts, hCmp.avg_opp_pts))}</div>
+        </div>
+
+        <div class="cmp-row tabular">
+          <div class="cmp-val">${escapeHtml(formatAvgPair(aCmp.last10_avg_pts, aCmp.last10_avg_opp_pts))}</div>
+          <div class="cmp-label">近十場<br>平均得/失分</div>
+          <div class="cmp-val">${escapeHtml(formatAvgPair(hCmp.last10_avg_pts, hCmp.last10_avg_opp_pts))}</div>
+        </div>
+
+        <div class="query-btn-wrap">
+          <button type="button" class="query-btn" id="queryCompareBtn">查詢數據</button>
+        </div>
+      `;
+    }
+
+    function renderInjuryItem(inj, alignClass) {
+      if (!inj) return `<div class="${alignClass}"></div>`;
+      const isOut = String(inj.status || "").toLowerCase() === "out" || String(inj.status_zh || "").includes("缺陣");
+      const retTxt = inj.return_date_label ? `最快 ${inj.return_date_label} 上場` : "";
+      const subParts = [inj.detail_zh, inj.status_zh, retTxt].filter(Boolean);
+      return `
+        <div class="${alignClass}">
+          <div class="p-name">${escapeHtml(inj.name)}</div>
+          <div class="p-meta">${escapeHtml(inj.short_name || "")}${inj.position_zh ? ` · ${escapeHtml(inj.position_zh)}` : ""}</div>
+          <div class="p-detail">${escapeHtml(subParts.join(" "))}</div>
+          ${inj.status_zh ? `<span class="p-warn ${isOut ? "out" : ""}">${escapeHtml(inj.status_zh)}</span>` : ""}
+        </div>
+      `;
+    }
+
+    function renderStarterItem(p, source, alignClass) {
+      if (!p) return `<div class="${alignClass}"></div>`;
+      const isOut = String(p.injury_status_zh || "").includes("缺陣");
+      const scoreVal = p.ppg !== null && p.ppg !== undefined
+        ? `場均 ${p.ppg}`
+        : (p.last_game_pts !== null && p.last_game_pts !== undefined
+          ? `${source === "official" ? "本場" : "前場"} ${p.last_game_pts} 分`
+          : "");
+      return `
+        <div class="${alignClass}">
+          <div class="p-name">${escapeHtml(p.name)}</div>
+          <div class="p-meta">${escapeHtml(p.short_name || "")}${p.position_zh ? ` · ${escapeHtml(p.position_zh)}` : ""}</div>
+          ${scoreVal ? `<div class="p-pts tabular">${escapeHtml(scoreVal)}</div>` : ""}
+          ${p.injury_status_zh ? `<span class="p-warn ${isOut ? "out" : ""}">${escapeHtml(p.injury_status_zh)}</span>` : ""}
+        </div>
+      `;
+    }
+
+    function renderTabPlayers(g) {
+      const awayInj = g.injuries?.away || [];
+      const homeInj = g.injuries?.home || [];
+      const maxInj = Math.max(awayInj.length, homeInj.length);
+      const injUpdated = g.injuries_updated_at ? `${formatTwTime(g.injuries_updated_at)} 最後更新` : "";
+
+      const starters = g.starters || {};
+      const awaySt = starters.away || [];
+      const homeSt = starters.home || [];
+      const maxSt = Math.max(awaySt.length, homeSt.length);
+      const isConfirmed = Boolean(starters.confirmed);
+      const stSubtitle = isConfirmed
+        ? "已公布正式先發"
+        : `尚未公布正式先發，暫列上一場先發供參考${starters.away_ref_date || starters.home_ref_date ? `（${g.away_team}:${formatReturnDateLabel(starters.away_ref_date) || "-"} / ${g.home_team}:${formatReturnDateLabel(starters.home_ref_date) || "-"}）` : ""}`;
+
+      return `
+        <div class="section-title-center">傷兵名單</div>
+        ${injUpdated ? `<div class="section-subtitle tabular">${escapeHtml(injUpdated)}</div>` : ""}
+        <div class="stats-head-row">
+          <div>${escapeHtml(g.away_team)}</div>
+          <div style="font-size:12px;color:#9ca3af;align-self:center;">客｜主</div>
+          <div>${escapeHtml(g.home_team)}</div>
+        </div>
+        ${maxInj === 0
+          ? `<div class="empty-state" style="padding:26px;">目前無回報傷兵名單</div>`
+          : Array.from({ length: maxInj }, (_, i) => `
+              <div class="split-list-row">
+                ${renderInjuryItem(awayInj[i], "player-cell-away")}
+                <div class="split-divider"></div>
+                ${renderInjuryItem(homeInj[i], "player-cell-home")}
+              </div>
+            `).join("")}
+
+        <div class="section-divider"></div>
+
+        <div class="section-title-center">${isConfirmed ? "先發名單 / 得分" : "參考先發 / 前場得分"}</div>
+        <div class="section-subtitle">${escapeHtml(stSubtitle)}</div>
+        ${maxSt === 0
+          ? `<div class="empty-state" style="padding:26px;">尚無先發名單資料</div>`
+          : Array.from({ length: maxSt }, (_, i) => `
+              <div class="split-list-row">
+                ${renderStarterItem(awaySt[i], starters.away_source, "player-cell-away")}
+                <div class="split-divider"></div>
+                ${renderStarterItem(homeSt[i], starters.home_source, "player-cell-home")}
+              </div>
+            `).join("")}
+      `;
+    }
+
+    function renderTabLogs(g) {
+      const hist = [...(state.localOddsHist[g.id] || g.odds?.history || [])].reverse();
+      const plays = [...(state.playsByGameId[g.id] || [])].reverse().slice(0, 40);
+
+      const histHtml = hist.length === 0
+        ? `<div class="log-item"><div class="log-item-sub">尚無盤口變動紀錄</div></div>`
+        : hist.map((item) => {
+            const ph = item.phase === "in" ? "進行中" : (item.phase === "post" ? "完賽" : "賽前");
+            const sp = item.home_spread !== null && item.home_spread !== undefined
+              ? `${g.home_team} ${formatLine(item.home_spread, true)}`
+              : "-";
+            const ou = item.over_under !== null && item.over_under !== undefined
+              ? `大/小 ${formatLine(item.over_under)}`
+              : "-";
+            return `
+              <div class="log-item tabular">
+                <div class="log-item-head">
+                  <span>${escapeHtml(ph)}${item.provider ? ` · ${escapeHtml(item.provider)}` : ""}</span>
+                  <span>${escapeHtml(formatTwMonthDayTime(item.at))}</span>
+                </div>
+                <div class="log-item-body">${escapeHtml(sp)}　｜　${escapeHtml(ou)}</div>
+              </div>
+            `;
+          }).join("");
+
+      const playsHtml = plays.length === 0
+        ? `<div class="log-item"><div class="log-item-sub">${g.status_state === "pre" ? "開賽後將自動顯示即時逐球紀錄" : "目前無逐球紀錄"}</div></div>`
+        : plays.map((pl) => {
+            const pLbl = pl.period ? (pl.period <= 4 ? `第${pl.period}節` : `OT${pl.period - 4}`) : "";
+            const teamName = pl.side === "home" ? g.home_team : (pl.side === "away" ? g.away_team : "");
+            return `
+              <div class="log-item tabular">
+                <div class="log-item-head">
+                  <span>${escapeHtml([pLbl, pl.clock, teamName].filter(Boolean).join(" · "))}</span>
+                </div>
+                <div class="log-item-body">${escapeHtml(translatePlayText(pl.text))}</div>
+                <div class="log-item-sub">${escapeHtml(pl.text)}</div>
+              </div>
+            `;
+          }).join("");
+
+      return `
+        <div class="log-card">
+          <div class="log-card-title">
+            <span>盤口變動紀錄</span>
+            <span style="font-size:12px;color:#6b7280;font-weight:500;">共 ${hist.length} 筆</span>
+          </div>
+          ${histHtml}
+        </div>
+
+        <div class="log-card">
+          <div class="log-card-title">
+            <span>即時逐球實況</span>
+            <span style="font-size:12px;color:#6b7280;font-weight:500;">最新 40 筆</span>
+          </div>
+          ${playsHtml}
+        </div>
+      `;
+    }
+
+    function renderDetail() {
+      const g = state.gamesById[state.activeGameId];
+      if (!g) return;
+      renderDetailHeader(g);
+      document.querySelectorAll("#bottomNav .bnav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+      });
+      const container = document.getElementById("tabContent");
+      if (state.activeTab === "live") container.innerHTML = renderTabLive(g);
+      else if (state.activeTab === "data") container.innerHTML = renderTabData(g);
+      else if (state.activeTab === "players") container.innerHTML = renderTabPlayers(g);
+      else container.innerHTML = renderTabLogs(g);
+    }
+
+    /* ======================== 彈窗：對戰紀錄 / 各隊戰績 / 設定 ======================== */
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    function openTeamHistoryModal(teamId, scope) {
+      const t = state.teamsById[String(teamId)];
+      const scopeLabel = scope === "home" ? "主場戰績" : (scope === "away" ? "客場戰績" : "本季全部戰績");
+      if (!t || !Array.isArray(t.games)) {
+        openModal(scopeLabel, `<div class="empty-state" style="padding:28px;">尚無完整過往比分明細（請確認新版 build_games_json.py 已執行完畢）</div>`);
+        return;
+      }
+      const games = scope === "all" ? t.games : t.games.filter((g) => g.home_away === scope);
+      const html = games.length === 0
+        ? `<div class="empty-state" style="padding:28px;">目前尚無已完賽紀錄</div>`
+        : `<table class="history-table tabular">
+             <thead>
+               <tr><th>日期</th><th>對手</th><th>場地</th><th>比分</th><th>結果</th></tr>
+             </thead>
+             <tbody>
+               ${games.map((gm) => `
+                 <tr>
+                   <td>${escapeHtml(formatReturnDateLabel(gm.tw_date))}</td>
+                   <td>${escapeHtml(gm.opp_team)}</td>
+                   <td>${gm.home_away === "home" ? "主" : "客"}</td>
+                   <td>${gm.pts} : ${gm.opp_pts}</td>
+                   <td class="${gm.result === "W" ? "res-w" : "res-l"}">${gm.result === "W" ? "勝" : "敗"}</td>
+                 </tr>
+               `).join("")}
+             </tbody>
+           </table>`;
+      openModal(`${t.name}｜${scopeLabel}（${games.length} 場）`, html);
+    }
+
+    function openH2hModal(gameId) {
+      const g = state.gamesById[gameId];
+      if (!g) return;
+      const h2h = g.head_to_head;
+      const list = h2h?.games || [];
+      if (list.length === 0) {
+        openModal(`${g.away_team} vs ${g.home_team}｜本季對戰`, `<div class="empty-state" style="padding:28px;">本季尚未交手過</div>`);
+        return;
+      }
+      const html = `
+        <table class="history-table tabular">
+          <thead>
+            <tr><th>日期</th><th>客隊</th><th>比分</th><th>主隊</th><th>勝隊</th></tr>
+          </thead>
+          <tbody>
+            ${list.map((gm) => `
+              <tr>
+                <td>${escapeHtml(formatReturnDateLabel(gm.tw_date))}</td>
+                <td>${escapeHtml(gm.away_team)}</td>
+                <td>${gm.away_score} : ${gm.home_score}</td>
+                <td>${escapeHtml(gm.home_team)}</td>
+                <td class="res-w">${escapeHtml(gm.winner_team)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      openModal(`${g.away_team} vs ${g.home_team}｜本季對戰`, html);
+    }
+
+    function openSettingsModal() {
+      const extStatus = CONFIG.EXTERNAL_ODDS_API_URL ? "已連接外接盤口 API（B 方案）" : "免費公開來源模式（A 方案）";
+      const html = `
+        <div class="setting-row">
+          <div>
+            <div><strong>自動更新</strong></div>
+            <div class="setting-desc">進行中約 20 秒、未開打約 60 秒；切到背景自動暫停</div>
+          </div>
+          <input type="checkbox" class="toggle-switch" id="autoRefreshToggle" ${state.autoRefresh ? "checked" : ""} />
+        </div>
+        <div class="setting-row">
+          <div>
+            <div><strong>資料模式</strong></div>
+            <div class="setting-desc">${escapeHtml(extStatus)}</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div><strong>底表最後更新（GitHub）</strong></div>
+            <div class="setting-desc tabular">${escapeHtml(state.staticUpdatedAt ? formatTwMonthDayTime(state.staticUpdatedAt) : "尚未讀取")}</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div><strong>即時連線最後更新</strong></div>
+            <div class="setting-desc tabular">${escapeHtml(state.lastLiveSyncAt ? formatTwMonthDayTime(state.lastLiveSyncAt) : "尚未更新")}</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:8px;">
+          <button type="button" class="btn-primary" id="settingsForceSyncBtn">重抓底表 + 即時資料</button>
+          <button type="button" class="btn-secondary" id="settingsClearCacheBtn">清除本機盤口紀錄</button>
+        </div>
+      `;
+      openModal("系統設定", html);
+    }
+
+    /* ======================== 路由與事件 ======================== */
+    function openGameView(gameId, tab = "live", pushHash = true) {
+      if (!state.gamesById[gameId]) return;
+      state.activeGameId = gameId;
+      state.activeTab = tab;
+      state.manualFormOpen = false;
+      document.getElementById("listView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+      if (pushHash) location.hash = `game=${encodeURIComponent(gameId)}`;
+      window.scrollTo(0, 0);
+      renderDetail();
+      runRefreshCycle(false).then(() => scheduleNextPoll());
+    }
+
+    function backToListView(clearHash = true) {
+      state.activeGameId = null;
+      state.manualFormOpen = false;
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("listView").classList.remove("hidden");
+      if (clearHash && location.hash) history.replaceState(null, "", location.pathname + location.search);
+      renderList();
+      scheduleNextPoll();
+    }
+
+    function changeSelectedDate(newYmd) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(newYmd)) return;
+      state.selectedDate = newYmd;
+      renderList();
+      runRefreshCycle(false).then(() => scheduleNextPoll());
+    }
+
+    document.getElementById("prevDateBtn").addEventListener("click", () => {
+      changeSelectedDate(shiftYmd(state.selectedDate, -1));
+    });
+    document.getElementById("nextDateBtn").addEventListener("click", () => {
+      changeSelectedDate(shiftYmd(state.selectedDate, 1));
+    });
+    document.getElementById("datePicker").addEventListener("change", (e) => {
+      if (e.target.value) changeSelectedDate(e.target.value);
+    });
+    document.getElementById("menuBtn").addEventListener("click", openSettingsModal);
+    document.getElementById("listRefreshBtn").addEventListener("click", () => runRefreshCycle(true));
+    document.getElementById("backToListBtn").addEventListener("click", () => backToListView(true));
+    document.getElementById("detailRefreshBtn").addEventListener("click", () => runRefreshCycle(false));
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    document.getElementById("gamesList").addEventListener("click", (e) => {
+      const target = e.target.closest("[data-open-game]");
+      if (!target) return;
+      openGameView(target.dataset.openGame, target.dataset.openTab || "live", true);
+    });
+
+    document.getElementById("bottomNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".bnav-btn");
+      if (!btn) return;
+      state.activeTab = btn.dataset.tab;
+      window.scrollTo(0, 0);
+      renderDetail();
+    });
+
+    document.getElementById("tabContent").addEventListener("click", (e) => {
+      const teamBtn = e.target.closest("[data-modal-team]");
+      if (teamBtn) {
+        openTeamHistoryModal(teamBtn.dataset.modalTeam, teamBtn.dataset.modalScope || "all");
+        return;
+      }
+      const h2hBtn = e.target.closest("[data-modal-h2h]");
+      if (h2hBtn) {
+        openH2hModal(h2hBtn.dataset.modalH2h);
+        return;
+      }
+      if (e.target.id === "queryCompareBtn") {
+        const g = state.gamesById[state.activeGameId];
+        if (!g) return;
+        const aCmp = g.team_comparison?.away || {};
+        const hCmp = g.team_comparison?.home || {};
+        const diff = (x, y) => (Number.isFinite(Number(x)) && Number.isFinite(Number(y)) ? (Number(x) - Number(y)).toFixed(1) : "-");
+        openModal(
+          `${g.away_team} vs ${g.home_team}｜得失分差額`,
+          `<table class="history-table tabular">
+             <thead><tr><th>項目</th><th>${escapeHtml(g.away_team)}</th><th>${escapeHtml(g.home_team)}</th></tr></thead>
+             <tbody>
+               <tr><td>本季場均淨勝分</td><td>${escapeHtml(diff(aCmp.avg_pts, aCmp.avg_opp_pts))}</td><td>${escapeHtml(diff(hCmp.avg_pts, hCmp.avg_opp_pts))}</td></tr>
+               <tr><td>近十場淨勝分</td><td>${escapeHtml(diff(aCmp.last10_avg_pts, aCmp.last10_avg_opp_pts))}</td><td>${escapeHtml(diff(hCmp.last10_avg_pts, hCmp.last10_avg_opp_pts))}</td></tr>
+               <tr><td>本季場均總分</td><td>${escapeHtml(Number.isFinite(Number(aCmp.avg_pts)) && Number.isFinite(Number(aCmp.avg_opp_pts)) ? (Number(aCmp.avg_pts) + Number(aCmp.avg_opp_pts)).toFixed(1) : "-")}</td><td>${escapeHtml(Number.isFinite(Number(hCmp.avg_pts)) && Number.isFinite(Number(hCmp.avg_opp_pts)) ? (Number(hCmp.avg_pts) + Number(hCmp.avg_opp_pts)).toFixed(1) : "-")}</td></tr>
+               <tr><td>近十場場均總分</td><td>${escapeHtml(Number.isFinite(Number(aCmp.last10_avg_pts)) && Number.isFinite(Number(aCmp.last10_avg_opp_pts)) ? (Number(aCmp.last10_avg_pts) + Number(aCmp.last10_avg_opp_pts)).toFixed(1) : "-")}</td><td>${escapeHtml(Number.isFinite(Number(hCmp.last10_avg_pts)) && Number.isFinite(Number(hCmp.last10_avg_opp_pts)) ? (Number(hCmp.last10_avg_pts) + Number(hCmp.last10_avg_opp_pts)).toFixed(1) : "-")}</td></tr>
+             </tbody>
+           </table>`
+        );
+        return;
+      }
+      if (e.target.id === "toggleManualOddsBtn") {
+        state.manualFormOpen = !state.manualFormOpen;
+        renderDetail();
+        return;
+      }
+      if (e.target.id === "clearManualOddsBtn") {
+        delete state.manualOddsMap[state.activeGameId];
+        saveJson(CONFIG.STORAGE_MANUAL_ODDS_KEY, state.manualOddsMap);
+        state.manualFormOpen = false;
+        renderDetail();
+      }
+    });
+
+    document.getElementById("tabContent").addEventListener("submit", (e) => {
+      if (e.target.id !== "manualOddsForm") return;
+      e.preventDefault();
+      const hsRaw = document.getElementById("manualHomeSpread").value.trim();
+      const ouRaw = document.getElementById("manualOverUnder").value.trim();
+      const hs = hsRaw === "" ? null : parseLineNum(hsRaw);
+      const ou = ouRaw === "" ? null : parseLineNum(ouRaw);
+      if (hs === null && ou === null) {
+        delete state.manualOddsMap[state.activeGameId];
+      } else {
+        state.manualOddsMap[state.activeGameId] = {
+          homeSpread: hs,
+          overUnder: ou,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      saveJson(CONFIG.STORAGE_MANUAL_ODDS_KEY, state.manualOddsMap);
+      state.manualFormOpen = false;
+      renderDetail();
+    });
+
+    document.getElementById("modalBody").addEventListener("change", (e) => {
+      if (e.target.id === "autoRefreshToggle") {
+        state.autoRefresh = Boolean(e.target.checked);
+        saveBool(CONFIG.STORAGE_AUTO_KEY, state.autoRefresh);
+        scheduleNextPoll();
+      }
+    });
+
+    document.getElementById("modalBody").addEventListener("click", (e) => {
+      if (e.target.id === "settingsForceSyncBtn") {
+        closeModal();
+        runRefreshCycle(true).then(() => scheduleNextPoll());
+      } else if (e.target.id === "settingsClearCacheBtn") {
+        state.manualOddsMap = {};
+        state.localOddsHist = {};
+        saveJson(CONFIG.STORAGE_MANUAL_ODDS_KEY, {});
+        saveJson(CONFIG.STORAGE_ODDS_HIST_KEY, {});
+        closeModal();
+        if (state.activeGameId) renderDetail();
+        else renderList();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        scheduleNextPoll();
+      } else {
+        runRefreshCycle(false).then(() => scheduleNextPoll());
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const m = location.hash.match(/^#game=(.+)$/);
+      if (m) {
+        const gid = decodeURIComponent(m[1]);
+        if (state.gamesById[gid] && state.activeGameId !== gid) {
+          openGameView(gid, "live", false);
+        }
+      } else if (state.activeGameId) {
+        backToListView(false);
+      }
+    });
+
+    /* ======================== 啟動 ======================== */
+    async function init() {
+      state.todayTw = getTodayTwYmd();
+      state.selectedDate = state.todayTw;
+      renderList();
+
+      await runRefreshCycle(true);
+
+      const m = location.hash.match(/^#game=(.+)$/);
+      if (m) {
+        const gid = decodeURIComponent(m[1]);
+        if (state.gamesById[gid]) {
+          openGameView(gid, "live", false);
+          return;
+        }
+      }
+      scheduleNextPoll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
