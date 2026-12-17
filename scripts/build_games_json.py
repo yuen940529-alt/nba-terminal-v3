@@ -2,6 +2,7 @@ import json
 import math
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 import requests
 
@@ -24,6 +25,11 @@ TEAM_ZH = {
     "OKC": "雷霆", "ORL": "魔術", "PHI": "76人", "PHX": "太陽", "PHO": "太陽",
     "POR": "拓荒者", "SAC": "國王", "SAS": "馬刺", "SA": "馬刺",
     "TOR": "暴龍", "UTA": "爵士", "UTAH": "爵士", "WAS": "巫師", "WSH": "巫師",
+}
+
+ABBR_ALIAS = {
+    "BRK": "BKN", "CHO": "CHA", "GS": "GSW", "NO": "NOP",
+    "NY": "NYK", "PHO": "PHX", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS",
 }
 
 INJ_STATUS_ZH = {
@@ -52,6 +58,11 @@ try:
     _ET_ZONE = ZoneInfo("America/New_York")
 except Exception:
     _ET_ZONE = None
+
+
+def norm_abbr(abbr):
+    k = str(abbr or "").strip().upper()
+    return ABBR_ALIAS.get(k, k)
 
 
 def to_et_date_key(dt_utc):
@@ -266,18 +277,38 @@ def eval_credit_spread(home_score, away_score, fav_side, parsed_line, is_fav_pic
 # ===== HTTP 工具與 JSON 讀寫 =====
 def make_session():
     s = requests.Session()
-    s.headers.update({"User-Agent": "nba-terminal-v3-bot/1.0"})
+    s.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
+            "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.espn.com/",
+    })
     return s
 
 
-def fetch_json(session, url, timeout=12):
-    try:
-        r = session.get(url, timeout=timeout)
-        if r.status_code != 200:
-            return None
-        return r.json()
-    except Exception:
-        return None
+def fetch_json(session, url, error_log, label, timeout=12):
+    last_err = ""
+    for attempt in range(2):
+        try:
+            r = session.get(url, timeout=timeout)
+            if r.status_code == 200:
+                return r.json()
+            last_err = f"{label}:HTTP_{r.status_code}"
+            if r.status_code in (429, 500, 502, 503, 504) and attempt == 0:
+                time.sleep(0.8)
+                continue
+            break
+        except Exception as e:
+            last_err = f"{label}:{type(e).__name__}"
+            if attempt == 0:
+                time.sleep(0.8)
+                continue
+    if last_err and len(error_log) < 15:
+        error_log.append(last_err)
+    return None
 
 
 def load_json_file(path, default):
@@ -298,7 +329,7 @@ def save_json_file(path, data):
 
 # ===== ESPN 資料解析 =====
 def parse_espn_odds(odds_obj, home_abbr, away_abbr):
-    if not odds_obj:
+    if not odds_obj or not isinstance(odds_obj, dict):
         return None
     provider = dig(odds_obj, "provider", "name", default="ESPN")
     home_spread = parse_num(odds_obj.get("spread"))
@@ -308,10 +339,10 @@ def parse_espn_odds(odds_obj, home_abbr, away_abbr):
     else:
         m = re.match(r"^([A-Z]{2,4})\s+([+-]?\d+(?:\.\d+)?)$", details)
         if m:
-            abbr, val = m.group(1).upper(), float(m.group(2))
-            if abbr == str(home_abbr).upper():
+            abbr, val = norm_abbr(m.group(1)), float(m.group(2))
+            if abbr == norm_abbr(home_abbr):
                 home_spread = val
-            elif abbr == str(away_abbr).upper():
+            elif abbr == norm_abbr(away_abbr):
                 home_spread = -val
 
     open_home = parse_num(dig(odds_obj, "pointSpread", "home", "open", "line"))
@@ -358,6 +389,32 @@ def parse_espn_odds(odds_obj, home_abbr, away_abbr):
     }
 
 
+def choose_best_odds(odds_list, home_abbr, away_abbr):
+    parsed = []
+    for item in odds_list or []:
+        p = parse_espn_odds(item, home_abbr, away_abbr)
+        if p:
+            parsed.append(p)
+    if not parsed:
+        return None
+    dk_with_spread = [p for p in parsed if p.get("home_spread") is not None and re.search(r"draft\s*king", str(p.get("odds_provider", "")), re.I)]
+    if dk_with_spread:
+        return dk_with_spread[0]
+    any_with_spread = [p for p in parsed if p.get("home_spread") is not None]
+    if any_with_spread:
+        return any_with_spread[0]
+    return parsed[0]
+
+
+def merge_odds_dicts(primary, secondary):
+    out = dict(primary or {})
+    sec = secondary or {}
+    for k, v in sec.items():
+        if out.get(k) is None and v is not None:
+            out[k] = v
+    return out
+
+
 def extract_record(comp_team, rec_type):
     for r in comp_team.get("records") or []:
         if r.get("type") == rec_type:
@@ -382,10 +439,10 @@ def normalize_event(ev):
     tw_date_key = dt_tw.strftime("%Y-%m-%d")
     et_date_key = to_et_date_key(dt_utc)
 
-    st_type = dig(ev, "status", "type") or {}
+    st_type = dig(ev, "status", "type") or dig(comp, "status", "type") or {}
     home_abbr = dig(home_c, "team", "abbreviation", default="")
     away_abbr = dig(away_c, "team", "abbreviation", default="")
-    odds = parse_espn_odds(dig(comp, "odds", 0), home_abbr, away_abbr)
+    odds = choose_best_odds(comp.get("odds") or [], home_abbr, away_abbr)
 
     return {
         "id": str(ev.get("id")),
@@ -427,7 +484,7 @@ def compute_team_stats(raw_events, team_id, target_et_date):
         comp = dig(ev, "competitions", 0)
         if not comp:
             continue
-        st = dig(comp, "status", "type") or {}
+        st = dig(comp, "status", "type") or dig(ev, "status", "type") or {}
         if st.get("state") != "post" and not st.get("completed"):
             continue
         dt_utc = parse_iso_utc(ev.get("date"))
@@ -542,34 +599,43 @@ def extract_starters(summary_data, home_id, away_id):
         key = "home" if tid == str(home_id) else ("away" if tid == str(away_id) else None)
         if not key:
             continue
-        athletes = dig(blk, "statistics", 0, "athletes", default=[]) or []
-        for a in athletes:
+        stat_grp = dig(blk, "statistics", 0) or {}
+        labels = [str(x).upper() for x in (stat_grp.get("labels") or [])]
+        min_idx = labels.index("MIN") if "MIN" in labels else -1
+        pts_idx = labels.index("PTS") if "PTS" in labels else -1
+        reb_idx = labels.index("REB") if "REB" in labels else -1
+        ast_idx = labels.index("AST") if "AST" in labels else -1
+        for a in stat_grp.get("athletes") or []:
             if not a.get("starter"):
                 continue
             stats = a.get("stats") or []
             out[key].append({
                 "name": dig(a, "athlete", "displayName", default=""),
                 "pos": dig(a, "athlete", "position", "abbreviation", default=""),
-                "min": stats[0] if len(stats) > 0 else "",
-                "pts": stats[1] if len(stats) > 1 else "",
-                "ppg": None,
+                "min": stats[min_idx] if 0 <= min_idx < len(stats) else "",
+                "pts": stats[pts_idx] if 0 <= pts_idx < len(stats) else "",
+                "reb": stats[reb_idx] if 0 <= reb_idx < len(stats) else "",
+                "ast": stats[ast_idx] if 0 <= ast_idx < len(stats) else "",
             })
     return out
 
 
 # ===== 量化規則分析與回測快照產生器（對齊 index.html） =====
 def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
-    if not h_st or not a_st or not odds:
-        return None
+    if not h_st:
+        return None, "no_home_stats"
+    if not a_st:
+        return None, "no_away_stats"
+    if not odds:
+        return None, "no_odds_obj"
     eff_home = odds.get("home_spread")
     if eff_home is None:
-        return None
+        return None, "no_home_spread"
 
     factors = []
     warnings = []
     tags = []
 
-    # 1. 主客場實力差 + 主場優勢
     season_diff = h_st["avgMargin"] - a_st["avgMargin"]
     split_diff = h_st["homeMargin"] - a_st["roadMargin"]
     strength = round((season_diff * 0.55 + split_diff * 0.45) * 0.85, 2)
@@ -589,7 +655,6 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         "note": "NBA 例行賽一般主場基準",
     })
 
-    # 2. 近十場狀態
     form_adv = round(max(-3.0, min(3.0, (h_st["l10Margin"] - a_st["l10Margin"]) * 0.22)), 2)
     factors.append({
         "label": "近10場走勢",
@@ -601,7 +666,6 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         "note": f"{game['home_zh']}{h_st['streak']}｜{game['away_zh']}{a_st['streak']}",
     })
 
-    # 3. 賽程疲勞與休息天數
     h_pen = a_pen = 0.0
     if h_st["isB2B"]:
         h_pen -= 2.0
@@ -630,7 +694,6 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         "note": "背靠背體能與輪休變數較高" if (h_st["isB2B"] or a_st["isB2B"]) else "體能條件相對正常",
     })
 
-    # 4. 傷兵名單（保守權重）
     h_out = sum(1 for x in inj["home"] if x["statusEn"] in ("Out", "Doubtful"))
     h_gtd = sum(1 for x in inj["home"] if x["statusEn"] in ("Questionable", "Day-To-Day"))
     a_out = sum(1 for x in inj["away"] if x["statusEn"] in ("Out", "Doubtful"))
@@ -649,7 +712,6 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
 
     model_margin = round(strength + 2.2 + form_adv + rest_adv + inj_adv, 2)
 
-    # 5. 初盤異動
     open_home = odds.get("open_home_spread")
     move_diff = 0.0
     if open_home is not None:
@@ -669,12 +731,10 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
             })
             warnings.append(f"初盤到現盤大幅異動（{dir_txt}），通常與傷兵、輪休或市場資金有關。")
 
-    # 6. 深盤檢查
     if abs(eff_home) >= 11.5:
         tags.append("深盤")
         warnings.append(f"目前讓分達 {abs(eff_home):.1f} 分屬深盤，末節垃圾時間板凳波動較高。")
 
-    # 7. 決策方向與評級
     fav_side = "home" if eff_home < 0 else ("away" if eff_home > 0 else "pk")
     spread_str = format_mag_to_credit(abs(eff_home))
     edge = round(model_margin + eff_home, 2)
@@ -691,10 +751,7 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
     else:
         is_fav_pick = (pick_home and fav_side == "home") or ((not pick_home) and fav_side == "away")
         side_type = "讓分" if is_fav_pick else "受讓"
-        if pick_home:
-            side_key = "home_fav" if is_fav_pick else "home_dog"
-        else:
-            side_key = "away_fav" if is_fav_pick else "away_dog"
+        side_key = ("home_fav" if is_fav_pick else "home_dog") if pick_home else ("away_fav" if is_fav_pick else "away_dog")
         pick_text = f"{pick_zh} {side_type}（{'' if is_fav_pick else '+'}{spread_str}）"
         raw_hk = odds.get("home_hk") if pick_home else odds.get("away_hk")
 
@@ -719,7 +776,6 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         reason = "存在風險提示旗標" if has_wait_risk else "優勢幅度尚在臨界區"
         summary_text = f"模型偏向 {pick_text}（差約 {abs_edge:.1f} 分），但{reason}，建議臨場確認先發與盤口穩定再評估。"
 
-    # 8. 大小分輔助欄位
     s_tot = ((h_st["avgPf"] + a_st["avgPa"]) / 2.0) + ((a_st["avgPf"] + h_st["avgPa"]) / 2.0)
     l_tot = ((h_st["l10Pf"] + a_st["l10Pa"]) / 2.0) + ((a_st["l10Pf"] + h_st["l10Pa"]) / 2.0)
     total_pred = round(s_tot * 0.55 + l_tot * 0.45, 1)
@@ -775,7 +831,7 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         "resultLabel": "待開打",
         "profit": None,
         "settledAt": None,
-    }
+    }, None
 
 
 def extract_pct_from_label(label, fallback=50):
@@ -855,6 +911,9 @@ def main():
     now_short = now_tw.strftime("%m/%d %H:%M")
     now_ms = int(now_tw.timestamp() * 1000)
 
+    fetch_errors = []
+    skip_debug = []
+
     target_tw_keys = [
         (now_tw + timedelta(days=d)).strftime("%Y-%m-%d")
         for d in (-1, 0, 1)
@@ -873,7 +932,7 @@ def main():
     events_by_id = {}
     for d in (-2, -1, 0, 1):
         compact = (now_tw + timedelta(days=d)).strftime("%Y%m%d")
-        data = fetch_json(session, f"{ESPN_BASE}/scoreboard?dates={compact}")
+        data = fetch_json(session, f"{ESPN_BASE}/scoreboard?dates={compact}", fetch_errors, f"sb:{compact}")
         for ev in (data or {}).get("events") or []:
             g = normalize_event(ev)
             if g:
@@ -892,20 +951,19 @@ def main():
         if g["away_id"]:
             unique_team_ids.add(g["away_id"])
     for tid in sorted(unique_team_ids):
-        j = fetch_json(session, f"{ESPN_BASE}/teams/{tid}/schedule?seasontype=2")
-        team_raw_cache[tid] = (j or {}).get("events") or []
+        j = fetch_json(session, f"{ESPN_BASE}/teams/{tid}/schedule?seasontype=2", fetch_errors, f"sched:{tid}")
+        evs = (j or {}).get("events") or []
+        if not evs and j is not None and len(fetch_errors) < 15:
+            fetch_errors.append(f"sched:{tid}:empty")
+        team_raw_cache[tid] = evs
 
     latest_games = []
     dates_grouped = {k: [] for k in target_tw_keys}
 
     for g in window_games:
-        summary = fetch_json(session, f"{ESPN_BASE}/summary?event={g['id']}")
-        pick_odds = parse_espn_odds(dig(summary or {}, "pickcenter", 0), g["home_abbr"], g["away_abbr"])
-        odds = dict(pick_odds or g["odds"] or {})
-        base_odds = g["odds"] or {}
-        for k, v in base_odds.items():
-            if odds.get(k) is None and v is not None:
-                odds[k] = v
+        summary = fetch_json(session, f"{ESPN_BASE}/summary?event={g['id']}", fetch_errors, f"sum:{g['id']}")
+        pick_odds = choose_best_odds((summary or {}).get("pickcenter") or [], g["home_abbr"], g["away_abbr"])
+        odds = merge_odds_dicts(pick_odds, g["odds"])
 
         prev_g = prev_games_map.get(g["id"]) or {}
         if odds.get("open_home_spread") is None and prev_g.get("open_home_spread") is not None:
@@ -1007,7 +1065,7 @@ def main():
         dates_grouped[g["tw_date_key"]].append(entry)
 
         if g["state"] == "pre":
-            snap = analyze_for_backtest(g, h_st, a_st, inj, odds, now_short)
+            snap, reason = analyze_for_backtest(g, h_st, a_st, inj, odds, now_short)
             if snap:
                 existing = bt_map.get(g["id"])
                 if existing and not existing.get("settled"):
@@ -1016,6 +1074,17 @@ def main():
                     if existing.get("openHomeSpread") is not None and snap.get("openHomeSpread") is None:
                         snap["openHomeSpread"] = existing["openHomeSpread"]
                 bt_map[g["id"]] = snap
+            else:
+                skip_debug.append({
+                    "id": g["id"],
+                    "match": f"{g['away_abbr']}@{g['home_abbr']}",
+                    "date": g["tw_date_key"],
+                    "state": g["state"],
+                    "reason": reason,
+                    "has_h_st": h_st is not None,
+                    "has_a_st": a_st is not None,
+                    "home_spread": odds.get("home_spread"),
+                })
         elif g["state"] == "post":
             rec = bt_map.get(g["id"])
             if rec and not rec.get("settled"):
@@ -1030,7 +1099,7 @@ def main():
         if checked_old >= 20:
             break
         checked_old += 1
-        old_sum = fetch_json(session, f"{ESPN_BASE}/summary?event={gid}")
+        old_sum = fetch_json(session, f"{ESPN_BASE}/summary?event={gid}", fetch_errors, f"oldsum:{gid}")
         comp = dig(old_sum or {}, "header", "competitions", 0)
         if not comp:
             continue
@@ -1053,14 +1122,24 @@ def main():
     save_json_file(LATEST_PATH, latest_payload)
 
     bt_records = sorted(bt_map.values(), key=lambda r: r.get("dateMs") or 0, reverse=True)
+    debug_info = {
+        "window_games": len(window_games),
+        "scoreboard_raw": len(events_by_id),
+        "teams_total": len(unique_team_ids),
+        "teams_with_events": sum(1 for v in team_raw_cache.values() if v),
+        "fetch_errors": fetch_errors[:12],
+        "skipped": skip_debug[:15],
+    }
     bt_payload = {
         "updated_at": now_iso,
         "updated_at_tw": now_short,
+        "debug": debug_info,
         "summary": compute_bt_summary(bt_records),
         "records": bt_records,
     }
     save_json_file(BACKTEST_PATH, bt_payload)
     print(f"OK: {len(latest_games)} games written, {len(bt_records)} backtest records stored.")
+    print("DEBUG:", json.dumps(debug_info, ensure_ascii=False))
 
 
 if __name__ == "__main__":
