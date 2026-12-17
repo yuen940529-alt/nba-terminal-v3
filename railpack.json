@@ -1,1 +1,6 @@
-
+{
+  "$schema": "https://schema.railpack.com",
+  "deploy": {
+    "startCommand": "python scripts/monitor_daemon.py"
+  }
+}
