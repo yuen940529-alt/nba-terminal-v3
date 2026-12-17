@@ -15,6 +15,13 @@ DATA_DIR = os.path.join(ROOT_DIR, "data")
 LATEST_PATH = os.path.join(DATA_DIR, "latest_games.json")
 BACKTEST_PATH = os.path.join(DATA_DIR, "backtest_log.json")
 
+# 與 index.html v2_novig 完全對齊的模型常數
+MODEL_VER = "v2_novig"
+HOME_COURT = 2.4
+SPREAD_SIGMA = 11.5
+TOTAL_SIGMA = 16.5
+INV_PHI0 = 2.506628  # sqrt(2 * pi)
+
 TEAM_ZH = {
     "ATL": "老鷹", "BOS": "塞爾提克", "BKN": "籃網", "BRK": "籃網",
     "CHA": "黃蜂", "CHO": "黃蜂", "CHI": "公牛", "CLE": "騎士",
@@ -58,6 +65,10 @@ try:
     _ET_ZONE = ZoneInfo("America/New_York")
 except Exception:
     _ET_ZONE = None
+
+
+def clamp(v, lo, hi):
+    return max(lo, min(hi, v))
 
 
 def norm_abbr(abbr):
@@ -159,11 +170,11 @@ def tr_injury_text(text):
     return out
 
 
-# ===== 台灣信用版盤口換算與鏡像結算引擎 =====
+# ===== 台灣信用版換算、去抽水公允盤與鏡像結算引擎 =====
 def format_mag_to_credit(mag):
     if mag is None or not math.isfinite(mag):
         return "--"
-    m = abs(float(mag))
+    m = max(0.0, abs(float(mag)))
     if m < 0.01:
         return "平手"
     frac = m - math.floor(m)
@@ -172,7 +183,7 @@ def format_mag_to_credit(mag):
     base = int(round(m))
     adj_pct = int(round((base - m) * 200))
     if adj_pct == 0:
-        return f"{base}平"
+        return "平手" if base == 0 else f"{base}平"
     return f"{base}{'+' if adj_pct > 0 else '-'}{abs(adj_pct)}"
 
 
@@ -188,6 +199,81 @@ def format_total_to_credit(val):
     if adj_pct == 0:
         return f"{base}平"
     return f"{base}{'+' if adj_pct > 0 else '-'}{abs(adj_pct)}"
+
+
+def format_mag_to_credit_approx(mag):
+    if mag is None or not math.isfinite(mag):
+        return "--"
+    return format_mag_to_credit(round(max(0.0, abs(float(mag))) * 8.0) / 8.0)
+
+
+def format_total_to_credit_approx(val):
+    if val is None or not math.isfinite(val):
+        return "--"
+    return format_total_to_credit(round(max(0.0, abs(float(val))) * 8.0) / 8.0)
+
+
+def compute_no_vig_spread(home_spread, home_hk, away_hk):
+    if home_spread is None or not math.isfinite(home_spread):
+        return {"valid": False}
+    if (
+        home_hk is None
+        or away_hk is None
+        or not math.isfinite(home_hk)
+        or not math.isfinite(away_hk)
+        or home_hk <= 0
+        or away_hk <= 0
+    ):
+        return {"valid": False}
+    p_h_raw = 1.0 / (1.0 + home_hk)
+    p_a_raw = 1.0 / (1.0 + away_hk)
+    total_p = p_h_raw + p_a_raw
+    vig_pct = round((total_p - 1.0) * 100.0, 1)
+    p_h = p_h_raw / total_p
+    shift = clamp(INV_PHI0 * SPREAD_SIGMA * (p_h - 0.5), -1.5, 1.5)
+    fair_home_spread = round(home_spread - shift, 3)
+    fair_fav_side = "home" if fair_home_spread < -0.062 else ("away" if fair_home_spread > 0.062 else "pk")
+    fair_display = "平手" if fair_fav_side == "pk" else format_mag_to_credit_approx(abs(fair_home_spread))
+    return {
+        "valid": True,
+        "pH": round(p_h, 4),
+        "pA": round(1.0 - p_h, 4),
+        "vigPct": vig_pct,
+        "shift": round(shift, 3),
+        "fairHomeSpread": fair_home_spread,
+        "fairFavSide": fair_fav_side,
+        "fairDisplay": fair_display,
+    }
+
+
+def compute_no_vig_total(total, over_hk, under_hk):
+    if total is None or not math.isfinite(total):
+        return {"valid": False}
+    if (
+        over_hk is None
+        or under_hk is None
+        or not math.isfinite(over_hk)
+        or not math.isfinite(under_hk)
+        or over_hk <= 0
+        or under_hk <= 0
+    ):
+        return {"valid": False}
+    p_o_raw = 1.0 / (1.0 + over_hk)
+    p_u_raw = 1.0 / (1.0 + under_hk)
+    total_p = p_o_raw + p_u_raw
+    vig_pct = round((total_p - 1.0) * 100.0, 1)
+    p_o = p_o_raw / total_p
+    shift = clamp(INV_PHI0 * TOTAL_SIGMA * (p_o - 0.5), -2.0, 2.0)
+    fair_total = round(total + shift, 2)
+    return {
+        "valid": True,
+        "pO": round(p_o, 4),
+        "pU": round(1.0 - p_o, 4),
+        "vigPct": vig_pct,
+        "shift": round(shift, 2),
+        "fairTotal": fair_total,
+        "fairDisplay": format_total_to_credit_approx(fair_total),
+    }
 
 
 def parse_credit_line(raw, is_total=False):
@@ -397,7 +483,10 @@ def choose_best_odds(odds_list, home_abbr, away_abbr):
             parsed.append(p)
     if not parsed:
         return None
-    dk_with_spread = [p for p in parsed if p.get("home_spread") is not None and re.search(r"draft\s*king", str(p.get("odds_provider", "")), re.I)]
+    dk_with_spread = [
+        p for p in parsed
+        if p.get("home_spread") is not None and re.search(r"draft\s*king", str(p.get("odds_provider", "")), re.I)
+    ]
     if dk_with_spread:
         return dk_with_spread[0]
     any_with_spread = [p for p in parsed if p.get("home_spread") is not None]
@@ -550,6 +639,8 @@ def compute_team_stats(raw_events, team_id, target_et_date):
 
     return {
         "rec": f"{w}-{l}",
+        "homeN": len(home_g),
+        "roadN": len(road_g),
         "homeRec": f"{hw}-{len(home_g) - hw}",
         "roadRec": f"{rw}-{len(road_g) - rw}",
         "avgPf": round(avg_pf, 2),
@@ -620,7 +711,7 @@ def extract_starters(summary_data, home_id, away_id):
     return out
 
 
-# ===== 量化規則分析與回測快照產生器（對齊 index.html） =====
+# ===== v2_novig 校準量化分析與回測快照產生器（對齊 index.html） =====
 def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
     if not h_st:
         return None, "no_home_stats"
@@ -635,37 +726,38 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
     factors = []
     warnings = []
     tags = []
+    wait_reasons = []
 
+    # 1. 純實力差（先扣各自場地固有紅利，避免跟 HOME_COURT 重複加分）
     season_diff = h_st["avgMargin"] - a_st["avgMargin"]
-    split_diff = h_st["homeMargin"] - a_st["roadMargin"]
-    strength = round((season_diff * 0.55 + split_diff * 0.45) * 0.85, 2)
+    split_adj_diff = (h_st["homeMargin"] - HOME_COURT) - (a_st["roadMargin"] + HOME_COURT)
+    w_season = 0.85 if (h_st["homeN"] < 4 or a_st["roadN"] < 4) else 0.70
+    strength_raw = (season_diff * w_season + split_adj_diff * (1.0 - w_season)) * 0.92
     factors.append({
-        "label": "主客場實力差",
-        "valText": (
-            f"{game['home_zh']}主({h_st['homeRec']}/{h_st['homeMargin']:+.1f}) vs "
-            f"{game['away_zh']}客({a_st['roadRec']}/{a_st['roadMargin']:+.1f})"
-        ),
-        "impact": strength,
-        "note": "綜合整季與主客淨勝分差",
+        "label": "純實力差(去場地偏誤)",
+        "valText": f"{game['home_zh']}總{h_st['avgMargin']:+.1f} vs {game['away_zh']}總{a_st['avgMargin']:+.1f}",
+        "impact": round(strength_raw, 2),
+        "note": f"整季占{int(round(w_season * 100))}%＋主客去偏誤{int(round((1.0 - w_season) * 100))}%（回歸0.92）",
     })
     factors.append({
-        "label": "主場優勢加成",
+        "label": "主場優勢(單次)",
         "valText": f"{game['home_zh']} 主場",
-        "impact": 2.2,
-        "note": "NBA 例行賽一般主場基準",
+        "impact": HOME_COURT,
+        "note": "NBA 例行賽單次主場基準（已修正重複加分）",
     })
 
-    form_adv = round(max(-3.0, min(3.0, (h_st["l10Margin"] - a_st["l10Margin"]) * 0.22)), 2)
+    # 2. 近 10 場相對自己整季的起伏波動
+    h_delta = h_st["l10Margin"] - h_st["avgMargin"]
+    a_delta = a_st["l10Margin"] - a_st["avgMargin"]
+    form_adv = clamp((h_delta - a_delta) * 0.25, -2.0, 2.0)
     factors.append({
-        "label": "近10場走勢",
-        "valText": (
-            f"{game['home_zh']} {h_st['l10Rec']}({h_st['l10Margin']:+.1f}) / "
-            f"{game['away_zh']} {a_st['l10Rec']}({a_st['l10Margin']:+.1f})"
-        ),
-        "impact": form_adv,
-        "note": f"{game['home_zh']}{h_st['streak']}｜{game['away_zh']}{a_st['streak']}",
+        "label": "近10場狀態波動",
+        "valText": f"{game['home_zh']} {h_st['l10Rec']}({h_delta:+.1f}) / {game['away_zh']} {a_st['l10Rec']}({a_delta:+.1f})",
+        "impact": round(form_adv, 2),
+        "note": f"{game['home_zh']}{h_st['streak']}｜{game['away_zh']}{a_st['streak']}（相對整季均值）",
     })
 
+    # 3. 賽程疲勞與休息
     h_pen = a_pen = 0.0
     if h_st["isB2B"]:
         h_pen -= 2.0
@@ -673,7 +765,7 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
     elif h_st["is3in4"]:
         h_pen -= 0.7
     elif (h_st["diffDays"] or 0) >= 3:
-        h_pen += 0.4
+        h_pen += 0.35
 
     if a_st["isB2B"]:
         a_pen -= 2.6
@@ -682,36 +774,38 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
     elif a_st["is3in4"]:
         a_pen -= 0.9
     elif (a_st["diffDays"] or 0) >= 3:
-        a_pen += 0.4
+        a_pen += 0.35
 
-    rest_adv = round(h_pen - a_pen, 2)
+    rest_adv = h_pen - a_pen
     h_txt = "B2B" if h_st["isB2B"] else ("4天3戰" if h_st["is3in4"] else f"休{max(0, (h_st['diffDays'] or 1) - 1)}天")
     a_txt = "B2B" if a_st["isB2B"] else ("4天3戰" if a_st["is3in4"] else f"休{max(0, (a_st['diffDays'] or 1) - 1)}天")
     factors.append({
         "label": "賽程疲勞/休息",
         "valText": f"{game['home_zh']} {h_txt} / {game['away_zh']} {a_txt}",
-        "impact": rest_adv,
+        "impact": round(rest_adv, 2),
         "note": "背靠背體能與輪休變數較高" if (h_st["isB2B"] or a_st["isB2B"]) else "體能條件相對正常",
     })
 
+    # 4. 傷兵人數（保守權重）
     h_out = sum(1 for x in inj["home"] if x["statusEn"] in ("Out", "Doubtful"))
     h_gtd = sum(1 for x in inj["home"] if x["statusEn"] in ("Questionable", "Day-To-Day"))
     a_out = sum(1 for x in inj["away"] if x["statusEn"] in ("Out", "Doubtful"))
     a_gtd = sum(1 for x in inj["away"] if x["statusEn"] in ("Questionable", "Day-To-Day"))
-    inj_adv = round(max(-1.8, min(1.8, (a_out - h_out) * 0.45)), 2)
+    inj_adv = clamp((a_out - h_out) * 0.40, -1.6, 1.6)
     if inj["home"] or inj["away"]:
         factors.append({
             "label": "傷兵人數(保守)",
             "valText": f"{game['home_zh']} 缺{h_out}/GTD{h_gtd}｜{game['away_zh']} 缺{a_out}/GTD{a_gtd}",
-            "impact": inj_adv,
+            "impact": round(inj_adv, 2),
             "note": "免費來源無主力戰力權重，僅做輕微調整",
         })
         if h_gtd + a_gtd >= 2:
             tags.append("傷兵GTD")
             warnings.append(f"兩隊合計有 {h_gtd + a_gtd} 名 GTD/每日觀察球員，建議臨場確認先發名單。")
 
-    model_margin = round(strength + 2.2 + form_adv + rest_adv + inj_adv, 2)
+    model_margin = round(strength_raw + HOME_COURT + form_adv + rest_adv + inj_adv, 2)
 
+    # 5. 初盤異動
     open_home = odds.get("open_home_spread")
     move_diff = 0.0
     if open_home is not None:
@@ -727,17 +821,23 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
                 "label": "國際盤異動",
                 "valText": f"{format_mag_to_credit(abs(open_home))} → {format_mag_to_credit(abs(eff_home))}",
                 "impact": 0,
-                "note": f"{dir_txt}（請留意消息面）",
+                "note": f"{dir_txt}（留意傷兵或資金動向）",
             })
             warnings.append(f"初盤到現盤大幅異動（{dir_txt}），通常與傷兵、輪休或市場資金有關。")
 
+    # 6. 深盤檢查
     if abs(eff_home) >= 11.5:
         tags.append("深盤")
         warnings.append(f"目前讓分達 {abs(eff_home):.1f} 分屬深盤，末節垃圾時間板凳波動較高。")
 
+    # 7. 去抽水公允盤換算（用去水等效線評估空間，但結算保留真實開盤線與水位）
+    nv = compute_no_vig_spread(eff_home, odds.get("home_hk"), odds.get("away_hk"))
+    eval_home_eff = nv["fairHomeSpread"] if nv["valid"] else eff_home
+    eval_is_novig = bool(nv["valid"])
+
     fav_side = "home" if eff_home < 0 else ("away" if eff_home > 0 else "pk")
     spread_str = format_mag_to_credit(abs(eff_home))
-    edge = round(model_margin + eff_home, 2)
+    edge = round(model_margin + eval_home_eff, 2)
     pick_home = edge >= 0
     pick_zh = game["home_zh"] if pick_home else game["away_zh"]
     abs_edge = abs(edge)
@@ -757,38 +857,61 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
 
     spread_hk_defaulted = raw_hk is None
     spread_hk = raw_hk if raw_hk is not None else 0.91
-    if raw_hk is not None and raw_hk < 0.85:
-        warnings.append(f"推薦方向當前水位僅 {raw_hk:.2f}，抽水偏高影響期望值。")
 
-    big_reverse_move = (abs(move_diff) >= 2.2) and ((pick_home and move_diff > 0) or ((not pick_home) and move_diff < 0))
-    if big_reverse_move:
-        warnings.append(f"模型偏向 {pick_zh}，但國際盤大幅反向移動，建議先查傷兵新聞。")
+    # 8. 校準後風險把關條件
+    pick_is_b2b = (pick_home and h_st["isB2B"]) or ((not pick_home) and a_st["isB2B"])
+    opp_is_b2b = (pick_home and a_st["isB2B"]) or ((not pick_home) and h_st["isB2B"])
+    if pick_is_b2b:
+        wait_reasons.append("推薦側 B2B")
+        warnings.append(f"{pick_zh} 屬於背靠背（B2B）出賽，體能下滑與臨時輪休變數大，已強制降為觀望。")
+    elif opp_is_b2b:
+        warnings.append("對手處於 B2B，建議臨場確認雙方先發有無輪休異動。")
 
-    has_wait_risk = (h_gtd + a_gtd >= 2) or big_reverse_move or abs(eff_home) >= 12.5 or (raw_hk is not None and raw_hk < 0.85)
-    if abs_edge < 1.2:
+    if raw_hk is not None and raw_hk <= 0.85:
+        wait_reasons.append(f"低水位 {raw_hk:.2f}")
+        warnings.append(f"推薦方向當前水位僅 {raw_hk:.2f}（≤ 0.85），抽水偏高影響期望值，已強制降為觀望。")
+
+    reverse_move = (abs(move_diff) >= 1.5) and ((pick_home and move_diff > 0) or ((not pick_home) and move_diff < 0))
+    if reverse_move:
+        wait_reasons.append(f"反向變盤 {abs(move_diff):.1f} 分")
+        warnings.append(f"模型偏向 {pick_zh}，但國際盤反向移動達 {abs(move_diff):.1f} 分，建議先查傷兵新聞。")
+    elif abs(move_diff) >= 2.5:
+        warnings.append(f"國際盤已同向追深 {abs(move_diff):.1f} 分，請留意是否已錯過好價。")
+
+    if h_gtd + a_gtd >= 2:
+        wait_reasons.append("多名傷兵 GTD")
+    if abs(eff_home) >= 12.5:
+        wait_reasons.append("深盤風險")
+
+    base_line_txt = "DK去水等效線" if eval_is_novig else "盤口"
+    if abs_edge < 1.5:
         rating, rating_zh = "avoid", "不可碰"
-        summary_text = f"模型預估主隊 {model_margin:+.1f} 分，與盤口優勢差距僅 {abs_edge:.1f} 分，屬於貼盤區間，缺乏明確優勢空間。"
-    elif abs_edge >= 2.5 and not has_wait_risk:
+        summary_text = f"模型預估主隊 {model_margin:+.1f} 分，相對{base_line_txt}差距僅 {abs_edge:.1f} 分，屬貼盤區間，缺乏足夠安全邊際。"
+    elif abs_edge >= 3.0 and len(wait_reasons) == 0:
         rating, rating_zh = "playable", "可碰"
-        summary_text = f"模型預估主隊 {model_margin:+.1f} 分，相對盤口具約 {abs_edge:.1f} 分空間，且暫無明顯風險旗標，可留意 {pick_text}。"
+        summary_text = f"模型預估主隊 {model_margin:+.1f} 分，相對{base_line_txt}具約 {abs_edge:.1f} 分空間且暫無強制風險旗標，可留意 {pick_text}。"
     else:
         rating, rating_zh = "wait", "觀望"
-        reason = "存在風險提示旗標" if has_wait_risk else "優勢幅度尚在臨界區"
-        summary_text = f"模型偏向 {pick_text}（差約 {abs_edge:.1f} 分），但{reason}，建議臨場確認先發與盤口穩定再評估。"
+        r_txt = f"觸發風險把關（{'、'.join(wait_reasons)}）" if wait_reasons else "空間仍在 1.5～3.0 分臨界區"
+        summary_text = f"模型偏向 {pick_text}（相對{base_line_txt}差約 {abs_edge:.1f} 分），但{r_txt}，建議臨場再確認。"
 
+    # 9. 大小分輔助參考（亦套用去抽水線）
     s_tot = ((h_st["avgPf"] + a_st["avgPa"]) / 2.0) + ((a_st["avgPf"] + h_st["avgPa"]) / 2.0)
     l_tot = ((h_st["l10Pf"] + a_st["l10Pa"]) / 2.0) + ((a_st["l10Pf"] + h_st["l10Pa"]) / 2.0)
-    total_pred = round(s_tot * 0.55 + l_tot * 0.45, 1)
+    total_pred = round(s_tot * 0.65 + l_tot * 0.35, 1)
     total_val = odds.get("total")
-    total_edge = round(total_pred - total_val, 1) if total_val is not None else None
+    nvt = compute_no_vig_total(total_val, odds.get("over_hk"), odds.get("under_hk"))
+    eval_tot = nvt["fairTotal"] if nvt["valid"] else total_val
+    total_edge = round(total_pred - eval_tot, 1) if eval_tot is not None else None
     total_hint = "--"
     if total_edge is not None:
-        if abs(total_edge) < 2.5:
+        if abs(total_edge) < 3.0:
             total_hint = "貼盤（大小分不建議硬追）"
         else:
             total_hint = f"偏大分（空間 +{total_edge:.1f}）" if total_edge > 0 else f"偏小分（空間 {total_edge:.1f}）"
 
     return {
+        "modelVer": MODEL_VER,
         "gameId": game["id"],
         "dateKey": game["tw_date_key"],
         "dateMs": game["date_ms"],
@@ -800,9 +923,14 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         "spreadStr": spread_str,
         "spreadEffHome": eff_home,
         "openHomeSpread": open_home,
+        "fairSpreadDisplay": nv["fairDisplay"] if nv["valid"] else None,
+        "fairEffHome": nv["fairHomeSpread"] if nv["valid"] else None,
+        "vigPct": nv["vigPct"] if nv["valid"] else None,
         "spreadHk": spread_hk,
         "spreadHkDefaulted": spread_hk_defaulted,
         "totalStr": format_total_to_credit(total_val) if total_val is not None else None,
+        "fairTotalDisplay": nvt["fairDisplay"] if nvt["valid"] else None,
+        "totalVigPct": nvt["vigPct"] if nvt["valid"] else None,
         "totalHk": odds.get("over_hk"),
         "totalPred": total_pred,
         "totalEdge": total_edge,
@@ -876,7 +1004,15 @@ def compute_bt_summary(records):
         tag: calc_bucket([r for r in settled if tag in (r.get("tags") or [])])
         for tag in ("B2B", "大幅變盤", "深盤", "傷兵GTD")
     }
-    return {"overall": overall, "byRating": by_rating, "bySide": by_side, "byTag": by_tag}
+    vers = sorted({(r.get("modelVer") or "v1") for r in records})
+    by_model_ver = {ver: calc_bucket([r for r in settled if (r.get("modelVer") or "v1") == ver]) for ver in vers}
+    return {
+        "overall": overall,
+        "byRating": by_rating,
+        "bySide": by_side,
+        "byTag": by_tag,
+        "byModelVer": by_model_ver,
+    }
 
 
 def settle_record(rec, home_score, away_score, now_text):
@@ -985,6 +1121,7 @@ def main():
                 moves = moves[:20]
                 last_update = now_short
 
+        nv = compute_no_vig_spread(odds.get("home_spread"), odds.get("home_hk"), odds.get("away_hk"))
         h_st = compute_team_stats(team_raw_cache.get(g["home_id"], []), g["home_id"], g["et_date_key"])
         a_st = compute_team_stats(team_raw_cache.get(g["away_id"], []), g["away_id"], g["et_date_key"])
         inj = extract_injuries(summary, g["home_id"], g["away_id"])
@@ -1047,6 +1184,9 @@ def main():
             "spread": odds.get("home_spread"),
             "open_home_spread": odds.get("open_home_spread"),
             "open_spread": odds.get("open_home_spread"),
+            "fair_home_spread": nv["fairHomeSpread"] if nv["valid"] else None,
+            "fair_spread_display": nv["fairDisplay"] if nv["valid"] else None,
+            "vig_pct": nv["vigPct"] if nv["valid"] else None,
             "total": odds.get("total"),
             "over_under": odds.get("total"),
             "open_total": odds.get("open_total"),
@@ -1116,6 +1256,7 @@ def main():
     latest_payload = {
         "updated_at": now_iso,
         "updated_at_tw": now_short,
+        "model_ver": MODEL_VER,
         "games": latest_games,
         "dates": dates_grouped,
     }
@@ -1123,6 +1264,7 @@ def main():
 
     bt_records = sorted(bt_map.values(), key=lambda r: r.get("dateMs") or 0, reverse=True)
     debug_info = {
+        "model_ver": MODEL_VER,
         "window_games": len(window_games),
         "scoreboard_raw": len(events_by_id),
         "teams_total": len(unique_team_ids),
@@ -1133,12 +1275,13 @@ def main():
     bt_payload = {
         "updated_at": now_iso,
         "updated_at_tw": now_short,
+        "model_ver": MODEL_VER,
         "debug": debug_info,
         "summary": compute_bt_summary(bt_records),
         "records": bt_records,
     }
     save_json_file(BACKTEST_PATH, bt_payload)
-    print(f"OK: {len(latest_games)} games written, {len(bt_records)} backtest records stored.")
+    print(f"OK [{MODEL_VER}]: {len(latest_games)} games written, {len(bt_records)} backtest records stored.")
     print("DEBUG:", json.dumps(debug_info, ensure_ascii=False))
 
 
