@@ -9,24 +9,26 @@
 <title>NBA 即時看盤 Pro</title>
 <style>
   :root {
-    --bg: #f3f4f6;
+    --bg: #f1f5f9;
     --card: #ffffff;
     --dark: #111827;
     --dark2: #1f2937;
-    --border: #e5e7eb;
-    --text: #111827;
-    --muted: #6b7280;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
     --amber: #f59e0b;
     --amber-bg: #fef3c7;
     --amber-text: #92400e;
     --green: #10b981;
     --green-bg: #d1fae5;
     --green-text: #065f46;
-    --red: #ef4444;
+    --red: #dc2626;
     --red-bg: #fee2e2;
     --red-text: #991b1b;
-    --blue: #2563eb;
+    --blue: #0284c7;
     --blue-bg: #dbeafe;
+    --teal-hdr: #1e6070;
+    --teal-sub: #d7ecf0;
     --slate-bg: #f1f5f9;
     --slate-text: #475569;
     --safe-top: env(safe-area-inset-top, 0px);
@@ -59,13 +61,9 @@
     border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
   }
-  .icon-btn.active { background: var(--amber); color: #111827; border-color: var(--amber); }
   .date-bar {
     display: flex; align-items: center; justify-content: space-between;
     margin-top: 8px; gap: 6px;
-  }
-  .date-nav {
-    display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center;
   }
   .date-label {
     background: #1f2937; border: 1px solid #374151; color: #fff;
@@ -95,7 +93,7 @@
   .mini-btn.amber { background: var(--amber); border-color: var(--amber); color: #111827; }
 
   /* Layout container */
-  .wrap { padding: 10px 10px calc(76px + var(--safe-bot)); max-width: 680px; margin: 0 auto; }
+  .wrap { padding: 8px 8px calc(76px + var(--safe-bot)); max-width: 680px; margin: 0 auto; }
   .wrap.no-tabs { padding-bottom: calc(28px + var(--safe-bot)); }
 
   /* Cards */
@@ -112,7 +110,7 @@
   /* Badges / Pills */
   .badge {
     display: inline-flex; align-items: center; gap: 2px;
-    padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    padding: 1px 5px; border-radius: 5px; font-size: 10px; font-weight: 700; white-space: nowrap;
   }
   .b-green { background: var(--green-bg); color: var(--green-text); }
   .b-amber { background: var(--amber-bg); color: var(--amber-text); }
@@ -122,47 +120,101 @@
   .b-dark { background: #111827; color: #fff; }
 
   /* Filter strip */
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; scrollbar-width: none; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 7px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    border: 1px solid var(--border); background: #fff; color: #374151;
-    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: #fff; color: #334155;
+    border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600;
     white-space: nowrap; cursor: pointer;
   }
   .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
 
-  /* Game List Card */
-  .game-card {
-    background: #fff; border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 12px; margin-bottom: 9px; cursor: pointer;
-    box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  /* Credit-style Table Header & Game Rows (bkd099 style) */
+  .bk-hdr {
+    display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; gap: 6px;
+    background: var(--teal-hdr); color: #fff;
+    padding: 7px 10px; border-radius: 9px 9px 0 0;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
   }
-  .game-card:active { background: #f9fafb; }
-  .gc-top {
+  .bk-hdr-c { text-align: center; border-left: 1px solid rgba(255,255,255,.22); padding-left: 4px; }
+  .bk-list {
+    background: #fff; border: 1px solid #cbd5e1; border-top: none;
+    border-radius: 0 0 10px 10px; overflow: hidden;
+  }
+  .bk-card {
+    border-bottom: 2px solid #e2e8f0; cursor: pointer; background: #fff;
+  }
+  .bk-card:last-child { border-bottom: none; }
+  .bk-card:active { background: #f8fafc; }
+  .bk-meta {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    font-size: 12px; color: var(--muted); margin-bottom: 7px;
+    background: var(--teal-sub); color: #0f4c5c;
+    padding: 4px 9px; font-size: 11px; font-weight: 700;
   }
-  .gc-top .live-txt { color: var(--red); font-weight: 700; }
-  .gc-row {
-    display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px;
-    padding: 3px 0;
+  .bk-meta-l { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bk-meta-l .live-txt { color: #dc2626; font-weight: 800; }
+  .bk-meta-r { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .bk-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; gap: 6px;
+    align-items: center; padding: 7px 9px;
+    border-bottom: 1px solid #f1f5f9;
   }
-  .gc-team { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 700; min-width: 0; }
-  .gc-role { font-size: 10px; font-weight: 700; color: var(--muted); background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
-  .gc-score { font-size: 18px; font-weight: 800; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
-  .gc-line {
-    font-size: 12px; font-weight: 700; text-align: right; min-width: 58px;
-    color: #991b1b; font-variant-numeric: tabular-nums;
+  .bk-team-cell {
+    display: flex; align-items: center; gap: 5px; min-width: 0;
   }
-  .gc-odds {
-    font-size: 11px; color: var(--muted); min-width: 32px; text-align: right; font-variant-numeric: tabular-nums;
+  .bk-sq {
+    width: 20px; height: 20px; border-radius: 4px; color: #fff;
+    font-size: 11px; font-weight: 800; display: inline-flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .gc-ft {
-    margin-top: 7px; padding-top: 7px; border-top: 1px dashed #e5e7eb;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px;
-    font-size: 12px;
+  .bk-sq-h { background: #b91c1c; }
+  .bk-sq-a { background: #0369a1; }
+  .bk-tname {
+    font-size: 14px; font-weight: 800; color: #0f172a;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .gc-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .bk-score {
+    margin-left: auto; font-size: 16px; font-weight: 900; color: #0f172a;
+    font-variant-numeric: tabular-nums; padding-left: 3px; flex-shrink: 0;
+  }
+  .bk-line-cell {
+    display: grid; grid-template-columns: 1fr 33px; gap: 3px; align-items: center;
+    border-left: 1px solid #e2e8f0; padding-left: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .bk-num {
+    text-align: right; font-size: 13px; font-weight: 800; color: #b91c1c;
+    white-space: nowrap; letter-spacing: -0.2px;
+  }
+  .bk-num.tot { color: #1e293b; }
+  .bk-odds {
+    text-align: right; font-size: 12px; font-weight: 700; color: #dc2626;
+    white-space: nowrap;
+  }
+  .bk-odds.mkt { color: #475569; }
+  .bk-ft {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 9px 7px; background: #f8fafc; font-size: 12px;
+  }
+  .bk-ft-l { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; }
+  .bk-pick { font-weight: 700; color: #1e293b; font-size: 12px; }
+  .bk-edit-btn {
+    border: 1px solid #f59e0b; background: #fffbeb; color: #92400e;
+    border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 800;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .bk-diff {
+    padding: 3px 9px 6px; background: #fffbeb;
+    font-size: 11px; font-weight: 700; color: #b45309;
+    border-top: 1px dashed #fde68a;
+  }
+  @media (max-width: 375px) {
+    .bk-hdr, .bk-row { grid-template-columns: minmax(0, 1fr) 88px 88px; gap: 4px; }
+    .bk-num { font-size: 12px; }
+    .bk-odds { font-size: 11px; }
+    .bk-tname { font-size: 13px; }
+    .bk-line-cell { grid-template-columns: 1fr 29px; gap: 2px; padding-left: 4px; }
+  }
 
   /* Detail Header */
   .detail-top {
@@ -172,13 +224,16 @@
   .sb-grid {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; gap: 8px;
   }
-  .sb-team-name { font-size: 17px; font-weight: 800; }
+  .sb-team-name { font-size: 16px; font-weight: 800; }
   .sb-team-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .sb-score-big { font-size: 32px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.05; margin-top: 4px; }
-  .sb-mid { min-width: 82px; }
+  .sb-mid { min-width: 78px; }
   .sb-state { font-size: 13px; font-weight: 800; }
   .sb-state.live { color: var(--red); }
   .sb-clock { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .gc-role { font-size: 10px; font-weight: 700; color: #fff; padding: 1px 4px; border-radius: 4px; vertical-align: middle; }
+  .gc-role.h { background: #b91c1c; }
+  .gc-role.a { background: #0369a1; }
   .q-table {
     width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; text-align: center;
     font-variant-numeric: tabular-nums;
@@ -190,12 +245,12 @@
   /* Lines Comparison Grid */
   .line-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .line-box {
-    background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px; text-align: center;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px; text-align: center;
   }
   .line-box.credit { background: #fffbeb; border-color: #fcd34d; }
   .lb-title { font-size: 11px; color: var(--muted); font-weight: 600; }
   .lb-main { font-size: 15px; font-weight: 800; margin-top: 3px; color: var(--text); }
-  .lb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .lb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
   .diff-banner {
     margin-top: 8px; padding: 7px 9px; border-radius: 8px; font-size: 12px; font-weight: 600;
     background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
@@ -252,7 +307,7 @@
 
   /* Clickable link values */
   .link-val {
-    color: var(--blue); text-decoration: underline; text-underline-offset: 2px;
+    color: #2563eb; text-decoration: underline; text-underline-offset: 2px;
     font-weight: 700; cursor: pointer;
   }
   .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -284,10 +339,10 @@
     padding: 10px 11px; margin-bottom: 8px; cursor: pointer;
   }
   .bt-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .bt-sub { font-size: 12px; color: #374151; margin-top: 4px; }
+  .bt-sub { font-size: 12px; color: #374151; margin-top: 5px; line-height: 1.5; }
   .bt-exp {
     margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e5e7eb;
-    font-size: 12px; color: #374151;
+    font-size: 12px; color: #374151; line-height: 1.5;
   }
 
   /* Bottom Sticky Tab Bar */
@@ -309,32 +364,49 @@
     background: rgba(17,24,39,.58); display: flex; align-items: flex-end; justify-content: center;
   }
   .sheet {
-    background: #fff; width: 100%; max-width: 640px; max-height: 86vh;
+    background: #fff; width: 100%; max-width: 640px; max-height: 90vh;
     border-radius: 16px 16px 0 0; padding: 14px 14px calc(18px + var(--safe-bot));
     overflow-y: auto;
   }
   .sheet-hd {
     display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
     font-weight: 800; font-size: 15px;
   }
-  .form-lbl { font-size: 12px; font-weight: 700; color: #374151; margin: 10px 0 4px; display: block; }
+  .form-lbl { font-size: 12px; font-weight: 700; color: #334155; margin: 9px 0 4px; display: block; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .inp {
-    width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px;
-    font-size: 14px; font-weight: 600; background: #fff;
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 14px; font-weight: 700; background: #fff;
   }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .seg button {
-    padding: 8px 6px; border: 1px solid #d1d5db; border-radius: 8px;
-    background: #f9fafb; font-weight: 700; font-size: 13px; color: #374151; cursor: pointer;
+    padding: 8px 6px; border: 1px solid #cbd5e1; border-radius: 8px;
+    background: #f8fafc; font-weight: 700; font-size: 13px; color: #334155; cursor: pointer;
   }
   .seg button.active { background: var(--dark); color: var(--amber); border-color: var(--dark); }
+  .nudge-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 5px;
+  }
+  .nudge-btn {
+    padding: 6px 2px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+    border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    text-align: center; min-height: 32px;
+  }
+  .nudge-btn:active { background: #e2e8f0; }
+  .nudge-btn.hl { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+  .odds-chips {
+    display: flex; gap: 4px; margin-top: 5px;
+  }
+  .odds-chip {
+    flex: 1; padding: 4px 2px; border: 1px solid #cbd5e1; background: #fff;
+    border-radius: 6px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer;
+  }
   .preview-box {
     margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
     border-radius: 8px; padding: 9px; font-size: 12px; line-height: 1.5; color: #1e293b;
   }
-  .muted-note { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+  .muted-note { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 5px; }
   .empty { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 13px; }
   .toast {
     position: fixed; left: 50%; bottom: calc(74px + var(--safe-bot)); transform: translateX(-50%);
@@ -343,7 +415,7 @@
   }
   .toggle-line {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; color: #374151; padding: 6px 0;
+    font-size: 12px; color: #374151; padding: 5px 0;
   }
   .log-item { padding: 7px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px; }
   .log-item:last-child { border-bottom: none; }
@@ -360,9 +432,6 @@
 
 <script>
 (() => {
-  // ===== 預留 B 方案外接代理網址 =====
-  const EXTERNAL_ODDS_API_URL = "";
-
   const TW_TZ = "Asia/Taipei";
   const ET_TZ = "America/New_York";
   const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
@@ -394,7 +463,7 @@
     ["knee","膝蓋"],["ankle","腳踝"],["back","背部"],["calf","小腿"],["wrist","手腕"],
     ["thumb","拇指"],["finger","手指"],["hand","手部"],["hip","臀部"],["groin","鼠蹊部"],
     ["foot","腳部"],["heel","腳跟"],["toe","腳趾"],["elbow","手肘"],["rib","肋骨"],
-    ["neck","頸部"],["neck","頸部"],["sprain","扭傷"],["strain","拉傷"],["soreness","痠痛"],
+    ["neck","頸部"],["sprain","扭傷"],["strain","拉傷"],["soreness","痠痛"],
     ["fracture","骨折"],["contusion","挫傷"],["surgery","手術"],["injury","傷勢"]
   ];
 
@@ -417,15 +486,16 @@
     lastSync: "",
     loading: false,
     gamesByDate: {},
-    teamRawCache: {},      // teamId -> { ts, events }
-    gameSummary: {},       // gameId -> { ts, data }
-    fallbackMap: {},       // gameId -> obj
-    fallbackDateGroups: {},// dateKey -> [games]
+    teamRawCache: {},
+    gameSummary: {},
+    fallbackMap: {},
+    fallbackDateGroups: {},
     remoteBacktest: [],
     manualLines: readJson(STORAGE.manual, {}),
     oddsHist: readJson(STORAGE.oddsHist, {}),
     localBacktest: readJson(STORAGE.backtest, {}),
-    settings: Object.assign({ autoLock: true }, readJson(STORAGE.settings, {})),
+    // 預設關閉本機自動鎖定，直接以雲端 data/backtest_log.json 為主
+    settings: Object.assign({ autoLock: false }, readJson(STORAGE.settings, {})),
     btFilter: { rating: "all", side: "all", tag: "all" },
     btExpanded: {},
     timer: null
@@ -443,7 +513,7 @@
   }
   function parseNum(v) {
     if (v === null || v === undefined || v === "") return null;
-    const s = String(v).trim().toUpperCase().replace(/^PK$|^EVEN$/, "0");
+    const s = String(v).trim().toUpperCase().replace(/^PK$|^EVEN$|^EV$/, "0");
     const n = Number(s);
     return Number.isFinite(n) ? n : null;
   }
@@ -502,12 +572,18 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
   }
+  function shortProvider(name) {
+    if (!name) return "DK";
+    if (/draft\s*king/i.test(name)) return "DK";
+    if (/espn/i.test(name)) return "ESPN";
+    return String(name).slice(0, 6);
+  }
 
   // ===== Odds & Credit Version Engine =====
   function americanToHk(odds) {
     const n = parseNum(odds);
     if (n === null || n === 0) return null;
-    if (Math.abs(n) <= 5) return Number(n.toFixed(2)); // 已是香港盤水位
+    if (Math.abs(n) <= 5) return Number(n.toFixed(2));
     if (n < 0) return Number((100 / Math.abs(n)).toFixed(2));
     return Number((n / 100).toFixed(2));
   }
@@ -515,15 +591,14 @@
     return (hk === null || hk === undefined || !Number.isFinite(hk)) ? "--" : Number(hk).toFixed(2);
   }
 
-  // 將讓分強度(>=0)轉為信用版字串
   function formatMagToCredit(mag) {
     if (mag === null || mag === undefined || !Number.isFinite(mag)) return "--";
-    const m = Math.abs(mag);
+    const m = Math.max(0, Math.abs(mag));
     if (m < 0.01) return "平手";
     const frac = m - Math.floor(m);
     if (Math.abs(frac - 0.5) < 0.02) return `${Math.floor(m)}.5`;
     const base = Math.round(m);
-    const adjPct = Math.round((base - m) * 200); // e.g. 5 - 5.375 = -0.375 -> -75
+    const adjPct = Math.round((base - m) * 200);
     if (adjPct === 0) return `${base}平`;
     return `${base}${adjPct > 0 ? "+" : "-"}${Math.abs(adjPct)}`;
   }
@@ -537,16 +612,18 @@
     return `${base}${adjPct > 0 ? "+" : "-"}${Math.abs(adjPct)}`;
   }
 
-  // 解析信用版輸入 (例: "5-75", "2+50", "8+75", "233-50", "4.5", "5平", "5.25")
   function parseCreditLine(raw, isTotal) {
     if (raw === null || raw === undefined) return { valid: false };
     let s = String(raw).trim()
       .replace(/＋/g, "+").replace(/[－–—]/g, "-").replace(/．/g, ".")
-      .replace(/\s+/g, "").replace(/平手|平/g, "");
+      .replace(/\s+/g, "");
     if (!s) return { valid: false };
-    if (s === "0" && !isTotal) {
+    // 先判斷平手盤，避免被 strip 掉
+    if (!isTotal && /^(平手|平|PK|EVEN|0)$/i.test(s)) {
       return { valid: true, base: 0, adjPct: 0, isHalf: false, eff: 0, display: "平手" };
     }
+    s = s.replace(/平手|平/g, "");
+    if (!s) return { valid: false };
     const m = s.match(/^(\d+)([+-])(\d{1,3})$/);
     if (m) {
       const base = Number(m[1]);
@@ -555,7 +632,7 @@
       if (pct > 100) return { valid: false };
       const adjPct = sign * pct;
       const eff = base - (adjPct / 200); // 5-75 -> 5.375; 2+50 -> 1.75; 233-50 -> 233.25
-      const display = pct === 0 ? `${base}平` : `${base}${sign > 0 ? "+" : "-"}${pct}`;
+      const display = pct === 0 ? (base === 0 && !isTotal ? "平手" : `${base}平`) : `${base}${sign > 0 ? "+" : "-"}${pct}`;
       return { valid: true, base, adjPct, isHalf: false, eff, display };
     }
     const n = Number(s);
@@ -570,30 +647,33 @@
     return { valid: true, base, adjPct, isHalf: false, eff: n, display };
   }
 
-  // 鏡像結算引擎：margin = favScore - dogScore (讓分方得分 - 受讓方得分)
-  function evalCreditSpread(margin, parsedLine, pickIsFav, hkOdds) {
+  // 鏡像結算引擎（正確處理讓分、受讓與平手盤）
+  function evalCreditSpread(homeScore, awayScore, favSide, parsedLine, isFavPick, pickIsHome, hkOdds) {
     if (!parsedLine || !parsedLine.valid) return null;
     const hk = (hkOdds && hkOdds > 0) ? hkOdds : 0.91;
-    let code = "P", factor = 0, label = "和局";
-    if (parsedLine.eff === 0) {
-      if (margin > 0) { code = pickIsFav ? "W" : "L"; }
-      else if (margin < 0) { code = pickIsFav ? "L" : "W"; }
-      else code = "P";
-      factor = code === "W" ? 1 : (code === "L" ? -1 : 0);
-      label = code === "W" ? "全贏" : (code === "L" ? "全輸" : "和局退本");
-    } else if (parsedLine.isHalf) {
-      const favWon = margin > parsedLine.eff;
-      code = (favWon === pickIsFav) ? "W" : "L";
-      factor = code === "W" ? 1 : -1;
-      label = code === "W" ? "全贏" : "全輸";
-    } else {
-      if (margin > parsedLine.base) {
-        code = pickIsFav ? "W" : "L"; factor = pickIsFav ? 1 : -1; label = pickIsFav ? "全贏" : "全輸";
-      } else if (margin < parsedLine.base) {
-        code = pickIsFav ? "L" : "W"; factor = pickIsFav ? -1 : 1; label = pickIsFav ? "全輸" : "全贏";
+    let code = "P", factor = 0, label = "和局退本";
+
+    if (parsedLine.eff === 0 || favSide === "pk") {
+      if (homeScore === awayScore) {
+        code = "P"; factor = 0; label = "和局退本";
+      } else if ((homeScore > awayScore) === Boolean(pickIsHome)) {
+        code = "W"; factor = 1; label = "全贏";
       } else {
-        // 剛好卡在整數分：讓分/受讓鏡像對稱
-        const pctSigned = pickIsFav ? parsedLine.adjPct : -parsedLine.adjPct;
+        code = "L"; factor = -1; label = "全輸";
+      }
+    } else {
+      const margin = favSide === "home" ? (homeScore - awayScore) : (awayScore - homeScore);
+      if (parsedLine.isHalf) {
+        const favWon = margin > parsedLine.eff;
+        const won = favWon === Boolean(isFavPick);
+        code = won ? "W" : "L"; factor = won ? 1 : -1; label = won ? "全贏" : "全輸";
+      } else if (margin > parsedLine.base) {
+        code = isFavPick ? "W" : "L"; factor = isFavPick ? 1 : -1; label = isFavPick ? "全贏" : "全輸";
+      } else if (margin < parsedLine.base) {
+        code = isFavPick ? "L" : "W"; factor = isFavPick ? -1 : 1; label = isFavPick ? "全輸" : "全贏";
+      } else {
+        // 剛好卡在整數分：讓分／受讓鏡像對稱
+        const pctSigned = isFavPick ? parsedLine.adjPct : -parsedLine.adjPct;
         if (pctSigned === 0) { code = "P"; factor = 0; label = "和局退本"; }
         else if (pctSigned > 0) { code = "HW"; factor = pctSigned / 100; label = `贏 ${pctSigned}%`; }
         else { code = "HL"; factor = pctSigned / 100; label = `輸 ${Math.abs(pctSigned)}%`; }
@@ -604,7 +684,25 @@
   }
 
   function evalCreditTotal(totalPts, parsedLine, pickIsOver, hkOdds) {
-    return evalCreditSpread(totalPts, parsedLine, pickIsOver, hkOdds);
+    if (!parsedLine || !parsedLine.valid) return null;
+    const hk = (hkOdds && hkOdds > 0) ? hkOdds : 0.91;
+    let code = "P", factor = 0, label = "和局退本";
+    if (parsedLine.isHalf) {
+      const overWon = totalPts > parsedLine.eff;
+      const won = overWon === Boolean(pickIsOver);
+      code = won ? "W" : "L"; factor = won ? 1 : -1; label = won ? "全贏" : "全輸";
+    } else if (totalPts > parsedLine.base) {
+      code = pickIsOver ? "W" : "L"; factor = pickIsOver ? 1 : -1; label = pickIsOver ? "全贏" : "全輸";
+    } else if (totalPts < parsedLine.base) {
+      code = pickIsOver ? "L" : "W"; factor = pickIsOver ? -1 : 1; label = pickIsOver ? "全輸" : "全贏";
+    } else {
+      const pctSigned = pickIsOver ? parsedLine.adjPct : -parsedLine.adjPct;
+      if (pctSigned === 0) { code = "P"; factor = 0; label = "和局退本"; }
+      else if (pctSigned > 0) { code = "HW"; factor = pctSigned / 100; label = `贏 ${pctSigned}%`; }
+      else { code = "HL"; factor = pctSigned / 100; label = `輸 ${Math.abs(pctSigned)}%`; }
+    }
+    const profit = factor > 0 ? Number((factor * hk).toFixed(3)) : Number(factor.toFixed(3));
+    return { code, label, factor, profit };
   }
 
   function creditRuleHint(favName, dogName, parsed, isTotal) {
@@ -688,22 +786,27 @@
     if (market.openHomeSpread === null && h?.openSpread !== undefined) market.openHomeSpread = h.openSpread;
     if (market.openTotal === null && h?.openTotal !== undefined) market.openTotal = h.openTotal;
     market.lastMoveAt = h?.lastMoveAt || fb.last_odds_update || "";
-    market.moves = h?.moves || [];
+    market.moves = h?.moves || (Array.isArray(fb.odds_moves) ? fb.odds_moves : []);
 
-    // 信用版手動盤
     const m = state.manualLines[g.id] || null;
     let manual = null;
     if (m && (m.spreadStr || m.totalStr)) {
       const spParsed = m.spreadStr ? parseCreditLine(m.spreadStr, false) : { valid: false };
       const totParsed = m.totalStr ? parseCreditLine(m.totalStr, true) : { valid: false };
       let homeEffSpread = null;
+      let favSide = m.favSide || "home";
       if (spParsed.valid) {
-        if (m.favSide === "home") homeEffSpread = -spParsed.eff;
-        else if (m.favSide === "away") homeEffSpread = spParsed.eff;
-        else homeEffSpread = 0;
+        if (spParsed.eff === 0 || favSide === "pk") {
+          favSide = "pk";
+          homeEffSpread = 0;
+        } else if (favSide === "home") {
+          homeEffSpread = -spParsed.eff;
+        } else {
+          homeEffSpread = spParsed.eff;
+        }
       }
       manual = {
-        favSide: m.favSide || "home",
+        favSide,
         spreadParsed: spParsed,
         homeEffSpread,
         spreadHk: parseNum(m.spreadHk) ?? 0.95,
@@ -713,28 +816,27 @@
       };
     }
 
-    // 計算統一有效讓分 (相對主隊: 負=主讓，正=客讓)
     const activeSource = (manual && manual.homeEffSpread !== null) ? "manual" : "market";
     const activeHomeEff = activeSource === "manual" ? manual.homeEffSpread : market.homeSpread;
     const activeFavSide = activeHomeEff === null ? "home" : (activeHomeEff < 0 ? "home" : (activeHomeEff > 0 ? "away" : "pk"));
     const activeSpreadParsed = activeSource === "manual"
       ? manual.spreadParsed
       : (activeHomeEff !== null ? parseCreditLine(formatMagToCredit(Math.abs(activeHomeEff)), false) : { valid: false });
-    const activeSpreadHk = activeSource === "manual"
-      ? manual.spreadHk
-      : (activeFavSide === "away" ? market.awayHk : market.homeHk);
+
+    // 主客雙邊獨立水位
+    const homeSpreadHk = activeSource === "manual" ? manual.spreadHk : market.homeHk;
+    const awaySpreadHk = activeSource === "manual" ? manual.spreadHk : market.awayHk;
 
     const activeTotalSource = (manual && manual.totalParsed.valid) ? "manual" : "market";
     const activeTotalParsed = activeTotalSource === "manual"
       ? manual.totalParsed
       : (market.total !== null ? parseCreditLine(formatTotalToCredit(market.total), true) : { valid: false });
-    const activeTotalHk = activeTotalSource === "manual" ? manual.totalHk : market.overHk;
+    const overHk = activeTotalSource === "manual" ? manual.totalHk : market.overHk;
+    const underHk = activeTotalSource === "manual" ? manual.totalHk : market.underHk;
 
-    // 跨盤落差 (手動信用版 vs 國際盤)
     let spreadDiff = null, totalDiff = null;
     if (manual && manual.homeEffSpread !== null && market.homeSpread !== null) {
       spreadDiff = Number((manual.homeEffSpread - market.homeSpread).toFixed(3));
-      // 負值 => 信用版對主隊更深(主讓更多/客受讓更多)
     }
     if (manual && manual.totalParsed.valid && market.total !== null) {
       totalDiff = Number((manual.totalParsed.eff - market.total).toFixed(3));
@@ -742,8 +844,8 @@
 
     return {
       market, manual, activeSource, activeHomeEff, activeFavSide,
-      activeSpreadParsed, activeSpreadHk,
-      activeTotalSource, activeTotalParsed, activeTotalHk,
+      activeSpreadParsed, homeSpreadHk, awaySpreadHk,
+      activeTotalSource, activeTotalParsed, overHk, underHk,
       spreadDiff, totalDiff
     };
   }
@@ -831,7 +933,7 @@
       twTime: tw.hm,
       twMmdd: tw.mmdd,
       etDateKey: et.dateKey,
-      state: st.state || "pre", // 'pre' | 'in' | 'post'
+      state: st.state || "pre",
       shortDetail: st.shortDetail || "",
       period: ev.status?.period || 0,
       displayClock: ev.status?.displayClock || "",
@@ -858,7 +960,6 @@
   }
 
   async function fetchGamesForDate(twDateKey) {
-    // 抓取台灣日期前一日與當日之 ESPN 美東賽程，過濾出台灣時間屬於 twDateKey 的場次
     const prevCompact = shiftDateKey(twDateKey, -1).replace(/-/g, "");
     const currCompact = twDateKey.replace(/-/g, "");
     state.loading = true;
@@ -880,11 +981,9 @@
       state.connMode = "live";
       state.lastSync = getTzParts(new Date(), TW_TZ).hms;
       list.forEach(recordOddsHistory);
-      // 啟動背景抓隊伍近況與自動結算
       settleBacktestWithGames(list);
       prefetchTeamsForGames(list);
     } catch {
-      // 退回 GitHub JSON 底表
       const fbList = (state.fallbackDateGroups[twDateKey] || []).map(g => ({
         id: String(g.id),
         league: g.league || "NBA",
@@ -1003,13 +1102,11 @@
     const l10pf = l10.reduce((s,x)=>s+x.pf,0) / l10.length;
     const l10pa = l10.reduce((s,x)=>s+x.pa,0) / l10.length;
 
-    // 連勝 / 連敗
     let streakN = 0; const lastW = completed[completed.length - 1].won;
     for (let i = completed.length - 1; i >= 0; i--) {
       if (completed[i].won === lastW) streakN++; else break;
     }
 
-    // 疲勞與休息天數
     const lastG = completed[completed.length - 1];
     const diffDays = targetEtDateKey ? dayDiff(lastG.etDate, targetEtDateKey) : null;
     const isB2B = diffDays === 1;
@@ -1021,9 +1118,6 @@
         if (d >= 1 && d <= 5) inLast5++;
       }
     }
-    const is3in4 = inLast3 >= 2;
-    const is4in6 = inLast5 >= 3;
-
     return {
       w, l, rec: `${w}-${l}`, winPct: w / n,
       homeRec: `${hw}-${hl}`, roadRec: `${rw}-${rl}`,
@@ -1036,26 +1130,30 @@
       l10Pf: l10pf, l10Pa: l10pa, l10Margin: l10pf - l10pa,
       streak: `${streakN}連${lastW ? "勝" : "敗"}`,
       streakVal: lastW ? streakN : -streakN,
-      diffDays, isB2B, is3in4, is4in6,
+      diffDays, isB2B, is3in4: inLast3 >= 2, is4in6: inLast5 >= 3,
       lastGameDate: lastG.twMmdd,
       allGames: completed
     };
   }
 
-  function restBadgeInfo(st) {
-    if (!st || st.diffDays === null) return null;
-    if (st.isB2B) return { text: "B2B", cls: "b-red" };
-    if (st.is3in4) return { text: "4天3戰", cls: "b-amber" };
-    if (st.diffDays === 2) return { text: "休1天", cls: "b-slate" };
-    if (st.diffDays >= 3) return { text: `休${st.diffDays - 1}天`, cls: "b-blue" };
+  function restBadgeInfo(st, fbB2B, fbRestDays) {
+    if (st && st.diffDays !== null) {
+      if (st.isB2B) return { text: "B2B", cls: "b-red" };
+      if (st.is3in4) return { text: "4天3戰", cls: "b-amber" };
+      if (st.diffDays === 2) return { text: "休1天", cls: "b-slate" };
+      if (st.diffDays >= 3) return { text: `休${st.diffDays - 1}天`, cls: "b-blue" };
+    }
+    if (fbB2B) return { text: "B2B", cls: "b-red" };
+    if (fbRestDays === 2) return { text: "休1天", cls: "b-slate" };
+    if (fbRestDays >= 3) return { text: `休${fbRestDays - 1}天`, cls: "b-blue" };
     return null;
   }
 
-  // ===== Quantitative Rule Analysis Engine (Plan 2 + Detailed Breakdown) =====
+  // ===== Injuries (Summary first, fallback to latest_games.json) =====
   function getInjuriesForGame(g) {
     const sum = state.gameSummary[g.id]?.data;
-    const out = { home: [], away: [] };
     if (Array.isArray(sum?.injuries)) {
+      const out = { home: [], away: [] };
       for (const blk of sum.injuries) {
         const tid = String(blk.team?.id || "");
         const key = tid === g.home.id ? "home" : (tid === g.away.id ? "away" : null);
@@ -1071,10 +1169,19 @@
           });
         }
       }
+      return out;
     }
-    return out;
+    const fbInj = state.fallbackMap[g.id]?.injuries;
+    if (fbInj && (Array.isArray(fbInj.home) || Array.isArray(fbInj.away))) {
+      return {
+        home: (fbInj.home || []).map(x => ({ ...x, ret: x.returnDate || x.ret || "" })),
+        away: (fbInj.away || []).map(x => ({ ...x, ret: x.returnDate || x.ret || "" }))
+      };
+    }
+    return { home: [], away: [] };
   }
 
+  // ===== Quantitative Rule Analysis Engine =====
   function analyzeGame(g) {
     const hSt = computeTeamStats(g.home.id, g.etDateKey);
     const aSt = computeTeamStats(g.away.id, g.etDateKey);
@@ -1085,12 +1192,10 @@
     const warnings = [];
     const tags = [];
 
-    // 1. 主客場基礎實力 + 整體淨勝分
-    let baseAdv = 2.2; // 基礎主場優勢
+    let baseAdv = 2.2;
     if (hSt && aSt) {
-      const seasonDiff = (hSt.avgMargin - aSt.avgMargin);
-      const splitDiff = (hSt.homeMargin - aSt.roadMargin);
-      // 溫和回歸均值，避免小樣本爆衝
+      const seasonDiff = hSt.avgMargin - aSt.avgMargin;
+      const splitDiff = hSt.homeMargin - aSt.roadMargin;
       const strength = (seasonDiff * 0.55 + splitDiff * 0.45) * 0.85;
       baseAdv = strength;
       factors.push({
@@ -1114,7 +1219,6 @@
       });
     }
 
-    // 2. 近十場狀態
     let formAdv = 0;
     if (hSt && aSt) {
       formAdv = Math.max(-3.0, Math.min(3.0, (hSt.l10Margin - aSt.l10Margin) * 0.22));
@@ -1126,7 +1230,6 @@
       });
     }
 
-    // 3. 疲勞度 (B2B / 4天3戰 / 休息)
     let restAdv = 0;
     if (hSt && aSt) {
       let hPen = 0, aPen = 0;
@@ -1134,7 +1237,7 @@
       else if (hSt.is3in4) { hPen -= 0.7; }
       else if (hSt.diffDays >= 3) hPen += 0.4;
 
-      if (aSt.isB2B) { aPen -= 2.6; if (!tags.includes("B2B")) tags.push("B2B"); } // 客場 B2B 負擔略高
+      if (aSt.isB2B) { aPen -= 2.6; if (!tags.includes("B2B")) tags.push("B2B"); }
       else if (aSt.is3in4) { aPen -= 0.9; }
       else if (aSt.diffDays >= 3) aPen += 0.4;
 
@@ -1149,12 +1252,11 @@
       });
     }
 
-    // 4. 傷兵名單（保守權重）
     const hOut = inj.home.filter(x => x.statusEn === "Out" || x.statusEn === "Doubtful").length;
     const hGtd = inj.home.filter(x => x.statusEn === "Questionable" || x.statusEn === "Day-To-Day").length;
     const aOut = inj.away.filter(x => x.statusEn === "Out" || x.statusEn === "Doubtful").length;
     const aGtd = inj.away.filter(x => x.statusEn === "Questionable" || x.statusEn === "Day-To-Day").length;
-    let injAdv = Math.max(-1.8, Math.min(1.8, (aOut - hOut) * 0.45));
+    const injAdv = Math.max(-1.8, Math.min(1.8, (aOut - hOut) * 0.45));
     if (inj.home.length || inj.away.length) {
       factors.push({
         label: "傷兵人數(保守)",
@@ -1169,13 +1271,10 @@
     }
 
     const modelMargin = Number(((hSt && aSt) ? (baseAdv + 2.2 + formAdv + restAdv + injAdv) : 0).toFixed(2));
-    // modelMargin > 0 代表模型預估主隊贏這麼多分
 
-    // 5. 盤口異動偵測
     let moveDiff = 0;
     if (lineInfo.market.openHomeSpread !== null && lineInfo.market.homeSpread !== null) {
       moveDiff = Number((lineInfo.market.homeSpread - lineInfo.market.openHomeSpread).toFixed(2));
-      // moveDiff > 0 例: -7.5 -> -4.5 (+3.0) 主隊退盤/受讓方資金進場
       if (Math.abs(moveDiff) >= 1.5) {
         tags.push("大幅變盤");
         const dirTxt = moveDiff > 0
@@ -1191,7 +1290,6 @@
       }
     }
 
-    // 6. 跨盤落差
     if (lineInfo.spreadDiff !== null && Math.abs(lineInfo.spreadDiff) >= 0.5) {
       tags.push("跨盤落差");
       const deeperHome = lineInfo.spreadDiff < 0;
@@ -1206,60 +1304,58 @@
       });
     }
 
-    // 7. 深盤檢查
     const effHome = lineInfo.activeHomeEff;
     if (effHome !== null && Math.abs(effHome) >= 11.5) {
       tags.push("深盤");
       warnings.push(`目前讓分達 ${Math.abs(effHome).toFixed(1)} 分屬深盤，末節垃圾時間板凳波動較高。`);
     }
 
-    // 8. 決策：計算 Edge 與方向
     let rating = "avoid", ratingZh = "不可碰";
-    let sideKey = null; // 'home_fav' | 'away_dog' | 'away_fav' | 'home_dog' | 'home_pk' | 'away_pk'
-    let sideType = ""; // '讓分' | '受讓'
-    let pickTeam = null;
-    let pickText = "無可用盤口";
-    let edge = null;
-    let summaryText = "";
+    let sideKey = null, sideType = "", pickTeam = null, pickIsHome = false, isFavPick = false;
+    let pickText = "無可用盤口", edge = null, summaryText = "";
+    let pickSpreadHkRaw = null, pickSpreadHk = 0.91, pickSpreadHkDefaulted = true;
 
     if (effHome === null || !hSt || !aSt) {
       summaryText = effHome === null ? "目前尚未抓到可用讓分盤口，或可手動填入信用版盤口。" : "正在載入各隊賽程數據以計算預估分差。";
     } else {
-      // edge > 0 偏向主隊過盤，edge < 0 偏向客隊過盤
       edge = Number((modelMargin + effHome).toFixed(2));
-      const pickHome = edge >= 0;
+      pickHome = edge >= 0;
       pickTeam = pickHome ? g.home : g.away;
       const absEdge = Math.abs(edge);
 
+      // 依「實際推薦那一邊」抓對應水位（修復先前一律抓讓分方水位的問題）
+      pickSpreadHkRaw = lineInfo.activeSource === "manual"
+        ? lineInfo.manual.spreadHk
+        : (pickHome ? lineInfo.market.homeHk : lineInfo.market.awayHk);
+      pickSpreadHkDefaulted = pickSpreadHkRaw === null;
+      pickSpreadHk = pickSpreadHkRaw !== null ? pickSpreadHkRaw : 0.91;
+
       if (lineInfo.activeFavSide === "pk") {
         sideType = "平手";
+        isFavPick = false;
         sideKey = pickHome ? "home_pk" : "away_pk";
         pickText = `${pickTeam.zh} 平手盤`;
       } else {
-        const isFav = (pickHome && lineInfo.activeFavSide === "home") || (!pickHome && lineInfo.activeFavSide === "away");
-        sideType = isFav ? "讓分" : "受讓";
-        sideKey = pickHome ? (isFav ? "home_fav" : "home_dog") : (isFav ? "away_fav" : "away_dog");
+        isFavPick = (pickHome && lineInfo.activeFavSide === "home") || (!pickHome && lineInfo.activeFavSide === "away");
+        sideType = isFavPick ? "讓分" : "受讓";
+        sideKey = pickHome ? (isFavPick ? "home_fav" : "home_dog") : (isFavPick ? "away_fav" : "away_dog");
         const disp = lineInfo.activeSpreadParsed.valid ? lineInfo.activeSpreadParsed.display : formatMagToCredit(Math.abs(effHome));
-        pickText = `${pickTeam.zh} ${isFav ? "讓分" : "受讓"}（${isFav ? "" : "+"}${disp}）`;
+        pickText = `${pickTeam.zh} ${sideType}（${isFavPick ? "" : "+"}${disp}）`;
       }
 
-      // 水位過低提示
-      const hkCheck = lineInfo.activeSpreadHk;
-      if (hkCheck !== null && hkCheck < 0.85) {
-        warnings.push(`當前水位僅 ${fmtHk(hkCheck)}，抽水偏高影響期望值。`);
+      if (pickSpreadHkRaw !== null && pickSpreadHkRaw < 0.85) {
+        warnings.push(`推薦方向當前水位僅 ${fmtHk(pickSpreadHkRaw)}，抽水偏高影響期望值。`);
       }
 
-      // 判定 變盤反向風險
       const bigReverseMove = (Math.abs(moveDiff) >= 2.2) && ((pickHome && moveDiff > 0) || (!pickHome && moveDiff < 0));
       if (bigReverseMove) {
         warnings.push(`模型偏向 ${pickTeam.zh}，但國際盤大幅反向移動，建議先查傷兵新聞。`);
       }
 
-      // 信用版順向價差加分
       const creditFavorsPick = lineInfo.spreadDiff !== null &&
         ((pickHome && lineInfo.spreadDiff >= 0.75) || (!pickHome && lineInfo.spreadDiff <= -0.75));
 
-      const hasWaitRisk = (hGtd + aGtd >= 2) || bigReverseMove || Math.abs(effHome) >= 12.5 || (hkCheck !== null && hkCheck < 0.85);
+      const hasWaitRisk = (hGtd + aGtd >= 2) || bigReverseMove || Math.abs(effHome) >= 12.5 || (pickSpreadHkRaw !== null && pickSpreadHkRaw < 0.85);
 
       if (absEdge < 1.2) {
         rating = "avoid"; ratingZh = "不可碰";
@@ -1276,7 +1372,6 @@
       }
     }
 
-    // 大小分參考
     let totalPred = null, totalEdge = null, totalHint = "--";
     if (hSt && aSt) {
       const sTot = ((hSt.avgPf + aSt.avgPa) / 2) + ((aSt.avgPf + hSt.avgPa) / 2);
@@ -1290,23 +1385,26 @@
     }
 
     return {
-      rating, ratingZh, sideKey, sideType, pickTeam, pickText,
+      rating, ratingZh, sideKey, sideType, pickTeam, pickIsHome, isFavPick, pickText,
+      pickSpreadHk, pickSpreadHkRaw, pickSpreadHkDefaulted,
       modelMargin, edge, marketEffHome: effHome,
       totalPred, totalEdge, totalHint,
       factors, tags, warnings, summaryText, lineInfo, inj, hSt, aSt
     };
   }
 
-  // ===== Backtest Log Engine =====
+  // ===== Backtest Log Engine (Cloud first, manual local override) =====
   function getAllBacktestRecords() {
     const map = {};
     for (const r of state.remoteBacktest) {
       if (r && r.gameId) map[String(r.gameId)] = Object.assign({ sourceType: "cloud" }, r);
     }
     for (const [id, r] of Object.entries(state.localBacktest)) {
-      // 若本機是手動鎖定或尚未上雲端，優先顯示
-      if (!map[id] || r.manualLock || !map[id].settled) {
-        map[id] = Object.assign({ sourceType: "local" }, r);
+      if (!r) continue;
+      if (r.manualLock) {
+        map[id] = Object.assign({ sourceType: "local_manual" }, r);
+      } else if (!map[id]) {
+        map[id] = Object.assign({ sourceType: "local_auto" }, r);
       }
     }
     return Object.values(map).sort((a,b) => (b.dateMs || 0) - (a.dateMs || 0));
@@ -1315,8 +1413,7 @@
   function buildSnapshotFromGame(g, manualLock) {
     const ana = analyzeGame(g);
     if (!ana.sideKey || !ana.lineInfo.activeSpreadParsed.valid) return null;
-    const isFavPick = ana.sideKey.endsWith("_fav");
-    const pickIsHome = ana.sideKey.startsWith("home_");
+    const nowText = getTzParts(new Date(), TW_TZ).mmdd + " " + getTzParts(new Date(), TW_TZ).hm;
     return {
       gameId: g.id,
       dateKey: g.twDateKey,
@@ -1328,14 +1425,14 @@
       favSide: ana.lineInfo.activeFavSide,
       spreadStr: ana.lineInfo.activeSpreadParsed.display,
       spreadEffHome: ana.lineInfo.activeHomeEff,
-      spreadHk: ana.lineInfo.activeSpreadHk ?? 0.91,
-      spreadHkDefaulted: ana.lineInfo.activeSpreadHk === null,
+      spreadHk: ana.pickSpreadHk,
+      spreadHkDefaulted: ana.pickSpreadHkDefaulted,
       rating: ana.rating,
       ratingZh: ana.ratingZh,
       sideKey: ana.sideKey,
       sideType: ana.sideType,
-      isFavPick,
-      pickIsHome,
+      isFavPick: ana.isFavPick,
+      pickIsHome: ana.pickIsHome,
       pickText: ana.pickText,
       modelMargin: ana.modelMargin,
       edge: ana.edge,
@@ -1343,7 +1440,9 @@
       warnings: ana.warnings,
       factors: ana.factors,
       summaryText: ana.summaryText,
-      lockedAt: getTzParts(new Date(), TW_TZ).mmdd + " " + getTzParts(new Date(), TW_TZ).hm,
+      lockedAt: nowText,
+      firstLockedAt: nowText,
+      firstPickText: ana.pickText,
       manualLock: Boolean(manualLock),
       settled: false,
       homeScore: null,
@@ -1371,7 +1470,7 @@
     state.localBacktest[g.id] = snap;
     writeJson(STORAGE.backtest, state.localBacktest);
     if (g.state === "post") settleBacktestWithGames([g]);
-    toast("已鎖定本場分析與推論至回測");
+    toast("已鎖定本場手動快照至回測");
     render();
   }
 
@@ -1383,9 +1482,14 @@
       if (!rec || rec.settled) continue;
       const parsed = parseCreditLine(rec.spreadStr, false);
       if (!parsed.valid) continue;
-      const favIsHome = rec.favSide === "home";
-      const margin = favIsHome ? (g.home.score - g.away.score) : (g.away.score - g.home.score);
-      const ev = evalCreditSpread(margin, parsed, rec.isFavPick, rec.spreadHk);
+      const pickIsHome = rec.pickIsHome !== undefined
+        ? Boolean(rec.pickIsHome)
+        : String(rec.sideKey || "").startsWith("home_");
+      const ev = evalCreditSpread(
+        g.home.score, g.away.score,
+        rec.favSide || "home", parsed,
+        Boolean(rec.isFavPick), pickIsHome, rec.spreadHk
+      );
       if (!ev) continue;
       rec.settled = true;
       rec.homeScore = g.home.score;
@@ -1414,6 +1518,8 @@
     state.timer = setTimeout(async () => {
       if (state.view === "detail" && state.activeGameId) {
         await Promise.all([fetchGamesForDate(state.selectedDate), fetchGameSummary(state.activeGameId)]);
+      } else if (state.view === "backtest") {
+        await Promise.allSettled([loadRemoteBacktest(), fetchGamesForDate(state.selectedDate)]);
       } else {
         await fetchGamesForDate(state.selectedDate);
       }
@@ -1425,9 +1531,11 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearTimeout(state.timer);
     else {
-      fetchGamesForDate(state.selectedDate).then(() => {
-        if (state.view === "detail" && state.activeGameId) return fetchGameSummary(state.activeGameId);
-      }).then(() => { render(); scheduleRefresh(); });
+      Promise.allSettled([
+        fetchGamesForDate(state.selectedDate),
+        state.view === "backtest" ? loadRemoteBacktest() : Promise.resolve(),
+        state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
+      ]).then(() => { render(); scheduleRefresh(); });
     }
   });
 
@@ -1444,7 +1552,7 @@
         <div class="topbar-row">
           <button class="icon-btn" id="btnBack">← 返回</button>
           <div class="brand" style="font-size:14px;overflow:hidden;text-overflow:ellipsis;">
-            ${g ? `${esc(g.away.zh)} 客 ${esc(g.twTime)} 主 ${esc(g.home.zh)}` : "比賽詳情"}
+            ${g ? `${esc(g.home.zh)} 主 ${esc(g.twTime)} 客 ${esc(g.away.zh)}` : "比賽詳情"}
           </div>
           <button class="icon-btn" id="btnEditTop">盤口</button>
         </div>`;
@@ -1491,7 +1599,12 @@
         </div>`;
       tabbar.classList.add("hidden");
       app.classList.add("no-tabs");
-      document.getElementById("btnGoBt").onclick = () => { state.view = "backtest"; render(); };
+      document.getElementById("btnGoBt").onclick = async () => {
+        state.view = "backtest";
+        render();
+        await loadRemoteBacktest();
+        render();
+      };
       document.getElementById("btnPrevDay").onclick = () => changeDate(shiftDateKey(state.selectedDate, -1));
       document.getElementById("btnNextDay").onclick = () => changeDate(shiftDateKey(state.selectedDate, 1));
       document.getElementById("datePicker").onchange = (e) => { if (e.target.value) changeDate(e.target.value); };
@@ -1507,8 +1620,12 @@
         <button class="mini-btn" id="btnRefreshNow">${state.loading ? "更新中…" : "立即更新"}</button>
       </div>`;
     document.getElementById("btnRefreshNow").onclick = async () => {
-      await fetchGamesForDate(state.selectedDate);
-      if (state.view === "detail" && state.activeGameId) await fetchGameSummary(state.activeGameId);
+      await Promise.allSettled([
+        loadFallbackJson(),
+        loadRemoteBacktest(),
+        fetchGamesForDate(state.selectedDate),
+        state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
+      ]);
       render();
       toast("已重新整理");
     };
@@ -1525,6 +1642,8 @@
   function renderList() {
     const app = document.getElementById("app");
     const games = state.gamesByDate[state.selectedDate] || [];
+    const btLookup = {};
+    for (const r of getAllBacktestRecords()) btLookup[String(r.gameId)] = r;
 
     const enriched = games.map(g => ({ g, ana: analyzeGame(g) }));
     const counts = {
@@ -1549,7 +1668,7 @@
           ["playable",`可碰 (${counts.playable})`],
           ["wait",`觀望 (${counts.wait})`],
           ["live",`進行中 (${counts.live})`],
-          ["manual",`已填信用版 (${counts.manual})`]
+          ["manual",`信用版 (${counts.manual})`]
         ].map(([k,t]) => `<button class="chip ${state.listFilter===k?"active":""}" data-f="${k}">${t}</button>`).join("")}
       </div>`;
 
@@ -1558,74 +1677,121 @@
     } else if (!filtered.length) {
       app.innerHTML = chipHtml + `<div class="card empty">此篩選條件目前沒有場次</div>`;
     } else {
-      app.innerHTML = chipHtml + filtered.map(({ g, ana }) => {
+      const tableHdr = `
+        <div class="bk-hdr">
+          <div>對陣（主上 / 客下）</div>
+          <div class="bk-hdr-c">讓分</div>
+          <div class="bk-hdr-c">大小</div>
+        </div>`;
+      const rowsHtml = filtered.map(({ g, ana }) => {
         const li = ana.lineInfo;
+        const fb = state.fallbackMap[g.id] || {};
+        const hRest = restBadgeInfo(ana.hSt, fb.home_b2b, fb.home_rest_days);
+        const aRest = restBadgeInfo(ana.aSt, fb.away_b2b, fb.away_rest_days);
+
         const stTxt = g.state === "in"
           ? `<span class="live-txt">● ${esc(g.shortDetail || `Q${g.period} ${g.displayClock}`)}</span>`
-          : (g.state === "post" ? `<span style="font-weight:700;">已結束</span>` : `<span>${esc(g.twTime)} 開打</span>`);
-        const spDisp = li.activeSpreadParsed.valid ? li.activeSpreadParsed.display : "";
-        const homeSp = li.activeFavSide === "home" ? spDisp : (li.activeFavSide === "pk" ? "平手" : "");
-        const awaySp = li.activeFavSide === "away" ? spDisp : "";
-        const hkHome = li.activeSource === "manual" ? fmtHk(li.manual.spreadHk) : fmtHk(li.market.homeHk);
-        const hkAway = li.activeSource === "manual" ? fmtHk(li.manual.spreadHk) : fmtHk(li.market.awayHk);
-        const totDisp = li.activeTotalParsed.valid ? li.activeTotalParsed.display : "--";
-        const totHk = fmtHk(li.activeTotalHk);
+          : (g.state === "post"
+              ? `<span>已結束 · 總分 ${g.home.score + g.away.score}</span>`
+              : `<span>${esc(g.twMmdd)} ${esc(g.twTime)} 開打</span>`);
 
-        const aRest = restBadgeInfo(ana.aSt);
-        const hRest = restBadgeInfo(ana.hSt);
+        const spDisp = li.activeSpreadParsed.valid ? li.activeSpreadParsed.display : "";
+        const homeSp = li.activeHomeEff === null ? "--"
+          : (li.activeFavSide === "home" ? spDisp : (li.activeFavSide === "pk" ? "平手" : ""));
+        const awaySp = li.activeHomeEff === null ? ""
+          : (li.activeFavSide === "away" ? spDisp : "");
+
+        const hkHomeStr = li.activeHomeEff === null ? "--" : fmtHk(li.homeSpreadHk);
+        const hkAwayStr = li.activeHomeEff === null ? "--" : fmtHk(li.awaySpreadHk);
+        const spOddsCls = li.activeSource === "manual" ? "bk-odds" : "bk-odds mkt";
+
+        const totDisp = li.activeTotalParsed.valid ? li.activeTotalParsed.display : "--";
+        const hkOverStr = li.activeTotalParsed.valid ? fmtHk(li.overHk) : "--";
+        const hkUnderStr = li.activeTotalParsed.valid ? fmtHk(li.underHk) : "--";
+        const totOddsCls = li.activeTotalSource === "manual" ? "bk-odds" : "bk-odds mkt";
+
         const ratingCls = ana.rating === "playable" ? "b-green" : (ana.rating === "wait" ? "b-amber" : "b-slate");
-        const locked = Boolean(state.localBacktest[g.id]);
-        const liveDiffTxt = (g.state === "in" || g.state === "post") ? `分差 ${g.home.score - g.away.score >= 0 ? "+" : ""}${g.home.score - g.away.score}` : "";
+        const hasBt = btLookup[g.id];
+        const srcBadge = (li.activeSource === "manual" || li.activeTotalSource === "manual")
+          ? `<span class="badge b-amber">信用版</span>`
+          : `<span class="badge b-slate">${esc(shortProvider(li.market.provider))}</span>`;
+
+        const btBadge = hasBt
+          ? `<span class="badge ${hasBt.sourceType==="cloud"?"b-blue":"b-amber"}">${hasBt.sourceType==="cloud"?"雲端":"已鎖定"}</span>`
+          : "";
 
         return `
-          <div class="game-card" data-gid="${g.id}">
-            <div class="gc-top">
-              <div>${stTxt} ${liveDiffTxt ? `· ${liveDiffTxt}` : ""}</div>
-              <div style="display:flex;gap:4px;align-items:center;">
-                ${li.activeSource === "manual" ? `<span class="badge b-amber">信用版</span>` : `<span class="badge b-slate">${esc(li.market.provider)}</span>`}
-                ${locked ? `<span class="badge b-blue">已記錄</span>` : ""}
+          <div class="bk-card" data-gid="${esc(g.id)}">
+            <div class="bk-meta">
+              <div class="bk-meta-l">
+                ${stTxt}
+                ${g.state === "in" ? `<span>· 總分 ${g.home.score + g.away.score}</span>` : ""}
+              </div>
+              <div class="bk-meta-r">
+                ${srcBadge}
+                ${btBadge}
               </div>
             </div>
-            <div class="gc-row">
-              <div class="gc-team">
-                <span class="gc-role">客</span>${esc(g.away.zh)}
-                ${aRest ? `<span class="badge ${aRest.cls}">${aRest.text}</span>` : ""}
-              </div>
-              <div class="gc-score">${g.state === "pre" ? "-" : g.away.score}</div>
-              <div class="gc-line">${awaySp ? esc(awaySp) : ""}</div>
-              <div class="gc-odds">${awaySp ? hkAway : ""}</div>
-            </div>
-            <div class="gc-row">
-              <div class="gc-team">
-                <span class="gc-role">主</span>${esc(g.home.zh)}
+            <div class="bk-row">
+              <div class="bk-team-cell">
+                <span class="bk-sq bk-sq-h">主</span>
+                <span class="bk-tname">${esc(g.home.zh)}</span>
                 ${hRest ? `<span class="badge ${hRest.cls}">${hRest.text}</span>` : ""}
+                ${g.state !== "pre" ? `<span class="bk-score">${g.home.score}</span>` : ""}
               </div>
-              <div class="gc-score">${g.state === "pre" ? "-" : g.home.score}</div>
-              <div class="gc-line">${homeSp ? esc(homeSp) : ""}</div>
-              <div class="gc-odds">${homeSp ? hkHome : ""}</div>
+              <div class="bk-line-cell">
+                <div class="bk-num">${esc(homeSp)}</div>
+                <div class="${spOddsCls}">${hkHomeStr}</div>
+              </div>
+              <div class="bk-line-cell">
+                <div class="bk-num tot">${esc(totDisp)}</div>
+                <div class="${totOddsCls}">${hkOverStr}</div>
+              </div>
             </div>
-            <div class="gc-ft">
-              <div class="gc-tags">
-                <span class="badge ${ratingCls}">${ana.ratingZh}</span>
-                <span style="font-weight:700;color:#374151;">${esc(ana.sideKey ? ana.pickText : "分析載入中")}</span>
+            <div class="bk-row">
+              <div class="bk-team-cell">
+                <span class="bk-sq bk-sq-a">客</span>
+                <span class="bk-tname">${esc(g.away.zh)}</span>
+                ${aRest ? `<span class="badge ${aRest.cls}">${aRest.text}</span>` : ""}
+                ${g.state !== "pre" ? `<span class="bk-score">${g.away.score}</span>` : ""}
               </div>
-              <div style="font-size:11px;color:var(--muted);font-weight:600;">
-                大小 ${esc(totDisp)} (${totHk})
+              <div class="bk-line-cell">
+                <div class="bk-num">${esc(awaySp)}</div>
+                <div class="${spOddsCls}">${hkAwayStr}</div>
               </div>
+              <div class="bk-line-cell">
+                <div class="bk-num tot"></div>
+                <div class="${totOddsCls}">${hkUnderStr}</div>
+              </div>
+            </div>
+            <div class="bk-ft">
+              <div class="bk-ft-l">
+                <span class="badge ${ratingCls}">${esc(ana.ratingZh)}</span>
+                <span class="bk-pick">${esc(ana.sideKey ? `${ana.pickText} (${fmtHk(ana.pickSpreadHk)})` : "數據載入中")}</span>
+              </div>
+              <button class="bk-edit-btn" data-edit="${esc(g.id)}">調盤</button>
             </div>
             ${(li.spreadDiff !== null && Math.abs(li.spreadDiff) >= 0.5) ? `
-              <div style="margin-top:5px;font-size:11px;font-weight:700;color:#b45309;">
-                ⚠ 信用版與國際盤差 ${Math.abs(li.spreadDiff).toFixed(2)} 分（點進分析看優勢）
-              </div>` : ""}
+              <div class="bk-diff">⚠ 信用版與國際盤差 ${Math.abs(li.spreadDiff).toFixed(2)} 分（點此看分析優勢）</div>` : ""}
           </div>`;
       }).join("");
+
+      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` +
+        `<div class="muted-note" style="padding:6px 2px;">※ 灰字水位為免費國際盤（DraftKings），黃底「信用版」為手動填入水位；點右下 <b>調盤</b> 可直接用 <code>-25% / +25%</code> 微調。</div>`;
     }
 
     app.querySelectorAll(".chip").forEach(c => {
       c.onclick = () => { state.listFilter = c.dataset.f; render(); };
     });
-    app.querySelectorAll(".game-card").forEach(c => {
-      c.onclick = async () => {
+    app.querySelectorAll(".bk-edit-btn").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        openManualModal(btn.dataset.edit);
+      };
+    });
+    app.querySelectorAll(".bk-card").forEach(c => {
+      c.onclick = async (e) => {
+        if (e.target.closest(".bk-edit-btn")) return;
         state.activeGameId = c.dataset.gid;
         state.view = "detail";
         state.activeTab = "live";
@@ -1645,17 +1811,17 @@
 
     const ana = analyzeGame(g);
     const li = ana.lineInfo;
+    const fb = state.fallbackMap[g.id] || {};
     const sum = state.gameSummary[g.id]?.data;
 
-    // Header scoreboard
     const maxQ = Math.max(4, g.home.linescores.length, g.away.linescores.length);
     const qHead = Array.from({ length: maxQ }, (_, i) => `<th>${i < 4 ? i + 1 : `OT${i - 3}`}</th>`).join("");
     const qRow = (t) => `<tr><td>${esc(t.zh)}</td>${
       Array.from({ length: maxQ }, (_, i) => `<td>${t.linescores[i] ?? "-"}</td>`).join("")
     }<td style="font-weight:800;">${g.state === "pre" ? "-" : t.score}</td></tr>`;
 
-    const aRest = restBadgeInfo(ana.aSt);
-    const hRest = restBadgeInfo(ana.hSt);
+    const hRest = restBadgeInfo(ana.hSt, fb.home_b2b, fb.home_rest_days);
+    const aRest = restBadgeInfo(ana.aSt, fb.away_b2b, fb.away_rest_days);
     const stateLabel = g.state === "in" ? `<span class="sb-state live">${esc(g.shortDetail || `Q${g.period}`)}</span>`
       : (g.state === "post" ? `<span class="sb-state">已結束</span>` : `<span class="sb-state">未開打</span>`);
 
@@ -1663,52 +1829,46 @@
       <div class="detail-top">
         <div class="sb-grid">
           <div>
-            <div class="sb-team-name">${esc(g.away.zh)} <span class="gc-role">客</span></div>
-            <div class="sb-team-sub">${ana.aSt ? `${ana.aSt.rec} (客${ana.aSt.roadRec})` : esc(g.away.recTotal)} ${aRest ? `· ${aRest.text}` : ""}</div>
-            <div class="sb-score-big">${g.state === "pre" ? "0" : g.away.score}</div>
+            <div class="sb-team-name"><span class="gc-role h">主</span> ${esc(g.home.zh)}</div>
+            <div class="sb-team-sub">${ana.hSt ? `${ana.hSt.rec} (主${ana.hSt.homeRec})` : esc(g.home.recTotal)} ${hRest ? `· ${hRest.text}` : ""}</div>
+            <div class="sb-score-big">${g.state === "pre" ? "0" : g.home.score}</div>
           </div>
           <div class="sb-mid">
             ${stateLabel}
             <div class="sb-clock">${g.state === "in" ? esc(g.displayClock) : esc(g.twTime)}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${g.state === "pre" ? "比賽尚未開打" : `總分 ${g.away.score + g.home.score}`}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${g.state === "pre" ? "尚未開打" : `總分 ${g.home.score + g.away.score}`}</div>
           </div>
           <div>
-            <div class="sb-team-name"><span class="gc-role">主</span> ${esc(g.home.zh)}</div>
-            <div class="sb-team-sub">${ana.hSt ? `${ana.hSt.rec} (主${ana.hSt.homeRec})` : esc(g.home.recTotal)} ${hRest ? `· ${hRest.text}` : ""}</div>
-            <div class="sb-score-big">${g.state === "pre" ? "0" : g.home.score}</div>
+            <div class="sb-team-name">${esc(g.away.zh)} <span class="gc-role a">客</span></div>
+            <div class="sb-team-sub">${ana.aSt ? `${ana.aSt.rec} (客${ana.aSt.roadRec})` : esc(g.away.recTotal)} ${aRest ? `· ${aRest.text}` : ""}</div>
+            <div class="sb-score-big">${g.state === "pre" ? "0" : g.away.score}</div>
           </div>
         </div>
         <table class="q-table">
           <thead><tr><th>隊伍</th>${qHead}<th>總</th></tr></thead>
-          <tbody>${qRow(g.away)}${qRow(g.home)}</tbody>
+          <tbody>${qRow(g.home)}${qRow(g.away)}</tbody>
         </table>
       </div>`;
 
     let body = "";
-    if (state.activeTab === "live") {
-      body = renderTabLive(g, li, sum);
-    } else if (state.activeTab === "analysis") {
-      body = renderTabAnalysis(g, ana);
-    } else if (state.activeTab === "stats") {
-      body = renderTabStats(g, ana, sum);
-    } else if (state.activeTab === "players") {
-      body = renderTabPlayers(g, ana, sum);
-    } else {
-      body = renderTabLog(g, sum);
-    }
+    if (state.activeTab === "live") body = renderTabLive(g, li, sum);
+    else if (state.activeTab === "analysis") body = renderTabAnalysis(g, ana);
+    else if (state.activeTab === "stats") body = renderTabStats(g, ana);
+    else if (state.activeTab === "players") body = renderTabPlayers(g, ana, sum);
+    else body = renderTabLog(g, sum);
 
     app.innerHTML = topScoreCard + body;
-    bindDetailHandlers(g, ana);
+    bindDetailHandlers(g);
   }
 
   function renderTabLive(g, li, sum) {
     const mkt = li.market;
     const mktFav = mkt.homeSpread === null ? "--"
-      : (mkt.homeSpread < 0 ? `${g.home.zh} ${formatMagToCredit(Math.abs(mkt.homeSpread))}`
-      : (mkt.homeSpread > 0 ? `${g.away.zh} ${formatMagToCredit(Math.abs(mkt.homeSpread))}` : "平手"));
+      : (mkt.homeSpread < 0 ? `${g.home.zh} 讓 ${formatMagToCredit(Math.abs(mkt.homeSpread))}`
+      : (mkt.homeSpread > 0 ? `${g.away.zh} 讓 ${formatMagToCredit(Math.abs(mkt.homeSpread))}` : "平手盤"));
     const openFav = mkt.openHomeSpread === null ? "--"
-      : (mkt.openHomeSpread < 0 ? `${g.home.zh} ${formatMagToCredit(Math.abs(mkt.openHomeSpread))}`
-      : (mkt.openHomeSpread > 0 ? `${g.away.zh} ${formatMagToCredit(Math.abs(mkt.openHomeSpread))}` : "平手"));
+      : (mkt.openHomeSpread < 0 ? `${g.home.zh} 讓 ${formatMagToCredit(Math.abs(mkt.openHomeSpread))}`
+      : (mkt.openHomeSpread > 0 ? `${g.away.zh} 讓 ${formatMagToCredit(Math.abs(mkt.openHomeSpread))}` : "平手盤"));
     const moved = mkt.openHomeSpread !== null && mkt.homeSpread !== null && mkt.openHomeSpread !== mkt.homeSpread;
 
     let creditBoxHtml = "";
@@ -1716,16 +1876,15 @@
       const m = li.manual;
       const favTxt = m.spreadParsed.valid
         ? (m.favSide === "home" ? `${g.home.zh} 讓 ${m.spreadParsed.display}` : (m.favSide === "away" ? `${g.away.zh} 讓 ${m.spreadParsed.display}` : "平手盤"))
-        : "未設定";
+        : "沿用國際盤";
       creditBoxHtml = `
         <div class="line-box credit" style="margin-top:8px;">
           <div class="lb-title">我的信用版手動盤 · ${esc(m.updatedAt)}</div>
           <div class="lb-main">${esc(favTxt)} <span style="font-size:12px;color:#92400e;">(${fmtHk(m.spreadHk)})</span></div>
-          <div class="lb-sub">大小分 ${m.totalParsed.valid ? esc(m.totalParsed.display) : "--"} (${fmtHk(m.totalHk)})</div>
+          <div class="lb-sub">大小分 ${m.totalParsed.valid ? esc(m.totalParsed.display) : "沿用國際盤"} (${fmtHk(m.totalHk)})</div>
         </div>`;
     }
 
-    // 跨盤落差提示
     let diffHtml = "";
     if (li.spreadDiff !== null && Math.abs(li.spreadDiff) >= 0.25) {
       const favDeeper = li.spreadDiff < 0;
@@ -1736,24 +1895,32 @@
       </div>`;
     }
 
-    // 即時過盤模擬 (讓分 & 受讓對稱)
     let evalHtml = "";
     if ((g.state === "in" || g.state === "post") && li.activeSpreadParsed.valid) {
-      const favIsHome = li.activeFavSide === "home";
-      const favName = favIsHome ? g.home.zh : g.away.zh;
-      const dogName = favIsHome ? g.away.zh : g.home.zh;
-      const margin = favIsHome ? (g.home.score - g.away.score) : (g.away.score - g.home.score);
-      const favEv = evalCreditSpread(margin, li.activeSpreadParsed, true, li.activeSpreadHk);
-      const dogEv = evalCreditSpread(margin, li.activeSpreadParsed, false, li.activeSpreadHk);
-      evalHtml = `
-        <div class="eval-banner" style="background:#f8fafc;border:1px solid #cbd5e1;">
-          <span>${esc(favName)}(讓) ${esc(favEv.label)}</span>
-          <span>${esc(dogName)}(受讓) ${esc(dogEv.label)}</span>
-        </div>`;
+      if (li.activeFavSide === "pk") {
+        const homeEv = evalCreditSpread(g.home.score, g.away.score, "pk", li.activeSpreadParsed, false, true, li.homeSpreadHk);
+        const awayEv = evalCreditSpread(g.home.score, g.away.score, "pk", li.activeSpreadParsed, false, false, li.awaySpreadHk);
+        evalHtml = `
+          <div class="eval-banner" style="background:#f8fafc;border:1px solid #cbd5e1;">
+            <span>主(${esc(g.home.zh)}) ${esc(homeEv.label)}</span>
+            <span>客(${esc(g.away.zh)}) ${esc(awayEv.label)}</span>
+          </div>`;
+      } else {
+        const favIsHome = li.activeFavSide === "home";
+        const favName = favIsHome ? g.home.zh : g.away.zh;
+        const dogName = favIsHome ? g.away.zh : g.home.zh;
+        const favEv = evalCreditSpread(g.home.score, g.away.score, li.activeFavSide, li.activeSpreadParsed, true, favIsHome, favIsHome ? li.homeSpreadHk : li.awaySpreadHk);
+        const dogEv = evalCreditSpread(g.home.score, g.away.score, li.activeFavSide, li.activeSpreadParsed, false, !favIsHome, favIsHome ? li.awaySpreadHk : li.homeSpreadHk);
+        evalHtml = `
+          <div class="eval-banner" style="background:#f8fafc;border:1px solid #cbd5e1;">
+            <span>${esc(favName)}(讓) ${esc(favEv.label)}</span>
+            <span>${esc(dogName)}(受讓) ${esc(dogEv.label)}</span>
+          </div>`;
+      }
       if (li.activeTotalParsed.valid) {
         const tot = g.home.score + g.away.score;
-        const ov = evalCreditTotal(tot, li.activeTotalParsed, true, li.activeTotalHk);
-        const un = evalCreditTotal(tot, li.activeTotalParsed, false, li.activeTotalHk);
+        const ov = evalCreditTotal(tot, li.activeTotalParsed, true, li.overHk);
+        const un = evalCreditTotal(tot, li.activeTotalParsed, false, li.underHk);
         evalHtml += `
           <div class="eval-banner" style="background:#f8fafc;border:1px solid #cbd5e1;margin-top:5px;">
             <span>目前 ${tot} 分：大分 ${esc(ov.label)}</span>
@@ -1762,7 +1929,6 @@
       }
     }
 
-    // 技術統計
     const bTeams = sum?.boxscore?.teams || [];
     const getTeamStatMap = (tid) => {
       const t = bTeams.find(x => String(x.team?.id) === String(tid));
@@ -1770,8 +1936,8 @@
       for (const s of (t?.statistics || [])) m[s.name] = s.displayValue;
       return m;
     };
-    const aM = getTeamStatMap(g.away.id);
     const hM = getTeamStatMap(g.home.id);
+    const aM = getTeamStatMap(g.away.id);
     const rows = [
       ["fieldGoalsMade-fieldGoalsAttempted","投籃命中"],
       ["threePointFieldGoalsMade-threePointFieldGoalsAttempted","三分球"],
@@ -1787,7 +1953,7 @@
       <div class="card">
         <div class="card-hd">
           <div>盤口追蹤 ${moved ? `<span class="badge b-amber">較初盤有異動</span>` : ""}</div>
-          <button class="mini-btn amber" id="btnEditOdds">填入信用版盤口</button>
+          <button class="mini-btn amber" id="btnEditOdds">調整信用版盤口</button>
         </div>
         <div class="line-boxes">
           <div class="line-box">
@@ -1798,7 +1964,7 @@
           <div class="line-box">
             <div class="lb-title">最新國際盤</div>
             <div class="lb-main">${esc(mktFav)}</div>
-            <div class="lb-sub">水位 ${mkt.homeSpread !== null && mkt.homeSpread > 0 ? fmtHk(mkt.awayHk) : fmtHk(mkt.homeHk)} · 大小 ${mkt.total !== null ? esc(formatTotalToCredit(mkt.total)) : "--"} (${fmtHk(mkt.overHk)})</div>
+            <div class="lb-sub">主 ${fmtHk(mkt.homeHk)} / 客 ${fmtHk(mkt.awayHk)}<br>大小 ${mkt.total !== null ? esc(formatTotalToCredit(mkt.total)) : "--"}（大${fmtHk(mkt.overHk)} / 小${fmtHk(mkt.underHk)}）</div>
           </div>
         </div>
         ${creditBoxHtml}
@@ -1810,22 +1976,22 @@
       <div class="card">
         <div class="card-hd"><span>即時技術統計</span></div>
         <div class="stat-row" style="font-size:11px;color:var(--muted);">
-          <div class="stat-l">${esc(g.away.zh)}</div>
+          <div class="stat-l">${esc(g.home.zh)}(主)</div>
           <div class="stat-c">項目</div>
-          <div class="stat-r">${esc(g.home.zh)}</div>
+          <div class="stat-r">${esc(g.away.zh)}(客)</div>
         </div>
         ${rows.map(([k,lbl]) => `
           <div class="stat-row">
-            <div class="stat-l">${esc(aM[k] || "- -")}</div>
+            <div class="stat-l">${esc(hM[k] || "- -")}</div>
             <div class="stat-c">${lbl}</div>
-            <div class="stat-r">${esc(hM[k] || "- -")}</div>
+            <div class="stat-r">${esc(aM[k] || "- -")}</div>
           </div>`).join("")}
       </div>`;
   }
 
   function renderTabAnalysis(g, ana) {
     const li = ana.lineInfo;
-    const isLocked = Boolean(state.localBacktest[g.id]);
+    const isManualLocked = Boolean(state.localBacktest[g.id]?.manualLock);
     const ruleTxt = li.activeSpreadParsed.valid
       ? creditRuleHint(
           li.activeFavSide === "home" ? g.home.zh : g.away.zh,
@@ -1842,6 +2008,7 @@
         </div>
         <div class="ph-dir">建議方向：${esc(ana.pickText)}</div>
         <div class="ph-meta">
+          推薦方向水位：<b>${fmtHk(ana.pickSpreadHk)}${ana.pickSpreadHkDefaulted ? "（預設）" : ""}</b><br>
           模型預估主隊分差：<b>${ana.modelMargin >= 0 ? "+" : ""}${ana.modelMargin.toFixed(1)}</b> 分
           ${ana.edge !== null ? ` ｜ 相對盤口空間：<b>${ana.edge >= 0 ? "+" : ""}${ana.edge.toFixed(1)}</b> 分` : ""}
           <br>${esc(ana.summaryText)}
@@ -1849,7 +2016,7 @@
         ${ruleTxt ? `<div class="muted-note" style="color:#374151;">過盤規則：${esc(ruleTxt)}</div>` : ""}
         ${ana.warnings.map(w => `<div class="warn-item">⚠ ${esc(w)}</div>`).join("")}
         <div class="btn-row">
-          <button class="btn amber" id="btnLockSnap">${isLocked ? "更新鎖定快照" : "🔒 鎖定本場進回測"}</button>
+          <button class="btn amber" id="btnLockSnap">${isManualLocked ? "更新本機手動鎖定" : "🔒 手動鎖定進回測"}</button>
           <button class="btn light" id="btnEditOdds2">填信用版盤口</button>
         </div>
       </div>
@@ -1867,26 +2034,25 @@
               </tr>`).join("")}
           </tbody>
         </table>
-        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。此為免費版規則量化輔助工具，不代表保證結果，也不包含聯網即時新聞與球員個人戰力權重。</div>
+        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。本頁為規則量化輔助工具，不代表保證結果，也不包含聯網即時新聞與球員個人戰力權重。</div>
       </div>
 
       <div class="card">
         <div class="card-hd"><span>大小分輔助參考</span></div>
         <div style="font-size:13px;">
-          目前盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（水位 ${fmtHk(li.activeTotalHk)}）
+          目前盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（大 ${fmtHk(li.overHk)} / 小 ${fmtHk(li.underHk)}）
           <br>模型預估總分：<b>${ana.totalPred !== null ? ana.totalPred.toFixed(1) : "--"}</b> 分
           <br>方向參考：<b>${esc(ana.totalHint)}</b>
         </div>
       </div>`;
   }
 
-  function renderTabStats(g, ana, sum) {
+  function renderTabStats(g, ana) {
     const a = ana.aSt, h = ana.hSt;
     if (!a || !h) {
       return `<div class="card empty">正在抓兩隊整季賽程計算數據…</div>`;
     }
-    const row = (lbl, av, hv) => `<tr><td>${lbl}</td><td>${av}</td><td>${hv}</td></tr>`;
-    // 本季對戰
+    const row = (lbl, hv, av) => `<tr><td>${lbl}</td><td>${hv}</td><td>${av}</td></tr>`;
     const h2h = a.allGames.filter(x => x.oppAbbr === g.home.abbr);
     const h2hHtml = h2h.length
       ? h2h.map(x => `<div class="log-item">${esc(x.twMmdd)}｜${x.isHome ? `${esc(g.home.zh)} ${x.pa} : ${x.pf} ${esc(g.away.zh)}` : `${esc(g.away.zh)} ${x.pf} : ${x.pa} ${esc(g.home.zh)}`}（${x.won ? `${esc(g.away.zh)}勝` : `${esc(g.home.zh)}勝`}）</div>`).join("")
@@ -1896,16 +2062,16 @@
       <div class="card">
         <div class="card-hd"><span>球隊基本面與近況（點戰績看歷史比分）</span></div>
         <table class="data-table">
-          <thead><tr><th>項目</th><th>${esc(g.away.zh)}(客)</th><th>${esc(g.home.zh)}(主)</th></tr></thead>
+          <thead><tr><th>項目</th><th>${esc(g.home.zh)}(主)</th><th>${esc(g.away.zh)}(客)</th></tr></thead>
           <tbody>
-            ${row("總戰績", `<span class="link-val" data-hist="${g.away.id}" data-mode="all">${esc(a.rec)}</span>`, `<span class="link-val" data-hist="${g.home.id}" data-mode="all">${esc(h.rec)}</span>`)}
-            ${row("客/主戰績", `<span class="link-val" data-hist="${g.away.id}" data-mode="road">客 ${esc(a.roadRec)}</span>`, `<span class="link-val" data-hist="${g.home.id}" data-mode="home">主 ${esc(h.homeRec)}</span>`)}
-            ${row("近10場", `<span class="link-val" data-hist="${g.away.id}" data-mode="l10">${esc(a.l10Rec)}</span>`, `<span class="link-val" data-hist="${g.home.id}" data-mode="l10">${esc(h.l10Rec)}</span>`)}
-            ${row("連勝敗", esc(a.streak), esc(h.streak))}
-            ${row("休息狀態", a.isB2B ? `<span class="badge b-red">B2B</span>` : `休${Math.max(0,(a.diffDays||1)-1)}天`, h.isB2B ? `<span class="badge b-red">B2B</span>` : `休${Math.max(0,(h.diffDays||1)-1)}天`)}
-            ${row("場均得/失分", `${a.avgPf.toFixed(1)} / ${a.avgPa.toFixed(1)}`, `${h.avgPf.toFixed(1)} / ${h.avgPa.toFixed(1)}`)}
-            ${row("近10場得/失", `${a.l10Pf.toFixed(1)} / ${a.l10Pa.toFixed(1)}`, `${h.l10Pf.toFixed(1)} / ${h.l10Pa.toFixed(1)}`)}
-            ${row("淨勝分(總)", `${a.avgMargin>=0?"+":""}${a.avgMargin.toFixed(1)}`, `${h.avgMargin>=0?"+":""}${h.avgMargin.toFixed(1)}`)}
+            ${row("總戰績", `<span class="link-val" data-hist="${g.home.id}" data-mode="all">${esc(h.rec)}</span>`, `<span class="link-val" data-hist="${g.away.id}" data-mode="all">${esc(a.rec)}</span>`)}
+            ${row("主/客戰績", `<span class="link-val" data-hist="${g.home.id}" data-mode="home">主 ${esc(h.homeRec)}</span>`, `<span class="link-val" data-hist="${g.away.id}" data-mode="road">客 ${esc(a.roadRec)}</span>`)}
+            ${row("近10場", `<span class="link-val" data-hist="${g.home.id}" data-mode="l10">${esc(h.l10Rec)}</span>`, `<span class="link-val" data-hist="${g.away.id}" data-mode="l10">${esc(a.l10Rec)}</span>`)}
+            ${row("連勝敗", esc(h.streak), esc(a.streak))}
+            ${row("休息狀態", h.isB2B ? `<span class="badge b-red">B2B</span>` : `休${Math.max(0,(h.diffDays||1)-1)}天`, a.isB2B ? `<span class="badge b-red">B2B</span>` : `休${Math.max(0,(a.diffDays||1)-1)}天`)}
+            ${row("場均得/失分", `${h.avgPf.toFixed(1)} / ${h.avgPa.toFixed(1)}`, `${a.avgPf.toFixed(1)} / ${a.avgPa.toFixed(1)}`)}
+            ${row("近10場得/失", `${h.l10Pf.toFixed(1)} / ${h.l10Pa.toFixed(1)}`, `${a.l10Pf.toFixed(1)} / ${a.l10Pa.toFixed(1)}`)}
+            ${row("淨勝分(總)", `${h.avgMargin>=0?"+":""}${h.avgMargin.toFixed(1)}`, `${a.avgMargin>=0?"+":""}${a.avgMargin.toFixed(1)}`)}
           </tbody>
         </table>
       </div>
@@ -1941,7 +2107,7 @@
         }</div>`;
       }).join("");
     }
-    return renderInjBlock(g.away.zh, ana.inj.away) + renderInjBlock(g.home.zh, ana.inj.home) + startersHtml;
+    return renderInjBlock(g.home.zh, ana.inj.home) + renderInjBlock(g.away.zh, ana.inj.away) + startersHtml;
   }
 
   function renderTabLog(g, sum) {
@@ -1965,7 +2131,6 @@
     if (b2) b2.onclick = () => openManualModal(g.id);
     const lockBtn = document.getElementById("btnLockSnap");
     if (lockBtn) lockBtn.onclick = () => lockGameManual(g.id);
-
     document.querySelectorAll("[data-hist]").forEach(el => {
       el.onclick = () => openTeamHistModal(el.dataset.hist, el.dataset.mode, g);
     });
@@ -1975,6 +2140,8 @@
   function renderBacktest() {
     const app = document.getElementById("app");
     const all = getAllBacktestRecords();
+    const cloudCount = all.filter(r => r.sourceType === "cloud").length;
+    const localCount = all.length - cloudCount;
     const f = state.btFilter;
     const list = all.filter(r => {
       if (f.rating !== "all" && r.rating !== f.rating) return false;
@@ -1988,24 +2155,23 @@
     for (const r of settled) {
       profitSum += r.profit || 0;
       if (r.resultCode === "W") winUnits += 1;
-      else if (r.resultCode === "HW") winUnits += Math.abs(parseFloat((r.resultLabel.match(/\d+/)||[50])[0]) / 100);
+      else if (r.resultCode === "HW") winUnits += Math.abs(parseFloat((String(r.resultLabel||"").match(/\d+/)||[50])[0]) / 100);
       else if (r.resultCode === "L") loseUnits += 1;
-      else if (r.resultCode === "HL") loseUnits += Math.abs(parseFloat((r.resultLabel.match(/\d+/)||[50])[0]) / 100);
+      else if (r.resultCode === "HL") loseUnits += Math.abs(parseFloat((String(r.resultLabel||"").match(/\d+/)||[50])[0]) / 100);
     }
     const decided = winUnits + loseUnits;
     const winRate = decided > 0 ? `${(winUnits / decided * 100).toFixed(1)}%` : "--";
     const roi = settled.length > 0 ? `${(profitSum / settled.length * 100).toFixed(1)}%` : "--";
-
     const tagsAvail = ["B2B","大幅變盤","跨盤落差","深盤","傷兵GTD"];
 
     app.innerHTML = `
       <div class="card" style="padding:9px 12px;">
         <div class="toggle-line">
-          <span><b>自動鎖定賽前分析快照</b>（本機）</span>
+          <span><b>本機自動鎖定</b>（平時建議關閉，以雲端為主）</span>
           <input type="checkbox" id="chkAutoLock" ${state.settings.autoLock ? "checked" : ""} />
         </div>
         <div class="muted-note" style="margin-top:2px;">
-          目前紀錄存在手機本機；步驟二更新後台後，雲端 <code>data/backtest_log.json</code> 會自動合併進此頁面。樣本數少時波動較大，建議累積 50 場以上再評估規則準確度。
+          目前合併來源：<b>雲端 ${cloudCount} 筆</b> · <b>本機 ${localCount} 筆</b>。相同場次優先採用雲端 <code>data/backtest_log.json</code>（只有你在內頁手動鎖定信用版盤口的場次會覆蓋雲端）。樣本數少時波動較大，建議累積 50 場以上再評估規則準確度。
         </div>
       </div>
 
@@ -2018,7 +2184,7 @@
       <div class="chips">
         ${[["all","全部評級"],["playable","可碰"],["wait","觀望"],["avoid","不可碰"]].map(([k,t]) =>
           `<button class="chip ${f.rating===k?"active":""}" data-btr="${k}">${t}</button>`).join("")}
-        ${[["all","全方向"],["讓分","讓分"],["受讓","受讓"]].map(([k,t]) =>
+        ${[["all","全方向"],["讓分","讓分"],["受讓","受讓"],["平手","平手"]].map(([k,t]) =>
           `<button class="chip ${f.side===k?"active":""}" data-bts="${k}">${t}</button>`).join("")}
       </div>
       <div class="chips">
@@ -2026,29 +2192,34 @@
         ${tagsAvail.map(t => `<button class="chip ${f.tag===t?"active":""}" data-btt="${t}">${t}</button>`).join("")}
       </div>
 
-      ${!list.length ? `<div class="card empty">目前還沒有回測紀錄。打開今日賽程或進入比賽「分析」頁點擊「鎖定本場進回測」即可開始累積。</div>` :
+      ${!list.length ? `<div class="card empty">目前沒有符合篩選的回測紀錄。</div>` :
         list.map(r => {
           const exp = Boolean(state.btExpanded[r.gameId]);
           const resCls = r.resultCode === "W" || r.resultCode === "HW" ? "b-green"
             : (r.resultCode === "L" || r.resultCode === "HL" ? "b-red" : "b-slate");
           const ratCls = r.rating === "playable" ? "b-green" : (r.rating === "wait" ? "b-amber" : "b-slate");
+          const srcLabel = r.sourceType === "cloud" ? "雲端" : (r.sourceType === "local_manual" ? "本機手動" : "本機自動");
+          const srcCls = r.sourceType === "cloud" ? "b-blue" : (r.sourceType === "local_manual" ? "b-amber" : "b-slate");
           return `
             <div class="bt-item" data-btid="${esc(r.gameId)}">
               <div class="bt-hd">
-                <div><b>${esc(r.awayZh)} @ ${esc(r.homeZh)}</b> <span style="font-size:11px;color:var(--muted);">${esc(r.dateKey)}</span></div>
-                <span class="badge ${r.settled ? resCls : "b-blue"}">${r.settled ? `${esc(r.resultLabel)} (${r.profit>=0?"+":""}${r.profit.toFixed(2)}u)` : "待結算"}</span>
+                <div><b>${esc(r.homeZh)}(主) vs ${esc(r.awayZh)}(客)</b> <span style="font-size:11px;color:var(--muted);">${esc(r.dateKey)}</span></div>
+                <span class="badge ${r.settled ? resCls : "b-blue"}">${r.settled ? `${esc(r.resultLabel)} (${r.profit>=0?"+":""}${Number(r.profit).toFixed(2)}u)` : "待結算"}</span>
               </div>
               <div class="bt-sub">
+                <span class="badge ${srcCls}">${srcLabel}</span>
                 <span class="badge ${ratCls}">${esc(r.ratingZh)}</span>
                 <b>${esc(r.pickText)}</b> · 水位 ${fmtHk(r.spreadHk)}${r.spreadHkDefaulted ? "(預設)" : ""} · ${esc(r.lineSource)}
-                ${r.settled ? `｜比分 <b>${r.awayScore}:${r.homeScore}</b>` : ""}
+                ${r.settled ? `｜比分 <b>${r.homeScore}:${r.awayScore}</b>` : ""}
               </div>
               <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">
                 ${(r.tags || []).map(t => `<span class="badge b-slate">${esc(t)}</span>`).join("")}
               </div>
               ${exp ? `
                 <div class="bt-exp">
-                  <div><b>鎖定時間：</b>${esc(r.lockedAt)} ｜ <b>模型分差：</b>${r.modelMargin>=0?"+":""}${Number(r.modelMargin).toFixed(1)} ｜ <b>空間：</b>${r.edge>=0?"+":""}${Number(r.edge).toFixed(1)}</div>
+                  <div><b>來源：</b>${srcLabel} ｜ <b>最新鎖定：</b>${esc(r.lockedAt)}${r.firstLockedAt && r.firstLockedAt !== r.lockedAt ? ` ｜ <b>首次鎖定：</b>${esc(r.firstLockedAt)}` : ""}</div>
+                  ${r.firstPickText && r.firstPickText !== r.pickText ? `<div><b>首次建議：</b>${esc(r.firstPickText)}</div>` : ""}
+                  <div><b>模型分差：</b>${r.modelMargin>=0?"+":""}${Number(r.modelMargin).toFixed(1)} ｜ <b>相對盤口空間：</b>${r.edge>=0?"+":""}${Number(r.edge).toFixed(1)}</div>
                   <div style="margin-top:4px;"><b>當時推論：</b>${esc(r.summaryText)}</div>
                   ${(r.factors || []).map(x => `<div style="margin-top:3px;">· ${esc(x.label)}：${esc(x.valText)}（${x.impact>0?"+":""}${x.impact}）</div>`).join("")}
                   ${(r.warnings || []).map(w => `<div style="margin-top:3px;color:#b45309;">⚠ ${esc(w)}</div>`).join("")}
@@ -2064,7 +2235,7 @@
     document.getElementById("chkAutoLock").onchange = (e) => {
       state.settings.autoLock = e.target.checked;
       writeJson(STORAGE.settings, state.settings);
-      toast(e.target.checked ? "已開啟自動鎖定快照" : "已關閉自動鎖定");
+      toast(e.target.checked ? "已開啟本機自動鎖定" : "已關閉本機自動鎖定（僅顯示雲端與手動）");
     };
     app.querySelectorAll("[data-btr]").forEach(b => b.onclick = () => { state.btFilter.rating = b.dataset.btr; render(); });
     app.querySelectorAll("[data-bts]").forEach(b => b.onclick = () => { state.btFilter.side = b.dataset.bts; render(); });
@@ -2078,10 +2249,11 @@
     });
     const clr = document.getElementById("btnClearLocalBt");
     if (clr) clr.onclick = () => {
-      if (confirm("確定清除手機本機的回測紀錄？（雲端紀錄不受影響）")) {
+      if (confirm("確定清除手機本機的回測紀錄？（雲端 backtest_log.json 不受影響）")) {
         state.localBacktest = {};
         writeJson(STORAGE.backtest, {});
         render();
+        toast("已清除本機紀錄");
       }
     };
   }
@@ -2095,13 +2267,23 @@
     }
   }
 
+  // ===== Quick Nudge Helper =====
+  function nudgeCreditValue(raw, delta, isTotal, fallbackEff) {
+    const parsed = parseCreditLine(raw, isTotal);
+    const cur = parsed.valid ? parsed.eff : (fallbackEff !== null && fallbackEff !== undefined ? Math.abs(fallbackEff) : (isTotal ? 225.5 : 4.5));
+    const minVal = isTotal ? 140 : 0;
+    const maxVal = isTotal ? 340 : 40;
+    const next = Math.max(minVal, Math.min(maxVal, Math.round((cur + delta) * 200) / 200));
+    return isTotal ? formatTotalToCredit(next) : formatMagToCredit(next);
+  }
+
   // ===== Modals =====
   function openManualModal(gameId) {
     const g = findGameById(gameId);
     if (!g) return;
     const saved = state.manualLines[gameId] || {};
     const mkt = mergeGameOdds(g).market;
-    let favSide = saved.favSide || (mkt.homeSpread !== null && mkt.homeSpread > 0 ? "away" : "home");
+    let favSide = saved.favSide || (mkt.homeSpread !== null && mkt.homeSpread > 0 ? "away" : (mkt.homeSpread === 0 ? "pk" : "home"));
     const initSp = saved.spreadStr || (mkt.homeSpread !== null ? formatMagToCredit(Math.abs(mkt.homeSpread)) : "");
     const initTot = saved.totalStr || (mkt.total !== null ? formatTotalToCredit(mkt.total) : "");
 
@@ -2110,7 +2292,7 @@
       <div class="overlay" id="mOverlay">
         <div class="sheet" onclick="event.stopPropagation()">
           <div class="sheet-hd">
-            <span>信用版盤口設定（${esc(g.away.zh)} @ ${esc(g.home.zh)}）</span>
+            <span>信用版盤口（${esc(g.home.zh)} 主 vs ${esc(g.away.zh)} 客）</span>
             <button class="mini-btn" style="color:#111;" id="mClose">關閉</button>
           </div>
           <label class="form-lbl">讓分方</label>
@@ -2119,36 +2301,73 @@
             <button data-v="away" class="${favSide==="away"?"active":""}">客讓 ${esc(g.away.zh)}</button>
             <button data-v="pk" class="${favSide==="pk"?"active":""}">平手盤</button>
           </div>
+
           <div class="form-grid">
             <div>
-              <label class="form-lbl">讓分盤口（例 5-75 / 2+50）</label>
-              <input class="inp" id="inpSp" placeholder="5-75" value="${esc(initSp)}" />
+              <label class="form-lbl">讓分盤口（例 4-75 / 2+50）</label>
+              <input class="inp" id="inpSp" placeholder="4-75" value="${esc(initSp)}" />
             </div>
             <div>
-              <label class="form-lbl">讓分水位（例 0.95）</label>
+              <label class="form-lbl">讓分水位（雙邊）</label>
               <input class="inp" id="inpSpHk" inputmode="decimal" placeholder="0.95" value="${esc(saved.spreadHk ?? "0.95")}" />
+              <div class="odds-chips" data-target="inpSpHk">
+                <button class="odds-chip" data-ov="0.93">0.93</button>
+                <button class="odds-chip" data-ov="0.94">0.94</button>
+                <button class="odds-chip" data-ov="0.95">0.95</button>
+                <button class="odds-chip" data-ov="0.96">0.96</button>
+              </div>
             </div>
           </div>
+          <div class="nudge-row" id="spNudge">
+            <button class="nudge-btn" data-d="-1">-1</button>
+            <button class="nudge-btn" data-d="-0.5">-0.5</button>
+            <button class="nudge-btn hl" data-d="-0.125">淺25%</button>
+            <button class="nudge-btn hl" data-d="0.125">深25%</button>
+            <button class="nudge-btn" data-d="0.5">+0.5</button>
+            <button class="nudge-btn" data-d="1">+1</button>
+          </div>
+          <div class="muted-note" style="margin-top:2px;">淺25%＝少讓（如 5-75→5-50）｜深25%＝多讓（如 4-75→4.5→5+75）</div>
+
           <div class="form-grid">
             <div>
-              <label class="form-lbl">大小盤口（例 233-50 / 233.5）</label>
-              <input class="inp" id="inpTot" placeholder="233-50" value="${esc(initTot)}" />
+              <label class="form-lbl">大小盤口（例 233平 / 225.5）</label>
+              <input class="inp" id="inpTot" placeholder="233平" value="${esc(initTot)}" />
             </div>
             <div>
-              <label class="form-lbl">大小水位（例 0.94）</label>
+              <label class="form-lbl">大小水位（雙邊）</label>
               <input class="inp" id="inpTotHk" inputmode="decimal" placeholder="0.94" value="${esc(saved.totalHk ?? "0.94")}" />
+              <div class="odds-chips" data-target="inpTotHk">
+                <button class="odds-chip" data-ov="0.93">0.93</button>
+                <button class="odds-chip" data-ov="0.94">0.94</button>
+                <button class="odds-chip" data-ov="0.95">0.95</button>
+                <button class="odds-chip" data-ov="0.96">0.96</button>
+              </div>
             </div>
           </div>
+          <div class="nudge-row" id="totNudge">
+            <button class="nudge-btn" data-d="-1">-1</button>
+            <button class="nudge-btn" data-d="-0.5">-0.5</button>
+            <button class="nudge-btn hl" data-d="-0.125">-25%</button>
+            <button class="nudge-btn hl" data-d="0.125">+25%</button>
+            <button class="nudge-btn" data-d="0.5">+0.5</button>
+            <button class="nudge-btn" data-d="1">+1</button>
+          </div>
+
           <div class="preview-box" id="mPreview"></div>
           <div class="btn-row">
             <button class="btn danger" id="mReset">清除手動盤</button>
-            <button class="btn amber" id="mSave">儲存並重算分析</button>
+            <button class="btn amber" id="mSave">儲存並重算</button>
           </div>
         </div>
       </div>`;
 
+    const setFavUi = (v) => {
+      favSide = v;
+      root.querySelectorAll("#segFav button").forEach(x => x.classList.toggle("active", x.dataset.v === v));
+    };
+
     const updatePreview = () => {
-      const spRaw = favSide === "pk" ? "0" : document.getElementById("inpSp").value;
+      const spRaw = favSide === "pk" ? "平手" : document.getElementById("inpSp").value;
       const totRaw = document.getElementById("inpTot").value;
       const spP = parseCreditLine(spRaw, false);
       const totP = parseCreditLine(totRaw, true);
@@ -2156,15 +2375,15 @@
       const dogName = favSide === "home" ? g.away.zh : g.home.zh;
       const lines = [];
       if (spP.valid) {
-        lines.push(`<b>讓分識別：</b>${favSide === "pk" ? "平手盤" : `${favName} 讓 ${spP.display}`}`);
+        lines.push(`<b>讓分識別：</b>${spP.eff === 0 || favSide === "pk" ? "平手盤" : `${favName} 讓 ${spP.display}`}`);
         lines.push(creditRuleHint(favName, dogName, spP, false));
         if (mkt.homeSpread !== null) {
-          const homeEff = favSide === "home" ? -spP.eff : (favSide === "away" ? spP.eff : 0);
+          const homeEff = (spP.eff === 0 || favSide === "pk") ? 0 : (favSide === "home" ? -spP.eff : spP.eff);
           const diff = homeEff - mkt.homeSpread;
           lines.push(`與國際盤對比：主隊有效線 <b>${homeEff.toFixed(2)}</b> vs 國際盤 <b>${mkt.homeSpread}</b>（差 ${diff>=0?"+":""}${diff.toFixed(2)} 分）`);
         }
       } else {
-        lines.push("讓分盤口格式提示：可打 5-75、2+50、4.5 或 5平");
+        lines.push("讓分格式提示：可打 4-75、2+50、4.5 或 平手");
       }
       if (totP.valid) {
         lines.push(`<b>大小識別：</b>${totP.display}（${creditRuleHint("","",totP,true)}）`);
@@ -2174,12 +2393,44 @@
 
     root.querySelectorAll("#segFav button").forEach(b => {
       b.onclick = () => {
-        favSide = b.dataset.v;
-        root.querySelectorAll("#segFav button").forEach(x => x.classList.toggle("active", x === b));
+        if (b.dataset.v === "pk") document.getElementById("inpSp").value = "平手";
+        else if (document.getElementById("inpSp").value === "平手") document.getElementById("inpSp").value = "0.5";
+        setFavUi(b.dataset.v);
         updatePreview();
       };
     });
-    document.getElementById("inpSp").oninput = updatePreview;
+    root.querySelectorAll("#spNudge button").forEach(b => {
+      b.onclick = () => {
+        const d = Number(b.dataset.d);
+        const inp = document.getElementById("inpSp");
+        const nextStr = nudgeCreditValue(inp.value, d, false, mkt.homeSpread);
+        inp.value = nextStr;
+        if (nextStr === "平手") setFavUi("pk");
+        else if (favSide === "pk") setFavUi("home");
+        updatePreview();
+      };
+    });
+    root.querySelectorAll("#totNudge button").forEach(b => {
+      b.onclick = () => {
+        const d = Number(b.dataset.d);
+        const inp = document.getElementById("inpTot");
+        inp.value = nudgeCreditValue(inp.value, d, true, mkt.total);
+        updatePreview();
+      };
+    });
+    root.querySelectorAll(".odds-chips").forEach(grp => {
+      const targetId = grp.dataset.target;
+      grp.querySelectorAll(".odds-chip").forEach(ch => {
+        ch.onclick = () => { document.getElementById(targetId).value = ch.dataset.ov; };
+      });
+    });
+
+    document.getElementById("inpSp").oninput = () => {
+      const p = parseCreditLine(document.getElementById("inpSp").value, false);
+      if (p.valid && p.eff === 0) setFavUi("pk");
+      else if (p.valid && p.eff > 0 && favSide === "pk") setFavUi("home");
+      updatePreview();
+    };
     document.getElementById("inpTot").oninput = updatePreview;
     updatePreview();
 
@@ -2192,15 +2443,18 @@
       close(); render(); toast("已恢復國際盤基準");
     };
     document.getElementById("mSave").onclick = () => {
-      const spRaw = favSide === "pk" ? "0" : document.getElementById("inpSp").value.trim();
+      const spRaw = favSide === "pk" ? "平手" : document.getElementById("inpSp").value.trim();
       const totRaw = document.getElementById("inpTot").value.trim();
-      if (spRaw && !parseCreditLine(spRaw, false).valid) { toast("讓分盤口格式不正確"); return; }
-      if (totRaw && !parseCreditLine(totRaw, true).valid) { toast("大小盤口格式不正確"); return; }
+      const spP = spRaw ? parseCreditLine(spRaw, false) : { valid: true, eff: null };
+      const totP = totRaw ? parseCreditLine(totRaw, true) : { valid: true };
+      if (spRaw && !spP.valid) { toast("讓分盤口格式不正確"); return; }
+      if (totRaw && !totP.valid) { toast("大小盤口格式不正確"); return; }
+      const finalFav = (spRaw && spP.eff === 0) ? "pk" : favSide;
       state.manualLines[gameId] = {
-        favSide,
-        spreadStr: spRaw,
+        favSide: finalFav,
+        spreadStr: spRaw ? spP.display : "",
         spreadHk: parseNum(document.getElementById("inpSpHk").value) ?? 0.95,
-        totalStr: totRaw,
+        totalStr: totRaw ? totP.display : "",
         totalHk: parseNum(document.getElementById("inpTotHk").value) ?? 0.94,
         updatedAt: getTzParts(new Date(), TW_TZ).mmdd + " " + getTzParts(new Date(), TW_TZ).hm
       };
