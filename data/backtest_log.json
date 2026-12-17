@@ -1,7 +1,9 @@
 {
-  "updated_at": "2026-12-17T22:37:13+08:00",
-  "updated_at_tw": "12/17 22:37",
+  "updated_at": "2026-12-17T23:06:40+08:00",
+  "updated_at_tw": "12/17 23:06",
+  "model_ver": "v2_novig",
   "debug": {
+    "model_ver": "v2_novig",
     "window_games": 18,
     "scoreboard_raw": 30,
     "teams_total": 30,
@@ -84,10 +86,19 @@
         "profitUnits": 0.0,
         "roiPct": null
       }
+    },
+    "byModelVer": {
+      "v2_novig": {
+        "count": 0,
+        "winRatePct": null,
+        "profitUnits": 0.0,
+        "roiPct": null
+      }
     }
   },
   "records": [
     {
+      "modelVer": "v2_novig",
       "gameId": "401910132",
       "dateKey": "2026-12-18",
       "dateMs": 1797559200000,
@@ -99,13 +110,18 @@
       "spreadStr": "4.5",
       "spreadEffHome": -4.5,
       "openHomeSpread": -7.5,
+      "fairSpreadDisplay": "4-75",
+      "fairEffHome": -4.349,
+      "vigPct": 4.7,
       "spreadHk": 0.89,
       "spreadHkDefaulted": false,
       "totalStr": "233.5",
+      "fairTotalDisplay": "233-50",
+      "totalVigPct": 4.7,
       "totalHk": 0.93,
-      "totalPred": 227.6,
-      "totalEdge": -5.9,
-      "totalHint": "偏小分（空間 -5.9）",
+      "totalPred": 227.9,
+      "totalEdge": -5.4,
+      "totalHint": "偏小分（空間 -5.4）",
       "rating": "playable",
       "ratingZh": "可碰",
       "sideKey": "away_dog",
@@ -113,54 +129,55 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "老鷹 受讓（+4.5）",
-      "modelMargin": -0.45,
-      "edge": -4.95,
+      "modelMargin": -1.2,
+      "edge": -5.55,
       "tags": [
         "大幅變盤"
       ],
       "warnings": [
-        "初盤到現盤大幅異動（金塊退盤 3.0 分），通常與傷兵、輪休或市場資金有關。"
+        "初盤到現盤大幅異動（金塊退盤 3.0 分），通常與傷兵、輪休或市場資金有關。",
+        "國際盤已同向追深 3.0 分，請留意是否已錯過好價。"
       ],
       "factors": [
         {
-          "label": "主客場實力差",
-          "valText": "金塊主(5-4/-0.9) vs 老鷹客(9-5/+3.9)",
-          "impact": -2.93,
-          "note": "綜合整季與主客淨勝分差"
+          "label": "純實力差(去場地偏誤)",
+          "valText": "金塊總-0.4 vs 老鷹總+2.0",
+          "impact": -4.17,
+          "note": "整季占70%＋主客去偏誤30%（回歸0.92）"
         },
         {
-          "label": "主場優勢加成",
+          "label": "主場優勢(單次)",
           "valText": "金塊 主場",
-          "impact": 2.2,
-          "note": "NBA 例行賽一般主場基準"
+          "impact": 2.4,
+          "note": "NBA 例行賽單次主場基準（已修正重複加分）"
         },
         {
-          "label": "近10場走勢",
-          "valText": "金塊 5-5(-3.1) / 老鷹 6-4(+2.0)",
-          "impact": -1.12,
-          "note": "金塊2連勝｜老鷹1連敗"
+          "label": "近10場狀態波動",
+          "valText": "金塊 5-5(-2.7) / 老鷹 6-4(+0.0)",
+          "impact": -0.68,
+          "note": "金塊2連勝｜老鷹1連敗（相對整季均值）"
         },
         {
           "label": "賽程疲勞/休息",
           "valText": "金塊 休1天 / 老鷹 休2天",
-          "impact": -0.4,
+          "impact": -0.35,
           "note": "體能條件相對正常"
         },
         {
           "label": "傷兵人數(保守)",
           "valText": "金塊 缺1/GTD0｜老鷹 缺5/GTD0",
-          "impact": 1.8,
+          "impact": 1.6,
           "note": "免費來源無主力戰力權重，僅做輕微調整"
         },
         {
           "label": "國際盤異動",
           "valText": "7.5 → 4.5",
           "impact": 0,
-          "note": "金塊退盤 3.0 分（請留意消息面）"
+          "note": "金塊退盤 3.0 分（留意傷兵或資金動向）"
         }
       ],
-      "summaryText": "模型預估主隊 -0.5 分，相對盤口具約 5.0 分空間，且暫無明顯風險旗標，可留意 老鷹 受讓（+4.5）。",
-      "lockedAt": "12/17 22:37",
+      "summaryText": "模型預估主隊 -1.2 分，相對DK去水等效線具約 5.5 分空間且暫無強制風險旗標，可留意 老鷹 受讓（+4.5）。",
+      "lockedAt": "12/17 23:06",
       "firstLockedAt": "12/17 22:37",
       "firstPickText": "老鷹 受讓（+4.5）",
       "manualLock": false,
@@ -173,6 +190,7 @@
       "settledAt": null
     },
     {
+      "modelVer": "v2_novig",
       "gameId": "401910130",
       "dateKey": "2026-12-18",
       "dateMs": 1797552000000,
@@ -184,44 +202,52 @@
       "spreadStr": "2.5",
       "spreadEffHome": 2.5,
       "openHomeSpread": 1.5,
+      "fairSpreadDisplay": "2-25",
+      "fairEffHome": 2.084,
+      "vigPct": 5.1,
       "spreadHk": 0.85,
       "spreadHkDefaulted": false,
       "totalStr": "227.5",
+      "fairTotalDisplay": "228+25",
+      "totalVigPct": 5.0,
       "totalHk": 0.87,
-      "totalPred": 225.7,
-      "totalEdge": -1.8,
+      "totalPred": 225.8,
+      "totalEdge": -2.1,
       "totalHint": "貼盤（大小分不建議硬追）",
-      "rating": "playable",
-      "ratingZh": "可碰",
+      "rating": "avoid",
+      "ratingZh": "不可碰",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "溜馬 受讓（+2.5）",
-      "modelMargin": 0.16,
-      "edge": 2.66,
+      "modelMargin": -0.91,
+      "edge": 1.17,
       "tags": [
         "B2B"
       ],
-      "warnings": [],
+      "warnings": [
+        "溜馬 屬於背靠背（B2B）出賽，體能下滑與臨時輪休變數大，已強制降為觀望。",
+        "推薦方向當前水位僅 0.85（≤ 0.85），抽水偏高影響期望值，已強制降為觀望。"
+      ],
       "factors": [
         {
-          "label": "主客場實力差",
-          "valText": "溜馬主(6-7/+0.1) vs 拓荒者客(8-5/+3.7)",
-          "impact": -2.68,
-          "note": "綜合整季與主客淨勝分差"
+          "label": "純實力差(去場地偏誤)",
+          "valText": "溜馬總+0.1 vs 拓荒者總+2.9",
+          "impact": -4.11,
+          "note": "整季占70%＋主客去偏誤30%（回歸0.92）"
         },
         {
-          "label": "主場優勢加成",
+          "label": "主場優勢(單次)",
           "valText": "溜馬 主場",
-          "impact": 2.2,
-          "note": "NBA 例行賽一般主場基準"
+          "impact": 2.4,
+          "note": "NBA 例行賽單次主場基準（已修正重複加分）"
         },
         {
-          "label": "近10場走勢",
-          "valText": "溜馬 6-4(+6.2) / 拓荒者 5-5(-1.7)",
-          "impact": 1.74,
-          "note": "溜馬2連勝｜拓荒者4連敗"
+          "label": "近10場狀態波動",
+          "valText": "溜馬 6-4(+6.0) / 拓荒者 5-5(-4.6)",
+          "impact": 2.0,
+          "note": "溜馬2連勝｜拓荒者4連敗（相對整季均值）"
         },
         {
           "label": "賽程疲勞/休息",
@@ -232,12 +258,12 @@
         {
           "label": "傷兵人數(保守)",
           "valText": "溜馬 缺3/GTD1｜拓荒者 缺5/GTD0",
-          "impact": 0.9,
+          "impact": 0.8,
           "note": "免費來源無主力戰力權重，僅做輕微調整"
         }
       ],
-      "summaryText": "模型預估主隊 +0.2 分，相對盤口具約 2.7 分空間，且暫無明顯風險旗標，可留意 溜馬 受讓（+2.5）。",
-      "lockedAt": "12/17 22:37",
+      "summaryText": "模型預估主隊 -0.9 分，相對DK去水等效線差距僅 1.2 分，屬貼盤區間，缺乏足夠安全邊際。",
+      "lockedAt": "12/17 23:06",
       "firstLockedAt": "12/17 22:37",
       "firstPickText": "溜馬 受讓（+2.5）",
       "manualLock": false,
@@ -250,6 +276,7 @@
       "settledAt": null
     },
     {
+      "modelVer": "v2_novig",
       "gameId": "401910131",
       "dateKey": "2026-12-18",
       "dateMs": 1797552000000,
@@ -258,75 +285,81 @@
       "homeZh": "76人",
       "lineSource": "DraftKings",
       "favSide": "home",
-      "spreadStr": "8.5",
-      "spreadEffHome": -8.5,
+      "spreadStr": "7.5",
+      "spreadEffHome": -7.5,
       "openHomeSpread": -5.5,
-      "spreadHk": 0.85,
+      "fairSpreadDisplay": "8+25",
+      "fairEffHome": -7.877,
+      "vigPct": 4.8,
+      "spreadHk": 0.96,
       "spreadHkDefaulted": false,
       "totalStr": "225.5",
+      "fairTotalDisplay": "225-50",
+      "totalVigPct": 5.0,
       "totalHk": 0.93,
-      "totalPred": 222.6,
-      "totalEdge": -2.9,
-      "totalHint": "偏小分（空間 -2.9）",
+      "totalPred": 223.0,
+      "totalEdge": -2.2,
+      "totalHint": "貼盤（大小分不建議硬追）",
       "rating": "wait",
       "ratingZh": "觀望",
       "sideKey": "away_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "獨行俠 受讓（+8.5）",
-      "modelMargin": 3.64,
-      "edge": -4.86,
+      "pickText": "獨行俠 受讓（+7.5）",
+      "modelMargin": 1.44,
+      "edge": -6.44,
       "tags": [
         "B2B",
         "傷兵GTD",
         "大幅變盤"
       ],
       "warnings": [
-        "兩隊合計有 2 名 GTD/每日觀察球員，建議臨場確認先發名單。",
-        "初盤到現盤大幅異動（76人加深 3.0 分），通常與傷兵、輪休或市場資金有關。",
-        "模型偏向 獨行俠，但國際盤大幅反向移動，建議先查傷兵新聞。"
+        "兩隊合計有 4 名 GTD/每日觀察球員，建議臨場確認先發名單。",
+        "初盤到現盤大幅異動（76人加深 2.0 分），通常與傷兵、輪休或市場資金有關。",
+        "獨行俠 屬於背靠背（B2B）出賽，體能下滑與臨時輪休變數大，已強制降為觀望。",
+        "模型偏向 獨行俠，但國際盤反向移動達 2.0 分，建議先查傷兵新聞。"
       ],
       "factors": [
         {
-          "label": "主客場實力差",
-          "valText": "76人主(10-5/+0.4) vs 獨行俠客(6-5/-4.9)",
-          "impact": 0.83,
-          "note": "綜合整季與主客淨勝分差"
+          "label": "純實力差(去場地偏誤)",
+          "valText": "76人總-1.0 vs 獨行俠總+1.5",
+          "impact": -1.51,
+          "note": "整季占70%＋主客去偏誤30%（回歸0.92）"
         },
         {
-          "label": "主場優勢加成",
+          "label": "主場優勢(單次)",
           "valText": "76人 主場",
-          "impact": 2.2,
-          "note": "NBA 例行賽一般主場基準"
+          "impact": 2.4,
+          "note": "NBA 例行賽單次主場基準（已修正重複加分）"
         },
         {
-          "label": "近10場走勢",
-          "valText": "76人 4-6(-7.8) / 獨行俠 7-3(+5.1)",
-          "impact": -2.84,
-          "note": "76人4連敗｜獨行俠3連勝"
+          "label": "近10場狀態波動",
+          "valText": "76人 4-6(-6.8) / 獨行俠 7-3(+3.6)",
+          "impact": -2.0,
+          "note": "76人4連敗｜獨行俠3連勝（相對整季均值）"
         },
         {
           "label": "賽程疲勞/休息",
           "valText": "76人 休2天 / 獨行俠 B2B",
-          "impact": 3.0,
+          "impact": 2.95,
           "note": "背靠背體能與輪休變數較高"
         },
         {
           "label": "傷兵人數(保守)",
-          "valText": "76人 缺3/GTD1｜獨行俠 缺4/GTD1",
-          "impact": 0.45,
+          "valText": "76人 缺3/GTD1｜獨行俠 缺2/GTD3",
+          "impact": -0.4,
           "note": "免費來源無主力戰力權重，僅做輕微調整"
         },
         {
           "label": "國際盤異動",
-          "valText": "5.5 → 8.5",
+          "valText": "5.5 → 7.5",
           "impact": 0,
-          "note": "76人加深 3.0 分（請留意消息面）"
+          "note": "76人加深 2.0 分（留意傷兵或資金動向）"
         }
       ],
-      "summaryText": "模型偏向 獨行俠 受讓（+8.5）（差約 4.9 分），但存在風險提示旗標，建議臨場確認先發與盤口穩定再評估。",
-      "lockedAt": "12/17 22:37",
+      "summaryText": "模型偏向 獨行俠 受讓（+7.5）（相對DK去水等效線差約 6.4 分），但觸發風險把關（推薦側 B2B、反向變盤 2.0 分、多名傷兵 GTD），建議臨場再確認。",
+      "lockedAt": "12/17 23:06",
       "firstLockedAt": "12/17 22:37",
       "firstPickText": "獨行俠 受讓（+8.5）",
       "manualLock": false,
