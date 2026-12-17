@@ -57,14 +57,13 @@ except Exception:
 def to_et_date_key(dt_utc):
     if _ET_ZONE is not None:
         return dt_utc.astimezone(_ET_ZONE).strftime("%Y-%m-%d")
-    # 後備美國東岸夏令時間計算（3月第2個週日～11月第1個週日）
     year = dt_utc.year
     mar1 = datetime(year, 3, 1, tzinfo=timezone.utc)
     dst_start_day = 1 + ((6 - mar1.weekday()) % 7) + 7
-    dst_start = datetime(year, 3, dst_start_day, 7, 0, tzinfo=timezone.utc)  # 02:00 EST
+    dst_start = datetime(year, 3, dst_start_day, 7, 0, tzinfo=timezone.utc)
     nov1 = datetime(year, 11, 1, tzinfo=timezone.utc)
     dst_end_day = 1 + ((6 - nov1.weekday()) % 7)
-    dst_end = datetime(year, 11, dst_end_day, 6, 0, tzinfo=timezone.utc)    # 02:00 EDT
+    dst_end = datetime(year, 11, dst_end_day, 6, 0, tzinfo=timezone.utc)
     offset = -4 if dst_start <= dt_utc < dst_end else -5
     return dt_utc.astimezone(timezone(timedelta(hours=offset))).strftime("%Y-%m-%d")
 
@@ -185,11 +184,14 @@ def parse_credit_line(raw, is_total=False):
         return {"valid": False}
     s = str(raw).strip()
     s = s.replace("＋", "+").replace("－", "-").replace("–", "-").replace("—", "-").replace("．", ".")
-    s = re.sub(r"\s+", "", s).replace("平手", "").replace("平", "")
+    s = re.sub(r"\s+", "", s)
     if not s:
         return {"valid": False}
-    if s == "0" and not is_total:
+    if not is_total and s.upper() in ("平手", "平", "PK", "EVEN", "0"):
         return {"valid": True, "base": 0, "adjPct": 0, "isHalf": False, "eff": 0.0, "display": "平手"}
+    s = s.replace("平手", "").replace("平", "")
+    if not s:
+        return {"valid": False}
     m = re.match(r"^(\d+)([+-])(\d{1,3})$", s)
     if m:
         base = int(m.group(1))
@@ -199,7 +201,10 @@ def parse_credit_line(raw, is_total=False):
             return {"valid": False}
         adj_pct = sign * pct
         eff = base - (adj_pct / 200.0)
-        display = f"{base}平" if pct == 0 else f"{base}{'+' if sign > 0 else '-'}{pct}"
+        if pct == 0:
+            display = "平手" if (base == 0 and not is_total) else f"{base}平"
+        else:
+            display = f"{base}{'+' if sign > 0 else '-'}{pct}"
         return {"valid": True, "base": base, "adjPct": adj_pct, "isHalf": False, "eff": eff, "display": display}
     try:
         n = float(s)
@@ -246,7 +251,6 @@ def eval_credit_spread(home_score, away_score, fav_side, parsed_line, is_fav_pic
             elif margin < base:
                 code, factor, label = ("L", -1.0, "全輸") if is_fav_pick else ("W", 1.0, "全贏")
             else:
-                # 剛好卡在整數分：讓分／受讓鏡像對稱
                 pct_signed = parsed_line["adjPct"] if is_fav_pick else -parsed_line["adjPct"]
                 if pct_signed == 0:
                     code, factor, label = "P", 0.0, "和局退本"
@@ -692,12 +696,12 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         else:
             side_key = "away_fav" if is_fav_pick else "away_dog"
         pick_text = f"{pick_zh} {side_type}（{'' if is_fav_pick else '+'}{spread_str}）"
-        raw_hk = odds.get("home_hk") if fav_side == "home" else odds.get("away_hk")
+        raw_hk = odds.get("home_hk") if pick_home else odds.get("away_hk")
 
     spread_hk_defaulted = raw_hk is None
     spread_hk = raw_hk if raw_hk is not None else 0.91
     if raw_hk is not None and raw_hk < 0.85:
-        warnings.append(f"當前水位僅 {raw_hk:.2f}，抽水偏高影響期望值。")
+        warnings.append(f"推薦方向當前水位僅 {raw_hk:.2f}，抽水偏高影響期望值。")
 
     big_reverse_move = (abs(move_diff) >= 2.2) and ((pick_home and move_diff > 0) or ((not pick_home) and move_diff < 0))
     if big_reverse_move:
@@ -715,7 +719,7 @@ def analyze_for_backtest(game, h_st, a_st, inj, odds, locked_at_str):
         reason = "存在風險提示旗標" if has_wait_risk else "優勢幅度尚在臨界區"
         summary_text = f"模型偏向 {pick_text}（差約 {abs_edge:.1f} 分），但{reason}，建議臨場確認先發與盤口穩定再評估。"
 
-    # 8. 大小分輔助欄位（保留給後續擴充回測）
+    # 8. 大小分輔助欄位
     s_tot = ((h_st["avgPf"] + a_st["avgPa"]) / 2.0) + ((a_st["avgPf"] + h_st["avgPa"]) / 2.0)
     l_tot = ((h_st["l10Pf"] + a_st["l10Pa"]) / 2.0) + ((a_st["l10Pf"] + h_st["l10Pa"]) / 2.0)
     total_pred = round(s_tot * 0.55 + l_tot * 0.45, 1)
@@ -856,7 +860,6 @@ def main():
         for d in (-1, 0, 1)
     ]
 
-    # 1. 讀取既有底表與歷史回測
     prev_latest = load_json_file(LATEST_PATH, {})
     prev_games_map = {}
     for g in prev_latest.get("games") or []:
@@ -867,7 +870,6 @@ def main():
     bt_list = raw_bt if isinstance(raw_bt, list) else (raw_bt.get("records") or [])
     bt_map = {str(r["gameId"]): r for r in bt_list if isinstance(r, dict) and r.get("gameId")}
 
-    # 2. 抓取美東 4 天賽程涵蓋台灣昨日／今日／明日
     events_by_id = {}
     for d in (-2, -1, 0, 1):
         compact = (now_tw + timedelta(days=d)).strftime("%Y%m%d")
@@ -882,7 +884,6 @@ def main():
         key=lambda x: x["date_ms"],
     )
 
-    # 3. 抓各隊整季賽程（單次執行內快取避免重複請求）
     team_raw_cache = {}
     unique_team_ids = set()
     for g in window_games:
@@ -894,7 +895,6 @@ def main():
         j = fetch_json(session, f"{ESPN_BASE}/teams/{tid}/schedule?seasontype=2")
         team_raw_cache[tid] = (j or {}).get("events") or []
 
-    # 4. 逐場組裝 latest_games.json 並更新 backtest_log.json
     latest_games = []
     dates_grouped = {k: [] for k in target_tw_keys}
 
@@ -907,7 +907,6 @@ def main():
             if odds.get(k) is None and v is not None:
                 odds[k] = v
 
-        # 延續初盤與盤口異動紀錄
         prev_g = prev_games_map.get(g["id"]) or {}
         if odds.get("open_home_spread") is None and prev_g.get("open_home_spread") is not None:
             odds["open_home_spread"] = prev_g["open_home_spread"]
@@ -1007,7 +1006,6 @@ def main():
         latest_games.append(entry)
         dates_grouped[g["tw_date_key"]].append(entry)
 
-        # 回測紀錄：僅在賽前建立/更新快照，開打後鎖死，完賽後結算
         if g["state"] == "pre":
             snap = analyze_for_backtest(g, h_st, a_st, inj, odds, now_short)
             if snap:
@@ -1023,7 +1021,6 @@ def main():
             if rec and not rec.get("settled"):
                 settle_record(rec, g["home_score"], g["away_score"], now_short)
 
-    # 5. 補結算不在三天視窗內的舊未結算紀錄（每次上限 20 場）
     checked_old = 0
     for gid, rec in bt_map.items():
         if rec.get("settled") or gid in events_by_id:
@@ -1047,7 +1044,6 @@ def main():
         if hs is not None and as_ is not None:
             settle_record(rec, int(hs), int(as_), now_short)
 
-    # 6. 輸出 JSON
     latest_payload = {
         "updated_at": now_iso,
         "updated_at_tw": now_short,
