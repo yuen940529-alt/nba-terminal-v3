@@ -83,7 +83,6 @@ def american_to_prob(odds):
 def prob_to_implied_spread(home_prob):
     if home_prob is None or home_prob <= 0.02 or home_prob >= 0.98:
         return None
-    # 透過常態分佈近似，將獨贏勝率反推為主隊讓分（負值代表主讓）
     z = math.log(home_prob / (1.0 - home_prob)) / 1.702
     return round(-z * SPREAD_SIGMA, 2)
 
@@ -316,7 +315,6 @@ def merge_odds_api_into_game(g, odds_map):
         ml_home_prob = extract_bookmaker_h2h_prob(chosen, ht, at)
         ml_implied_spread = prob_to_implied_spread(ml_home_prob)
 
-        # 計算美盤大莊平均讓分，與 Pinnacle 比對歐美分歧
         us_spreads = []
         for us_key in ("draftkings", "fanduel", "betmgm"):
             if us_key in bms:
@@ -364,10 +362,10 @@ def compute_novig_spread(home_spread, home_hk, away_hk):
     }
 
 
-def get_scoreboard_games(now_tw):
-    d_prev = (now_tw - timedelta(days=1)).strftime("%Y%m%d")
-    d_curr = now_tw.strftime("%Y%m%d")
-    target_key = now_tw.strftime("%Y-%m-%d")
+def _fetch_games_for_tw_date(target_dt):
+    d_prev = (target_dt - timedelta(days=1)).strftime("%Y%m%d")
+    d_curr = target_dt.strftime("%Y%m%d")
+    target_key = target_dt.strftime("%Y-%m-%d")
     found = {}
     for d_str in (d_prev, d_curr):
         try:
@@ -416,6 +414,19 @@ def get_scoreboard_games(now_tw):
     return sorted(found.values(), key=lambda x: x["start_dt_tw"])
 
 
+def get_scoreboard_games(now_tw):
+    today_games = _fetch_games_for_tw_date(now_tw)
+    has_active_today = any(g["state"] in ("pre", "in") for g in today_games)
+    if today_games and has_active_today:
+        return today_games
+    tomorrow_dt = now_tw + timedelta(days=1)
+    tomorrow_games = _fetch_games_for_tw_date(tomorrow_dt)
+    if tomorrow_games:
+        print(f"[賽程切換] 今日賽事已結束或無賽程，自動切換抓取明日（{tomorrow_dt.strftime('%Y-%m-%d')}）賽程。")
+        return tomorrow_games
+    return today_games
+
+
 def maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame):
     if not ODDS_API_KEY:
         return
@@ -427,7 +438,6 @@ def maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame):
     if now_ts - st.get("last_odds_fetch", 0.0) < interval:
         return
 
-    # 防爆點數開關：剩餘低於 2000 點自動降級為最省點數模式
     rem = st.get("api_credits_remaining")
     low_credit_mode = (rem is not None and rem < 2000)
     if low_credit_mode:
@@ -655,7 +665,6 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
         if abs(move_diff) >= 1.5 and ((pick_home and move_diff > 0) or (not pick_home and move_diff < 0)):
             risk_flags.append(f"反向變盤{abs(move_diff):.1f}")
         if sharp_diff is not None and abs(sharp_diff) >= 0.5:
-            # sharp_diff > 0 代表 Pinnacle 比美盤更不看好主隊（偏客）；sharp_diff < 0 代表偏主
             if (pick_home and sharp_diff >= 0.5) or (not pick_home and sharp_diff <= -0.5):
                 risk_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
         if ml_implied_spread is not None and spread is not None:
