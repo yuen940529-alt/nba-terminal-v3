@@ -38,6 +38,11 @@ TEAM_EN_KEY = {
     "UTAH": "JAZZ", "WAS": "WIZARDS", "WSH": "WIZARDS",
 }
 
+ABBR_ALIAS = {
+    "GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS",
+    "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX", "BRK": "BKN", "CHO": "CHA",
+}
+
 STATE_PATH = os.getenv("DAEMON_STATE_PATH", "/tmp/nba_monitor_state.json")
 LOCAL_GAMES_PATH = os.getenv("LOCAL_GAMES_PATH", "data/latest_games.json")
 LOCAL_BACKTEST_PATH = os.getenv("LOCAL_BACKTEST_PATH", "data/backtest_log.json")
@@ -47,6 +52,11 @@ ODDS_API_KEY = os.getenv("ODDS_API_KEY", "").strip()
 GH_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GH_REPO = os.getenv("GITHUB_REPO", "yuen940529-alt/nba-terminal-v3").strip()
 GH_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
+
+
+def norm_abbr(abbr):
+    a = str(abbr or "").strip().upper()
+    return ABBR_ALIAS.get(a, a)
 
 
 def clamp(val, lo, hi):
@@ -267,18 +277,20 @@ def fetch_json(url, timeout=12):
 def parse_espn_odds(odds_obj, home_abbr, away_abbr):
     if not odds_obj:
         return None
+    h_norm = norm_abbr(home_abbr)
+    a_norm = norm_abbr(away_abbr)
     home_spread = parse_num(odds_obj.get("spread"))
     details = str(odds_obj.get("details") or "").strip()
     if details.upper() in ("EVEN", "PK"):
         home_spread = 0.0
     elif " " in details:
         parts = details.split()
-        abbr = parts[0].upper()
+        d_norm = norm_abbr(parts[0])
         val = parse_num(parts[1])
         if val is not None:
-            if abbr == home_abbr.upper():
+            if d_norm == h_norm:
                 home_spread = val
-            elif abbr == away_abbr.upper():
+            elif d_norm == a_norm:
                 home_spread = -val
     open_sp = parse_num(
         odds_obj.get("pointSpread", {}).get("home", {}).get("open", {}).get("line")
@@ -309,15 +321,16 @@ def extract_bookmaker_spread(bm, ht, at):
     sp_mkt = next((m for m in (bm.get("markets") or []) if m.get("key") == "spreads"), None)
     if not sp_mkt:
         return None, None, None
+    ht_u, at_u = ht.strip().upper(), at.strip().upper()
     spread, home_hk, away_hk = None, None, None
     for oc in sp_mkt.get("outcomes") or []:
-        oname = str(oc.get("name") or "")
+        oname = str(oc.get("name") or "").strip().upper()
         pt = parse_num(oc.get("point"))
         hk = american_to_hk(oc.get("price"))
-        if oname == ht and pt is not None:
+        if oname == ht_u and pt is not None:
             spread = pt
             home_hk = hk
-        elif oname == at and pt is not None:
+        elif oname == at_u and pt is not None:
             away_hk = hk
             if spread is None:
                 spread = -pt
@@ -339,13 +352,14 @@ def extract_bookmaker_h2h_prob(bm, ht, at):
     h2h_mkt = next((m for m in (bm.get("markets") or []) if m.get("key") == "h2h"), None)
     if not h2h_mkt:
         return None
+    ht_u, at_u = ht.strip().upper(), at.strip().upper()
     p_h, p_a = None, None
     for oc in h2h_mkt.get("outcomes") or []:
-        oname = str(oc.get("name") or "")
+        oname = str(oc.get("name") or "").strip().upper()
         prob = american_to_prob(oc.get("price"))
-        if oname == ht:
+        if oname == ht_u:
             p_h = prob
-        elif oname == at:
+        elif oname == at_u:
             p_a = prob
     if p_h and p_a and (p_h + p_a) > 0:
         return round(p_h / (p_h + p_a), 4)
@@ -358,21 +372,38 @@ def merge_odds_api_into_game(g, odds_map):
     h_ab, a_ab = g["home"]["abbr"].upper(), g["away"]["abbr"].upper()
     h_en = TEAM_EN_KEY.get(h_ab, h_ab)
     a_en = TEAM_EN_KEY.get(a_ab, a_ab)
+    g_ms = g.get("date_ms") or 0
 
     for ev in odds_map.values():
         ht = str(ev.get("home_team") or "")
         at = str(ev.get("away_team") or "")
         ht_u, at_u = ht.upper(), at.upper()
-        if (h_en not in ht_u) or (a_en not in at_u):
+
+        normal_match = (h_en in ht_u) and (a_en in at_u)
+        swapped_match = (h_en in at_u) and (a_en in ht_u)
+        if not normal_match and not swapped_match:
             continue
+
+        # 驗證開賽時間（±12 小時內），避免兩隊短期內連打兩場時抓錯場
+        ct = ev.get("commence_time")
+        if ct and g_ms:
+            try:
+                ev_ms = int(datetime.fromisoformat(ct.replace("Z", "+00:00")).timestamp() * 1000)
+                if abs(ev_ms - g_ms) > 12 * 3600 * 1000:
+                    continue
+            except Exception:
+                pass
 
         bms = {b.get("key"): b for b in (ev.get("bookmakers") or [])}
         chosen = bms.get("pinnacle") or bms.get("draftkings") or bms.get("fanduel") or bms.get("betmgm")
         if not chosen:
             continue
 
+        # 以 ESPN 主隊視角為準：若 Odds API 主客標反，自動反轉讓分與對調水位
+        target_ht, target_at = (at, ht) if swapped_match else (ht, at)
+
         base_odds = g.get("odds") or {}
-        spread, home_hk, away_hk = extract_bookmaker_spread(chosen, ht, at)
+        spread, home_hk, away_hk = extract_bookmaker_spread(chosen, target_ht, target_at)
         if spread is None:
             spread = base_odds.get("spread")
             home_hk = base_odds.get("home_hk")
@@ -382,13 +413,13 @@ def merge_odds_api_into_game(g, odds_map):
         if total is None:
             total = base_odds.get("total")
 
-        ml_home_prob = extract_bookmaker_h2h_prob(chosen, ht, at)
+        ml_home_prob = extract_bookmaker_h2h_prob(chosen, target_ht, target_at)
         ml_implied_spread = prob_to_implied_spread(ml_home_prob)
 
         us_spreads = []
         for us_key in ("draftkings", "fanduel", "betmgm"):
             if us_key in bms:
-                us_sp, _, _ = extract_bookmaker_spread(bms[us_key], ht, at)
+                us_sp, _, _ = extract_bookmaker_spread(bms[us_key], target_ht, target_at)
                 if us_sp is not None:
                     us_spreads.append(us_sp)
 
@@ -500,19 +531,17 @@ def get_scoreboard_games(now_tw):
 
 
 def settle_pending_backtest(bt_map, current_games, now_tw):
-    # 先收集目前手上的已完賽比分
     post_scores = {
         g["id"]: (g["home"]["score"], g["away"]["score"])
         for g in current_games
         if g["state"] == "post"
     }
-    # 找出尚未結算的回測日期，補抓 ESPN 完賽比分（免費）
     pending_dates = set()
     for rec in bt_map.values():
         if not rec.get("settled") and rec.get("gameId") not in post_scores and rec.get("dateKey"):
             pending_dates.add(rec["dateKey"])
 
-    for d_key in sorted(pending_dates)[-3:]:
+    for d_key in sorted(pending_dates)[-5:]:
         try:
             dt_obj = datetime.strptime(d_key, "%Y-%m-%d").replace(tzinfo=TW_TZ)
             if dt_obj.date() > now_tw.date():
@@ -737,6 +766,7 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
     spread = odds.get("spread")
     open_spread = odds.get("open_spread")
     sharp_diff = odds.get("sharp_diff")
+    us_avg_spread = odds.get("us_avg_spread")
     ml_implied_spread = odds.get("ml_implied_spread")
     nv = compute_novig_spread(spread, odds.get("home_hk"), odds.get("away_hk"))
 
@@ -809,6 +839,9 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
         if sharp_diff is not None and abs(sharp_diff) >= 0.5:
             if (pick_home and sharp_diff >= 0.5) or (not pick_home and sharp_diff <= -0.5):
                 risk_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
+        # 跨莊家翻盤保護：Pinnacle 與美盤平均讓分方向相反時強制降級觀望
+        if spread is not None and us_avg_spread is not None and spread * us_avg_spread < 0:
+            risk_flags.append("歐美讓分方相反")
         if ml_implied_spread is not None and spread is not None:
             ml_gap = round(ml_implied_spread - spread, 2)
             if abs(ml_gap) >= 1.5:
@@ -917,7 +950,7 @@ def run_cycle(st):
         curr = evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev)
         odds = g.get("odds") or {}
 
-        # 賽前自動寫入／更新雲端回測快照
+        # 開賽前（state == "pre"）即時同步最新評級與盤口，開打後自動鎖死不再覆蓋
         if g["state"] == "pre" and curr["side_key"] and curr["eval_home"] is not None:
             old_bt = bt_map.get(gid) or {}
             if not old_bt.get("settled"):
@@ -1014,7 +1047,6 @@ def run_cycle(st):
             "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
         })
 
-    # 自動結算所有已完賽的雲端回測紀錄並存檔
     settle_pending_backtest(bt_map, games, now_tw)
     save_backtest_log(bt_map, now_tw)
 
