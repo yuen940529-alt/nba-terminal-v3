@@ -1213,6 +1213,15 @@
           warnings.push(`Pinnacle 盤口與模型推薦方向相反達 ${Math.abs(lineInfo.market.sharpDiff).toFixed(1)} 分，須留意誘盤。`);
         }
       }
+      if (lineInfo.market.homeSpread !== null && lineInfo.market.usAvgSpread !== null && lineInfo.market.homeSpread * lineInfo.market.usAvgSpread < 0) {
+        waitReasons.push("歐美讓分方相反");
+        warnings.push("Pinnacle 與美盤平均讓分方向相反，疑似正在翻盤，強制降為觀望。");
+      }
+      if (lineInfo.market.mlImpliedSpread !== null && lineInfo.market.homeSpread !== null && Math.abs(lineInfo.market.mlImpliedSpread - lineInfo.market.homeSpread) >= 1.5) {
+        const mlGap = Math.abs(lineInfo.market.mlImpliedSpread - lineInfo.market.homeSpread);
+        waitReasons.push(`獨贏背離 ${mlGap.toFixed(1)} 分`);
+        warnings.push(`獨贏隱含讓分與讓分盤口背離達 ${mlGap.toFixed(1)} 分，強制降為觀望。`);
+      }
       if (hGtd + aGtd >= 2) waitReasons.push("多名傷兵 GTD");
       if (Math.abs(effHome) >= 12.5) waitReasons.push("深盤風險");
 
@@ -1589,7 +1598,7 @@
           <thead><tr><th>因子</th><th>數據對照</th><th style="text-align:right;">主隊影響</th></tr></thead>
           <tbody>${ana.factors.map(f => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(f.label)}</td><td>${esc(f.valText)}<div style="font-size:11px;color:var(--muted);">${esc(f.note)}</div></td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${f.impact.toFixed(2)}` : f.impact.toFixed(2))}</td></tr>`).join("")}</tbody>
         </table>
-        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。v2 門檻：可碰 ≥ 3.0 分（手動盤有價差 ≥ 2.3 分）、觀望 1.5～3.0 分、不可碰 &lt; 1.5 分；遇推薦側 B2B、原盤低水 ≤ 0.85、反向變盤 ≥ 1.5 分、歐美分歧 ≥ 0.5 分、盤口翻盤／落差 ≥ 1.5 分、≥ 2 名 GTD 或深盤 ≥ 12.5 分皆強制降為觀望。</div>
+        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。v2 門檻：可碰 ≥ 3.0 分（手動盤有價差 ≥ 2.3 分）、觀望 1.5～3.0 分、不可碰 &lt; 1.5 分；遇推薦側 B2B、原盤低水 ≤ 0.85、反向變盤 ≥ 1.5 分、歐美分歧 ≥ 0.5 分、歐美讓分方相反、獨贏背離 ≥ 1.5 分、盤口翻盤／落差 ≥ 1.5 分、≥ 2 名 GTD 或深盤 ≥ 12.5 分皆強制降為觀望。</div>
       </div>
       <div class="card">
         <div class="card-hd"><span>大小分輔助參考</span></div>
