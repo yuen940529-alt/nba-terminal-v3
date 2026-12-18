@@ -2,7 +2,9 @@ import base64
 import json
 import math
 import os
+import re
 import time
+import unicodedata
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import requests
@@ -44,10 +46,17 @@ ABBR_ALIAS = {
 }
 
 STAR_TIER_WEIGHT = {
-    "Nikola Jokic": 3.5, "Shai Gilgeous-Alexander": 3.5, "Luka Doncic": 3.5,
-    "Giannis Antetokounmpo": 3.5, "Jayson Tatum": 3.2, "Anthony Edwards": 3.0,
-    "Stephen Curry": 3.0, "Kevin Durant": 3.0, "Victor Wembanyama": 3.2,
-    "Joel Embiid": 3.2, "Jalen Brunson": 2.8, "Donovan Mitchell": 2.8,
+    "nikola jokic": 3.5, "shai gilgeous-alexander": 3.5, "luka doncic": 3.5,
+    "giannis antetokounmpo": 3.5, "jayson tatum": 3.2, "anthony edwards": 3.0,
+    "stephen curry": 3.0, "kevin durant": 3.0, "victor wembanyama": 3.2,
+    "joel embiid": 3.2, "jalen brunson": 2.8, "donovan mitchell": 2.8,
+}
+
+NAME_ALIAS = {
+    "nic claxton": "nicolas claxton",
+    "herb jones": "herbert jones",
+    "cam thomas": "cameron thomas",
+    "bub carrington": "carlton carrington",
 }
 
 STATE_PATH = os.getenv("DAEMON_STATE_PATH", "/tmp/nba_monitor_state.json")
@@ -686,7 +695,12 @@ def compute_team_basic(team_id, target_et_key, cache):
 
 
 def _norm_name(name):
-    return " ".join(str(name or "").strip().lower().split())
+    raw = str(name or "").strip()
+    ascii_txt = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode("ascii")
+    cleaned = re.sub(r"\b(jr\.?|sr\.?|ii|iii|iv|v)\b", "", ascii_txt.lower())
+    cleaned = re.sub(r"[^a-z0-9\s-]", " ", cleaned)
+    normed = " ".join(cleaned.split())
+    return NAME_ALIAS.get(normed, normed)
 
 
 def fetch_recent_active_players(recent_games, team_id, summary_cache):
@@ -711,18 +725,26 @@ def fetch_recent_active_players(recent_games, team_id, summary_cache):
             min_i = labels.index("MIN") if "MIN" in labels else -1
             pts_i = labels.index("PTS") if "PTS" in labels else -1
             for ath in grp.get("athletes") or []:
-                name = ath.get("athlete", {}).get("displayName", "")
+                ath_obj = ath.get("athlete") or {}
+                aid = str(ath_obj.get("id") or "").strip()
+                name = ath_obj.get("displayName", "")
                 key = _norm_name(name)
                 stats = ath.get("stats") or []
                 mins_txt = str(stats[min_i] if min_i >= 0 and min_i < len(stats) else "0")
                 pts_val = parse_num(stats[pts_i] if pts_i >= 0 and pts_i < len(stats) else 0) or 0
                 played = mins_txt not in ("", "0", "0:00", "DNP")
-                if key and played:
-                    cur = active.get(key, {"games": 0, "pts_sum": 0.0, "starter": False})
-                    cur["games"] += 1
-                    cur["pts_sum"] += pts_val
-                    cur["starter"] = cur["starter"] or bool(ath.get("starter"))
-                    active[key] = cur
+                is_starter = bool(ath.get("starter"))
+                if played:
+                    for k in ({key} | ({f"id:{aid}"} if aid else set())):
+                        if not k:
+                            continue
+                        cur = active.get(k, {"games": 0, "starter_games": 0, "pts_sum": 0.0, "starter": False})
+                        cur["games"] += 1
+                        if is_starter:
+                            cur["starter_games"] += 1
+                        cur["pts_sum"] += pts_val
+                        cur["starter"] = cur["starter"] or is_starter
+                        active[k] = cur
     return active
 
 
@@ -730,15 +752,30 @@ def compute_injury_weight(side_inj_out, recent_active_map):
     total = 0.0
     notes = []
     for entry in side_inj_out:
-        name = entry.split("(")[0].strip()
+        raw_part = entry.split("(")[0].strip()
+        aid = ""
+        name = raw_part
+        if "#" in raw_part:
+            name, aid = raw_part.rsplit("#", 1)
+            name, aid = name.strip(), aid.strip()
         key = _norm_name(name)
-        base_w = STAR_TIER_WEIGHT.get(name, 0.35)
-        act = recent_active_map.get(key)
+        base_w = STAR_TIER_WEIGHT.get(key, 0.35)
+        act = (recent_active_map.get(f"id:{aid}") if aid else None) or recent_active_map.get(key)
         if act and act["games"] >= 2:
             avg_pts = act["pts_sum"] / act["games"]
-            dyn_w = max(base_w, 2.2 if (act["starter"] and avg_pts >= 18) else (1.2 if act["starter"] else 0.55))
+            starter_ratio = act["starter_games"] / act["games"]
+            is_core_starter = starter_ratio >= 0.67 or (act["starter"] and avg_pts >= 15)
+            if is_core_starter and avg_pts >= 18:
+                dyn_w = max(base_w, 2.4)
+            elif is_core_starter:
+                dyn_w = max(base_w, 1.55)
+            elif avg_pts >= 14:
+                dyn_w = max(base_w, 0.95)
+            else:
+                dyn_w = max(base_w, 0.55)
             total += dyn_w
-            notes.append(f"{name}(近戰缺陣-{dyn_w:.1f})")
+            role_tag = "先發" if is_core_starter else "輪替"
+            notes.append(f"{name}({role_tag}-{dyn_w:.1f})")
         else:
             low_w = min(0.25, base_w * 0.15)
             total += low_w
@@ -761,12 +798,15 @@ def fetch_summary_info(game_id, home_id, away_id, summary_cache):
         if not side:
             continue
         for inj in blk.get("injuries") or []:
-            name = inj.get("athlete", {}).get("displayName", "")
+            ath_obj = inj.get("athlete") or {}
+            name = ath_obj.get("displayName", "")
+            aid = str(ath_obj.get("id") or "").strip()
             status = inj.get("status", "")
             if not name:
                 continue
+            tag_name = f"{name}#{aid}" if aid else name
             if status in ("Out", "Doubtful"):
-                inj_out[side].append(f"{name}({status})")
+                inj_out[side].append(f"{tag_name}({status})")
             elif status in ("Questionable", "Day-To-Day"):
                 inj_gtd[side].append(f"{name}({status})")
 
@@ -785,15 +825,19 @@ def fetch_summary_info(game_id, home_id, away_id, summary_cache):
     return inj_out, inj_gtd, starters
 
 
+def _clean_inj_display(entry):
+    return re.sub(r"#\d+", "", entry)
+
+
 def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff):
     causes = []
     prev_out = set((prev or {}).get("inj_out_flat") or [])
-    curr_out_flat = [f"{g['home']['zh']}:{x}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{x}" for x in inj_out["away"]]
+    curr_out_flat = [f"{g['home']['zh']}:{_clean_inj_display(x)}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{_clean_inj_display(x)}" for x in inj_out["away"]]
     newly_out = [x for x in curr_out_flat if x not in prev_out]
     if newly_out:
         causes.append(f"{'、'.join(newly_out[:2])} 最新缺陣")
     elif inj_out["home"] or inj_out["away"]:
-        sample = (inj_out["home"][:1] or []) + (inj_out["away"][:1] or [])
+        sample = ([_clean_inj_display(x) for x in inj_out["home"][:1]] or []) + ([_clean_inj_display(x) for x in inj_out["away"][:1]] or [])
         causes.append(f"傷兵名單含 {'、'.join(sample)}")
 
     if sharp_diff is not None and abs(sharp_diff) >= 0.5:
@@ -850,8 +894,8 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
 
     h_gtd_n = len(inj_gtd["home"])
     a_gtd_n = len(inj_gtd["away"])
-    h_inj_w, _ = compute_injury_weight(inj_out["home"], h_recent_active)
-    a_inj_w, _ = compute_injury_weight(inj_out["away"], a_recent_active)
+    h_inj_w, h_inj_notes = compute_injury_weight(inj_out["home"], h_recent_active)
+    a_inj_w, a_inj_notes = compute_injury_weight(inj_out["away"], a_recent_active)
     inj_adv = clamp(a_inj_w - h_inj_w, -4.5, 4.5)
     model_margin = round(strength + HOME_COURT + form_adv + rest_adv + inj_adv, 2) if (h_st and a_st) else 0.0
 
@@ -934,7 +978,15 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
         if (nv and nv["fair_fav"] != "pk")
         else ("平手" if nv else "--")
     )
-    inj_out_flat = [f"{g['home']['zh']}:{x}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{x}" for x in inj_out["away"]]
+    inj_out_flat = [f"{g['home']['zh']}:{_clean_inj_display(x)}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{_clean_inj_display(x)}" for x in inj_out["away"]]
+    factors = [
+        {
+            "label": "動態傷兵權重",
+            "valText": f"{g['home']['zh']}-{h_inj_w:.2f} / {g['away']['zh']}-{a_inj_w:.2f}",
+            "impact": round(inj_adv, 2),
+            "note": " / ".join((h_inj_notes + a_inj_notes)[:4]) or "無近戰先發缺陣加權",
+        }
+    ]
     sig_str = f"{spread}|{round(model_margin,1)}|{rating}|{pick_text}|{','.join(inj_out_flat)}|{','.join(starters['home']+starters['away'])}"
     return {
         "sig": sig_str,
@@ -960,6 +1012,7 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
         "tolerance_mode": tolerance_mode,
         "verdict": verdict,
         "inj_out_flat": inj_out_flat,
+        "factors": factors,
     }
 
 
@@ -1064,7 +1117,7 @@ def run_cycle(st):
                     "edge": curr["edge"],
                     "tags": curr["tags"],
                     "warnings": curr["risk_flags"],
-                    "factors": [],
+                    "factors": curr["factors"],
                     "summaryText": curr["verdict"],
                     "lockedAt": now_short,
                     "firstLockedAt": old_bt.get("firstLockedAt") or now_short,
