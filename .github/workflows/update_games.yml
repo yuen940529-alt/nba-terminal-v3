@@ -29,7 +29,7 @@ jobs:
         run: pip install requests
 
       - name: Run NBA collector
-        run: python scripts/build_games_json.py
+        run: run: python -u scripts/build_games_json.py
 
       - name: Commit updated JSON
         run: |
