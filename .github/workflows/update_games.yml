@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: update-nba-games-json
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,17 +29,19 @@ jobs:
         run: pip install requests
 
       - name: Run NBA collector
-        run: run: python -u scripts/build_games_json.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -u scripts/build_games_json.py
 
       - name: Commit updated JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest_games.json data/backtest_log.json
+          git add data/latest_games.json data/backtest_log.json || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0
           fi
           git commit -m "chore: update NBA latest_games.json"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
