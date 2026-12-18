@@ -26,6 +26,17 @@ TEAM_ZH = {
     "UTAH": "爵士", "WAS": "巫師", "WSH": "巫師",
 }
 
+TEAM_EN_KEY = {
+    "ATL": "HAWKS", "BOS": "CELTICS", "BKN": "NETS", "BRK": "NETS", "CHA": "HORNETS", "CHO": "HORNETS",
+    "CHI": "BULLS", "CLE": "CAVALIERS", "DAL": "MAVERICKS", "DEN": "NUGGETS", "DET": "PISTONS",
+    "GSW": "WARRIORS", "GS": "WARRIORS", "HOU": "ROCKETS", "IND": "PACERS", "LAC": "CLIPPERS",
+    "LAL": "LAKERS", "MEM": "GRIZZLIES", "MIA": "HEAT", "MIL": "BUCKS", "MIN": "TIMBERWOLVES",
+    "NOP": "PELICANS", "NO": "PELICANS", "NYK": "KNICKS", "NY": "KNICKS", "OKC": "THUNDER",
+    "ORL": "MAGIC", "PHI": "76ERS", "PHX": "SUNS", "PHO": "SUNS", "POR": "TRAIL BLAZERS",
+    "SAC": "KINGS", "SAS": "SPURS", "SA": "SPURS", "TOR": "RAPTORS", "UTA": "JAZZ",
+    "UTAH": "JAZZ", "WAS": "WIZARDS", "WSH": "WIZARDS",
+}
+
 STATE_PATH = os.getenv("DAEMON_STATE_PATH", "/tmp/nba_monitor_state.json")
 LOCAL_GAMES_PATH = os.getenv("LOCAL_GAMES_PATH", "data/latest_games.json")
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -58,6 +69,23 @@ def american_to_hk(odds):
     if abs(n) <= 5:
         return round(n, 2)
     return round(100.0 / abs(n), 2) if n < 0 else round(n / 100.0, 2)
+
+
+def american_to_prob(odds):
+    n = parse_num(odds)
+    if n is None or n == 0:
+        return None
+    if n < 0:
+        return abs(n) / (abs(n) + 100.0)
+    return 100.0 / (n + 100.0)
+
+
+def prob_to_implied_spread(home_prob):
+    if home_prob is None or home_prob <= 0.02 or home_prob >= 0.98:
+        return None
+    # 透過常態分佈近似，將獨贏勝率反推為主隊讓分（負值代表主讓）
+    z = math.log(home_prob / (1.0 - home_prob)) / 1.702
+    return round(-z * SPREAD_SIGMA, 2)
 
 
 def fmt_credit(mag):
@@ -103,6 +131,7 @@ def load_state():
                     data.setdefault("last_odds_fetch", 0.0)
                     data.setdefault("odds_cache", {})
                     data.setdefault("last_gh_push", 0.0)
+                    data.setdefault("api_credits_remaining", None)
                     return data
         except Exception:
             pass
@@ -112,6 +141,7 @@ def load_state():
         "last_odds_fetch": 0.0,
         "odds_cache": {},
         "last_gh_push": 0.0,
+        "api_credits_remaining": None,
     }
 
 
@@ -199,51 +229,118 @@ def parse_espn_odds(odds_obj, home_abbr, away_abbr):
         "total": total,
         "home_hk": home_hk,
         "away_hk": away_hk,
+        "us_avg_spread": None,
+        "sharp_diff": None,
+        "ml_home_prob": None,
+        "ml_implied_spread": None,
     }
+
+
+def extract_bookmaker_spread(bm, ht, at):
+    sp_mkt = next((m for m in (bm.get("markets") or []) if m.get("key") == "spreads"), None)
+    if not sp_mkt:
+        return None, None, None
+    spread, home_hk, away_hk = None, None, None
+    for oc in sp_mkt.get("outcomes") or []:
+        oname = str(oc.get("name") or "")
+        pt = parse_num(oc.get("point"))
+        hk = american_to_hk(oc.get("price"))
+        if oname == ht and pt is not None:
+            spread = pt
+            home_hk = hk
+        elif oname == at and pt is not None:
+            away_hk = hk
+            if spread is None:
+                spread = -pt
+    return spread, home_hk, away_hk
+
+
+def extract_bookmaker_total(bm):
+    tot_mkt = next((m for m in (bm.get("markets") or []) if m.get("key") == "totals"), None)
+    if not tot_mkt:
+        return None
+    for oc in tot_mkt.get("outcomes") or []:
+        pt = parse_num(oc.get("point"))
+        if pt is not None:
+            return pt
+    return None
+
+
+def extract_bookmaker_h2h_prob(bm, ht, at):
+    h2h_mkt = next((m for m in (bm.get("markets") or []) if m.get("key") == "h2h"), None)
+    if not h2h_mkt:
+        return None
+    p_h, p_a = None, None
+    for oc in h2h_mkt.get("outcomes") or []:
+        oname = str(oc.get("name") or "")
+        prob = american_to_prob(oc.get("price"))
+        if oname == ht:
+            p_h = prob
+        elif oname == at:
+            p_a = prob
+    if p_h and p_a and (p_h + p_a) > 0:
+        return round(p_h / (p_h + p_a), 4)
+    return None
 
 
 def merge_odds_api_into_game(g, odds_map):
     if not odds_map:
         return
-    h_zh, a_zh = g["home"]["zh"], g["away"]["zh"]
     h_ab, a_ab = g["home"]["abbr"].upper(), g["away"]["abbr"].upper()
+    h_en = TEAM_EN_KEY.get(h_ab, h_ab)
+    a_en = TEAM_EN_KEY.get(a_ab, a_ab)
+
     for ev in odds_map.values():
         ht = str(ev.get("home_team") or "")
         at = str(ev.get("away_team") or "")
-        matched = ((h_zh and h_zh in ht) or (h_ab and h_ab in ht.upper())) and (
-            (a_zh and a_zh in at) or (a_ab and a_ab in at.upper())
-        )
-        if not matched:
+        ht_u, at_u = ht.upper(), at.upper()
+        if (h_en not in ht_u) or (a_en not in at_u):
             continue
+
         bms = {b.get("key"): b for b in (ev.get("bookmakers") or [])}
-        chosen = bms.get("pinnacle") or bms.get("circa") or bms.get("draftkings")
+        chosen = bms.get("pinnacle") or bms.get("draftkings") or bms.get("fanduel") or bms.get("betmgm")
         if not chosen:
             continue
-        sp_mkt = next((m for m in (chosen.get("markets") or []) if m.get("key") == "spreads"), None)
+
         base_odds = g.get("odds") or {}
-        spread = base_odds.get("spread")
-        open_sp = base_odds.get("open_spread", spread)
-        home_hk = base_odds.get("home_hk")
-        away_hk = base_odds.get("away_hk")
-        if sp_mkt:
-            for oc in sp_mkt.get("outcomes") or []:
-                oname = str(oc.get("name") or "")
-                pt = parse_num(oc.get("point"))
-                hk = american_to_hk(oc.get("price"))
-                if oname == ht and pt is not None:
-                    spread = pt
-                    home_hk = hk
-                elif oname == at and pt is not None:
-                    away_hk = hk
-                    if spread is None:
-                        spread = -pt
+        spread, home_hk, away_hk = extract_bookmaker_spread(chosen, ht, at)
+        if spread is None:
+            spread = base_odds.get("spread")
+            home_hk = base_odds.get("home_hk")
+            away_hk = base_odds.get("away_hk")
+
+        total = extract_bookmaker_total(chosen)
+        if total is None:
+            total = base_odds.get("total")
+
+        ml_home_prob = extract_bookmaker_h2h_prob(chosen, ht, at)
+        ml_implied_spread = prob_to_implied_spread(ml_home_prob)
+
+        # 計算美盤大莊平均讓分，與 Pinnacle 比對歐美分歧
+        us_spreads = []
+        for us_key in ("draftkings", "fanduel", "betmgm"):
+            if us_key in bms:
+                us_sp, _, _ = extract_bookmaker_spread(bms[us_key], ht, at)
+                if us_sp is not None:
+                    us_spreads.append(us_sp)
+
+        us_avg_spread = round(sum(us_spreads) / len(us_spreads), 2) if us_spreads else None
+        sharp_diff = None
+        if bms.get("pinnacle") and spread is not None and us_avg_spread is not None:
+            sharp_diff = round(spread - us_avg_spread, 2)
+
+        open_sp = base_odds.get("open_spread")
         g["odds"] = {
             "provider": chosen.get("title") or chosen.get("key") or "OddsAPI",
             "spread": spread,
             "open_spread": open_sp if open_sp is not None else spread,
-            "total": base_odds.get("total"),
+            "total": total,
             "home_hk": home_hk,
             "away_hk": away_hk,
+            "us_avg_spread": us_avg_spread,
+            "sharp_diff": sharp_diff,
+            "ml_home_prob": ml_home_prob,
+            "ml_implied_spread": ml_implied_spread,
         }
         return
 
@@ -319,19 +416,44 @@ def get_scoreboard_games(now_tw):
     return sorted(found.values(), key=lambda x: x["start_dt_tw"])
 
 
-def maybe_fetch_odds_api(st, now_ts, has_soon_pregame):
+def maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame):
     if not ODDS_API_KEY:
         return
-    # 只在賽前關鍵時段抓取，省 credits；開打後不再花 credits 抓盤口
-    interval = 180 if has_soon_pregame else 1800
+    if not has_any_pregame:
+        print("[Odds API] 目前無未開打賽事，跳過抓取以節省點數。")
+        return
+
+    interval = 180 if has_soon_pregame else 1200
     if now_ts - st.get("last_odds_fetch", 0.0) < interval:
         return
+
+    # 防爆點數開關：剩餘低於 2000 點自動降級為最省點數模式
+    rem = st.get("api_credits_remaining")
+    low_credit_mode = (rem is not None and rem < 2000)
+    if low_credit_mode:
+        markets = "spreads"
+        bookmakers = "pinnacle"
+        print(f"[Odds API 省電模式] 剩餘 {rem} 點，降級僅抓 Pinnacle 讓分。")
+    else:
+        markets = "spreads,totals,h2h"
+        bookmakers = "pinnacle,draftkings,fanduel,betmgm"
+
     try:
         url = (
             f"{ODDS_API_BASE}?apiKey={ODDS_API_KEY}"
-            f"&regions=us&markets=spreads&bookmakers=pinnacle,circa,draftkings&oddsFormat=american"
+            f"&markets={markets}&bookmakers={bookmakers}&oddsFormat=american"
         )
-        items = fetch_json(url)
+        resp = requests.get(url, timeout=15)
+        resp.raise_for_status()
+        rem_hdr = resp.headers.get("x-requests-remaining")
+        used_hdr = resp.headers.get("x-requests-used")
+        if rem_hdr is not None:
+            try:
+                st["api_credits_remaining"] = int(float(rem_hdr))
+            except ValueError:
+                pass
+        print(f"[Odds API 成功] 本月已用 {used_hdr} 點｜剩餘 {rem_hdr} 點")
+        items = resp.json()
         st["last_odds_fetch"] = now_ts
         if isinstance(items, list):
             st["odds_cache"] = {it.get("id", ""): it for it in items if it.get("id")}
@@ -434,7 +556,7 @@ def fetch_summary_info(game_id, home_id, away_id):
     return inj_out, inj_gtd, starters
 
 
-def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out):
+def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff):
     causes = []
     prev_out = set((prev or {}).get("inj_out_flat") or [])
     curr_out_flat = [f"{g['home']['zh']}:{x}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{x}" for x in inj_out["away"]]
@@ -444,6 +566,10 @@ def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, r
     elif inj_out["home"] or inj_out["away"]:
         sample = (inj_out["home"][:1] or []) + (inj_out["away"][:1] or [])
         causes.append(f"傷兵名單含 {'、'.join(sample)}")
+
+    if sharp_diff is not None and abs(sharp_diff) >= 0.5:
+        dir_txt = "偏主" if sharp_diff < 0 else "偏客"
+        causes.append(f"Pinnacle 較美盤{dir_txt} {abs(sharp_diff):.1f} 分")
 
     prev_sp = (prev or {}).get("spread")
     if prev_sp is not None and spread is not None and abs(spread - prev_sp) >= 0.25:
@@ -475,6 +601,8 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
     odds = g.get("odds") or {}
     spread = odds.get("spread")
     open_spread = odds.get("open_spread")
+    sharp_diff = odds.get("sharp_diff")
+    ml_implied_spread = odds.get("ml_implied_spread")
     nv = compute_novig_spread(spread, odds.get("home_hk"), odds.get("away_hk"))
 
     strength = 0.0
@@ -526,6 +654,14 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
             risk_flags.append(f"低水{hk:.2f}")
         if abs(move_diff) >= 1.5 and ((pick_home and move_diff > 0) or (not pick_home and move_diff < 0)):
             risk_flags.append(f"反向變盤{abs(move_diff):.1f}")
+        if sharp_diff is not None and abs(sharp_diff) >= 0.5:
+            # sharp_diff > 0 代表 Pinnacle 比美盤更不看好主隊（偏客）；sharp_diff < 0 代表偏主
+            if (pick_home and sharp_diff >= 0.5) or (not pick_home and sharp_diff <= -0.5):
+                risk_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
+        if ml_implied_spread is not None and spread is not None:
+            ml_gap = round(ml_implied_spread - spread, 2)
+            if abs(ml_gap) >= 1.5:
+                risk_flags.append(f"獨贏背離{abs(ml_gap):.1f}")
         if (h_gtd_n + a_gtd_n) >= 2:
             risk_flags.append(f"GTD {h_gtd_n+a_gtd_n}人")
         if spread is not None and abs(spread) >= 12.5:
@@ -541,7 +677,7 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
         else:
             rating, rating_zh = "wait", "觀望"
 
-    verdict = build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out)
+    verdict = build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff)
     fair_txt = (
         f"{g['home']['zh'] if nv['fair_fav']=='home' else g['away']['zh']} 讓 {nv['fair_mag_str']}"
         if (nv and nv["fair_fav"] != "pk")
@@ -589,11 +725,12 @@ def run_cycle(st):
     now_tw = datetime.now(TW_TZ)
     now_ts = time.time()
     games = get_scoreboard_games(now_tw)
+    has_any_pregame = any(g["state"] == "pre" for g in games)
     has_soon_pregame = any(
         g["state"] == "pre" and -10 <= (g["start_dt_tw"] - now_tw).total_seconds() / 60.0 <= 180
         for g in games
     )
-    maybe_fetch_odds_api(st, now_ts, has_soon_pregame)
+    maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame)
 
     team_cache = {}
     export_games = []
@@ -655,6 +792,10 @@ def run_cycle(st):
             "total": odds.get("total"),
             "home_spread_odds": odds.get("home_hk"),
             "away_spread_odds": odds.get("away_hk"),
+            "us_avg_spread": odds.get("us_avg_spread"),
+            "sharp_diff": odds.get("sharp_diff"),
+            "ml_home_prob": odds.get("ml_home_prob"),
+            "ml_implied_spread": odds.get("ml_implied_spread"),
             "auto_verdict": curr["verdict"],
             "auto_rating_zh": curr["rating_zh"],
             "auto_pick_text": curr["pick_text"],
@@ -664,6 +805,7 @@ def run_cycle(st):
 
     payload = {
         "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
+        "api_credits_remaining": st.get("api_credits_remaining"),
         "games": export_games,
     }
     sync_games_to_repo(payload, st, now_ts, force=any_verdict_change)
@@ -672,7 +814,7 @@ def run_cycle(st):
 
 
 def main():
-    print("啟動 NBA A+B 因果重算（單次更新模式）...")
+    print("啟動 NBA A+B 因果重算（歐美雙區 + 獨贏校準 + 防爆點數模式）...")
     st = load_state()
     try:
         run_cycle(st)
