@@ -672,17 +672,14 @@ def run_cycle(st):
 
 
 def main():
-    print("啟動 NBA A+B 因果重算與即時監控常駐引擎（已接 The Odds API 盤口整合）...")
+    print("啟動 NBA A+B 因果重算（單次更新模式）...")
     st = load_state()
-    if TG_TOKEN and TG_CHAT_ID:
-        send_telegram("✅ NBA A+B 因果重算監控已啟動（已整合 The Odds API 盤口與傷兵重算）。")
-    while True:
-        try:
-            sleep_sec = run_cycle(st)
-        except Exception as exc:
-            print(f"[主迴圈例外] {exc}")
-            sleep_sec = 90
-        time.sleep(sleep_sec)
+    try:
+        run_cycle(st)
+        print("單次更新完成，準備提交 JSON。")
+    except Exception as exc:
+        print(f"[執行例外] {exc}")
+        raise
 
 
 if __name__ == "__main__":
