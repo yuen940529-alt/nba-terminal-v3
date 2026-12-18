@@ -15,6 +15,7 @@ ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds"
 HOME_COURT = 2.4
 SPREAD_SIGMA = 11.5
 INV_PHI0 = 2.506628
+CREDIT_SPREAD_HK = 0.95
 
 TEAM_ZH = {
     "ATL": "老鷹", "BOS": "塞爾提克", "BKN": "籃網", "BRK": "籃網", "CHA": "黃蜂", "CHO": "黃蜂",
@@ -39,6 +40,7 @@ TEAM_EN_KEY = {
 
 STATE_PATH = os.getenv("DAEMON_STATE_PATH", "/tmp/nba_monitor_state.json")
 LOCAL_GAMES_PATH = os.getenv("LOCAL_GAMES_PATH", "data/latest_games.json")
+LOCAL_BACKTEST_PATH = os.getenv("LOCAL_BACKTEST_PATH", "data/backtest_log.json")
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 ODDS_API_KEY = os.getenv("ODDS_API_KEY", "").strip()
@@ -104,6 +106,42 @@ def fmt_credit(mag):
     return f"{base}{sign}{abs(adj_pct)}"
 
 
+def eval_credit_spread_py(home_score, away_score, fav_side, eff_mag, is_fav_pick, pick_is_home, hk=CREDIT_SPREAD_HK):
+    hk_val = hk if (hk and hk > 0) else CREDIT_SPREAD_HK
+    m = abs(float(eff_mag or 0.0))
+    if m < 0.01 or fav_side == "pk":
+        if home_score == away_score:
+            code, factor, label = "P", 0.0, "和局退本"
+        elif (home_score > away_score) == bool(pick_is_home):
+            code, factor, label = "W", 1.0, "全贏"
+        else:
+            code, factor, label = "L", -1.0, "全輸"
+    else:
+        margin = (home_score - away_score) if fav_side == "home" else (away_score - home_score)
+        frac = m - math.floor(m)
+        is_half = abs(frac - 0.5) < 0.02
+        if is_half:
+            won = (margin > m) == bool(is_fav_pick)
+            code, factor, label = ("W", 1.0, "全贏") if won else ("L", -1.0, "全輸")
+        else:
+            base = round(m)
+            adj_pct = round((base - m) * 200)
+            if margin > base:
+                code, factor, label = ("W", 1.0, "全贏") if is_fav_pick else ("L", -1.0, "全輸")
+            elif margin < base:
+                code, factor, label = ("L", -1.0, "全輸") if is_fav_pick else ("W", 1.0, "全贏")
+            else:
+                pct_signed = adj_pct if is_fav_pick else -adj_pct
+                if pct_signed == 0:
+                    code, factor, label = "P", 0.0, "和局退本"
+                elif pct_signed > 0:
+                    code, factor, label = "HW", pct_signed / 100.0, f"贏 {pct_signed}%"
+                else:
+                    code, factor, label = "HL", pct_signed / 100.0, f"輸 {abs(pct_signed)}%"
+    profit = round(factor * hk_val, 3) if factor > 0 else round(factor, 3)
+    return {"code": code, "label": label, "profit": profit}
+
+
 def send_telegram(text):
     if not TG_TOKEN or not TG_CHAT_ID:
         return False
@@ -153,6 +191,38 @@ def save_state(st):
             json.dump(st, f, ensure_ascii=False, indent=2)
     except Exception as exc:
         print(f"[存檔錯誤] {exc}")
+
+
+def load_backtest_log():
+    records_map = {}
+    if os.path.exists(LOCAL_BACKTEST_PATH):
+        try:
+            with open(LOCAL_BACKTEST_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            arr = data if isinstance(data, list) else (data.get("records") or [])
+            for r in arr:
+                if isinstance(r, dict) and r.get("gameId"):
+                    records_map[str(r["gameId"])] = r
+        except Exception as exc:
+            print(f"[讀取回測檔錯誤] {exc}")
+    return records_map
+
+
+def save_backtest_log(records_map, now_tw):
+    records = sorted(records_map.values(), key=lambda x: x.get("dateMs") or 0, reverse=True)[:300]
+    payload = {
+        "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
+        "records": records,
+    }
+    try:
+        parent = os.path.dirname(LOCAL_BACKTEST_PATH)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(LOCAL_BACKTEST_PATH, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        print(f"[雲端回測] 已更新 {LOCAL_BACKTEST_PATH}（共 {len(records)} 筆）")
+    except Exception as exc:
+        print(f"[寫入回測檔錯誤] {exc}")
 
 
 def sync_games_to_repo(payload, st, now_ts, force=False):
@@ -354,10 +424,11 @@ def compute_novig_spread(home_spread, home_hk, away_hk):
     shift = clamp(INV_PHI0 * SPREAD_SIGMA * (p_h - 0.5), -1.5, 1.5)
     fair_home = round(home_spread - shift, 3)
     fav = "home" if fair_home < -0.062 else ("away" if fair_home > 0.062 else "pk")
+    approx_mag = round(abs(fair_home) * 8.0) / 8.0
     return {
         "fair_home_spread": fair_home,
         "fair_fav": fav,
-        "fair_mag_str": "平手" if fav == "pk" else fmt_credit(abs(fair_home)),
+        "fair_mag_str": "平手" if fav == "pk" else fmt_credit(approx_mag),
         "vig_pct": vig,
     }
 
@@ -393,6 +464,7 @@ def _fetch_games_for_tw_date(target_dt):
                 "id": str(ev["id"]),
                 "tw_date_key": target_key,
                 "start_dt_tw": dt_tw,
+                "date_ms": int(dt_utc.timestamp() * 1000),
                 "tw_time": dt_tw.strftime("%H:%M"),
                 "et_date_key": dt_et.strftime("%Y-%m-%d"),
                 "state": st_type.get("state", "pre"),
@@ -425,6 +497,59 @@ def get_scoreboard_games(now_tw):
         print(f"[賽程切換] 今日賽事已結束或無賽程，自動切換抓取明日（{tomorrow_dt.strftime('%Y-%m-%d')}）賽程。")
         return tomorrow_games
     return today_games
+
+
+def settle_pending_backtest(bt_map, current_games, now_tw):
+    # 先收集目前手上的已完賽比分
+    post_scores = {
+        g["id"]: (g["home"]["score"], g["away"]["score"])
+        for g in current_games
+        if g["state"] == "post"
+    }
+    # 找出尚未結算的回測日期，補抓 ESPN 完賽比分（免費）
+    pending_dates = set()
+    for rec in bt_map.values():
+        if not rec.get("settled") and rec.get("gameId") not in post_scores and rec.get("dateKey"):
+            pending_dates.add(rec["dateKey"])
+
+    for d_key in sorted(pending_dates)[-3:]:
+        try:
+            dt_obj = datetime.strptime(d_key, "%Y-%m-%d").replace(tzinfo=TW_TZ)
+            if dt_obj.date() > now_tw.date():
+                continue
+            for g in _fetch_games_for_tw_date(dt_obj):
+                if g["state"] == "post":
+                    post_scores[g["id"]] = (g["home"]["score"], g["away"]["score"])
+        except Exception as exc:
+            print(f"[回測結算補抓失敗 {d_key}] {exc}")
+
+    settled_cnt = 0
+    for gid, rec in bt_map.items():
+        if rec.get("settled") or gid not in post_scores:
+            continue
+        h_sc, a_sc = post_scores[gid]
+        eff_home = parse_num(rec.get("spreadEffHome"))
+        if eff_home is None:
+            continue
+        ev = eval_credit_spread_py(
+            h_sc,
+            a_sc,
+            rec.get("favSide") or "home",
+            abs(eff_home),
+            bool(rec.get("isFavPick")),
+            bool(rec.get("pickIsHome")),
+            parse_num(rec.get("spreadHk")) or CREDIT_SPREAD_HK,
+        )
+        rec["settled"] = True
+        rec["homeScore"] = int(h_sc)
+        rec["awayScore"] = int(a_sc)
+        rec["resultCode"] = ev["code"]
+        rec["resultLabel"] = ev["label"]
+        rec["profit"] = ev["profit"]
+        settled_cnt += 1
+
+    if settled_cnt:
+        print(f"[雲端回測結算] 本次自動結算 {settled_cnt} 場完賽紀錄。")
 
 
 def maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame):
@@ -618,6 +743,7 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
     strength = 0.0
     form_adv = 0.0
     rest_adv = 0.0
+    tags = []
     if h_st and a_st:
         season_diff = h_st["avg_margin"] - a_st["avg_margin"]
         split_diff = (h_st["home_margin"] - HOME_COURT) - (a_st["road_margin"] + HOME_COURT)
@@ -627,6 +753,8 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
         h_pen = -2.0 if h_st["is_b2b"] else (0.35 if h_st["diff_days"] >= 3 else 0.0)
         a_pen = -2.6 if a_st["is_b2b"] else (0.35 if a_st["diff_days"] >= 3 else 0.0)
         rest_adv = h_pen - a_pen
+        if h_st["is_b2b"] or a_st["is_b2b"]:
+            tags.append("B2B")
 
     h_out_n = len(inj_out["home"])
     a_out_n = len(inj_out["away"])
@@ -644,26 +772,40 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
     pick_text = "無盤口"
     risk_flags = []
     tolerance_mode = "標準容錯"
+    pick_home = False
+    is_fav = False
+    side_type = ""
+    side_key = None
+    fav_side = "pk"
+    disp_str = "--"
 
     if edge is not None and h_st and a_st:
         pick_home = edge >= 0
         pick_team = g["home"]["zh"] if pick_home else g["away"]["zh"]
         abs_edge = abs(edge)
-        if spread is None or abs(spread) < 0.062:
+        fav_side = nv["fair_fav"] if nv else ("home" if eval_home < -0.062 else ("away" if eval_home > 0.062 else "pk"))
+        disp_str = nv["fair_mag_str"] if nv else fmt_credit(abs(eval_home))
+
+        if fav_side == "pk":
+            side_type = "平手"
+            is_fav = False
+            side_key = "home_pk" if pick_home else "away_pk"
             pick_text = f"{pick_team} 平手盤"
         else:
-            is_fav = (pick_home and spread < 0) or (not pick_home and spread > 0)
-            role = "讓分" if is_fav else "受讓"
-            mag_str = fmt_credit(abs(spread))
-            pick_text = f"{pick_team} {role}（{mag_str if is_fav else '+' + mag_str}）"
+            is_fav = (pick_home and fav_side == "home") or (not pick_home and fav_side == "away")
+            side_type = "讓分" if is_fav else "受讓"
+            side_key = ("home_fav" if is_fav else "home_dog") if pick_home else ("away_fav" if is_fav else "away_dog")
+            pick_text = f"{pick_team} {side_type}（{disp_str if is_fav else '+' + disp_str}）"
 
         if (pick_home and h_st["is_b2b"]) or (not pick_home and a_st["is_b2b"]):
             risk_flags.append("推薦側B2B")
         hk = odds.get("home_hk") if pick_home else odds.get("away_hk")
         if hk is not None and hk <= 0.85:
             risk_flags.append(f"低水{hk:.2f}")
-        if abs(move_diff) >= 1.5 and ((pick_home and move_diff > 0) or (not pick_home and move_diff < 0)):
-            risk_flags.append(f"反向變盤{abs(move_diff):.1f}")
+        if abs(move_diff) >= 1.5:
+            tags.append("大幅變盤")
+            if (pick_home and move_diff > 0) or (not pick_home and move_diff < 0):
+                risk_flags.append(f"反向變盤{abs(move_diff):.1f}")
         if sharp_diff is not None and abs(sharp_diff) >= 0.5:
             if (pick_home and sharp_diff >= 0.5) or (not pick_home and sharp_diff <= -0.5):
                 risk_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
@@ -672,8 +814,10 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
             if abs(ml_gap) >= 1.5:
                 risk_flags.append(f"獨贏背離{abs(ml_gap):.1f}")
         if (h_gtd_n + a_gtd_n) >= 2:
+            tags.append("傷兵GTD")
             risk_flags.append(f"GTD {h_gtd_n+a_gtd_n}人")
-        if spread is not None and abs(spread) >= 12.5:
+        if eval_home is not None and abs(eval_home) >= 12.5:
+            tags.append("深盤")
             risk_flags.append("深盤")
 
         if risk_flags or abs(move_diff) >= 1.0:
@@ -697,6 +841,10 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
     return {
         "sig": sig_str,
         "spread": spread,
+        "eval_home": eval_home,
+        "fav_side": fav_side,
+        "disp_str": disp_str,
+        "nv": nv,
         "open_spread": open_spread,
         "move_diff": move_diff,
         "fair_txt": fair_txt,
@@ -704,7 +852,12 @@ def evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev):
         "edge": edge,
         "rating": rating,
         "rating_zh": rating_zh,
+        "side_key": side_key,
+        "side_type": side_type,
+        "is_fav": is_fav,
+        "pick_home": pick_home,
         "pick_text": pick_text,
+        "tags": tags,
         "risk_flags": risk_flags,
         "tolerance_mode": tolerance_mode,
         "verdict": verdict,
@@ -733,6 +886,7 @@ def compute_next_sleep(games, now_tw):
 def run_cycle(st):
     now_tw = datetime.now(TW_TZ)
     now_ts = time.time()
+    now_short = now_tw.strftime("%m/%d %H:%M")
     games = get_scoreboard_games(now_tw)
     has_any_pregame = any(g["state"] == "pre" for g in games)
     has_soon_pregame = any(
@@ -741,6 +895,7 @@ def run_cycle(st):
     )
     maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame)
 
+    bt_map = load_backtest_log()
     team_cache = {}
     export_games = []
     any_verdict_change = False
@@ -760,6 +915,54 @@ def run_cycle(st):
 
         prev = st["snapshots"].get(gid)
         curr = evaluate_game(g, h_st, a_st, inj_out, inj_gtd, starters, prev)
+        odds = g.get("odds") or {}
+
+        # 賽前自動寫入／更新雲端回測快照
+        if g["state"] == "pre" and curr["side_key"] and curr["eval_home"] is not None:
+            old_bt = bt_map.get(gid) or {}
+            if not old_bt.get("settled"):
+                nv = curr["nv"] or {}
+                bt_map[gid] = {
+                    "modelVer": "v2_novig",
+                    "gameId": gid,
+                    "dateKey": g["tw_date_key"],
+                    "dateMs": g["date_ms"],
+                    "twTime": g["tw_time"],
+                    "awayZh": g["away"]["zh"],
+                    "homeZh": g["home"]["zh"],
+                    "lineSource": f"{odds.get('provider') or 'ESPN'}信用換算",
+                    "favSide": curr["fav_side"],
+                    "spreadStr": curr["disp_str"],
+                    "spreadEffHome": curr["eval_home"],
+                    "fairSpreadDisplay": nv.get("fair_mag_str"),
+                    "fairEffHome": nv.get("fair_home_spread"),
+                    "vigPct": nv.get("vig_pct"),
+                    "spreadHk": CREDIT_SPREAD_HK,
+                    "spreadHkDefaulted": False,
+                    "rating": curr["rating"],
+                    "ratingZh": curr["rating_zh"],
+                    "sideKey": curr["side_key"],
+                    "sideType": curr["side_type"],
+                    "isFavPick": curr["is_fav"],
+                    "pickIsHome": curr["pick_home"],
+                    "pickText": curr["pick_text"],
+                    "modelMargin": curr["model_margin"],
+                    "edge": curr["edge"],
+                    "tags": curr["tags"],
+                    "warnings": curr["risk_flags"],
+                    "factors": [],
+                    "summaryText": curr["verdict"],
+                    "lockedAt": now_short,
+                    "firstLockedAt": old_bt.get("firstLockedAt") or now_short,
+                    "firstPickText": old_bt.get("firstPickText") or curr["pick_text"],
+                    "manualLock": False,
+                    "settled": False,
+                    "homeScore": None,
+                    "awayScore": None,
+                    "resultCode": None,
+                    "resultLabel": "待開打",
+                    "profit": None,
+                }
 
         done_key = f"done_{gid}"
         if g["state"] == "post" and not st["last_alerts"].get(done_key):
@@ -780,11 +983,10 @@ def run_cycle(st):
             send_telegram(
                 f"[{curr['rating_zh']}] {g['away']['zh']} @ {g['home']['zh']}（{g['tw_time']}）\n"
                 f"{curr['verdict']}\n"
-                f"盤口基準：{g.get('odds', {}).get('provider') or 'ESPN'}｜等效 {curr['fair_txt']}｜容錯：{curr['tolerance_mode']}"
+                f"盤口基準：{odds.get('provider') or 'ESPN'}｜等效 {curr['fair_txt']}｜容錯：{curr['tolerance_mode']}"
             )
 
         st["snapshots"][gid] = curr
-        odds = g.get("odds") or {}
         export_games.append({
             "id": gid,
             "league": "NBA",
@@ -812,6 +1014,10 @@ def run_cycle(st):
             "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
         })
 
+    # 自動結算所有已完賽的雲端回測紀錄並存檔
+    settle_pending_backtest(bt_map, games, now_tw)
+    save_backtest_log(bt_map, now_tw)
+
     payload = {
         "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
         "api_credits_remaining": st.get("api_credits_remaining"),
@@ -823,7 +1029,7 @@ def run_cycle(st):
 
 
 def main():
-    print("啟動 NBA A+B 因果重算（歐美雙區 + 獨贏校準 + 防爆點數模式）...")
+    print("啟動 NBA A+B 因果重算（歐美雙區 + 獨贏校準 + 雲端自動回測結算）...")
     st = load_state()
     try:
         run_cycle(st)
