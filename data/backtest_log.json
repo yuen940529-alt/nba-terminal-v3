@@ -1,5 +1,5 @@
 {
-  "updated_at_tw": "2026-12-19 01:45:33",
+  "updated_at_tw": "2026-12-19 01:57:04",
   "records": [
     {
       "modelVer": "v2_novig",
@@ -11,17 +11,17 @@
       "homeZh": "熱火",
       "lineSource": "Pinnacle信用換算",
       "favSide": "home",
-      "spreadStr": "12平",
-      "spreadEffHome": -12.0,
+      "spreadStr": "12+50",
+      "spreadEffHome": -11.742,
       "firstSpread": "12平",
       "firstEffHome": -12.0,
-      "closingSpread": "12平",
-      "closingEffHome": -12.0,
-      "clvHome": 0.0,
-      "clvForPick": 0.0,
-      "fairSpreadDisplay": "12平",
-      "fairEffHome": -12.0,
-      "vigPct": 2.6,
+      "closingSpread": "12+50",
+      "closingEffHome": -11.742,
+      "clvHome": 0.258,
+      "clvForPick": 0.258,
+      "fairSpreadDisplay": "12+50",
+      "fairEffHome": -11.742,
+      "vigPct": 2.3,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "avoid",
@@ -30,16 +30,23 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
-      "pickText": "熱火 讓分（12平）",
+      "pickText": "熱火 讓分（12+50）",
       "modelMargin": 12.31,
-      "edge": 0.31,
+      "edge": 0.57,
       "tags": [],
       "warnings": [
-        "獨贏背離2.5"
+        "獨贏背離2.6"
       ],
-      "factors": [],
-      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "熱火-0.00 / 快艇-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
+      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "熱火 讓分（11+50）",
       "manualLock": false,
@@ -84,9 +91,16 @@
       "edge": 4.66,
       "tags": [],
       "warnings": [],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "灰熊-0.00 / 火箭-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 Pinnacle 較美盤偏主 0.7 分、較初盤累計移動 1.0 分，重算後空間 +4.7 分且容錯過關 → 建議下【灰熊 受讓（+5+25）】。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "灰熊 受讓（+4平）",
       "manualLock": false,
@@ -134,9 +148,16 @@
         "獨贏背離2.0",
         "歐美分歧0.5"
       ],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "公鹿-0.00 / 太陽-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "公鹿 受讓（+7+75）",
       "manualLock": false,
@@ -183,9 +204,16 @@
       "warnings": [
         "歐美分歧0.7"
       ],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "灰狼-0.00 / 湖人-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 Pinnacle 較美盤偏客 0.7 分、較初盤累計移動 1.0 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "灰狼 讓分（2-75）",
       "manualLock": false,
@@ -232,9 +260,16 @@
       "warnings": [
         "歐美分歧0.5"
       ],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "鵜鶘-0.00 / 國王-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "鵜鶘 讓分（8-50）",
       "manualLock": false,
@@ -284,9 +319,16 @@
         "獨贏背離2.6",
         "深盤"
       ],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "馬刺-0.00 / 公牛-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 以去水等效 13+50 校準後，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "馬刺 讓分（13+25）",
       "manualLock": false,
@@ -307,16 +349,16 @@
       "homeZh": "塞爾提克",
       "lineSource": "Pinnacle信用換算",
       "favSide": "home",
-      "spreadStr": "13+75",
-      "spreadEffHome": -12.574,
+      "spreadStr": "12.5",
+      "spreadEffHome": -12.5,
       "firstSpread": "13+75",
       "firstEffHome": -12.574,
-      "closingSpread": "13+75",
-      "closingEffHome": -12.574,
-      "clvHome": 0.0,
-      "clvForPick": 0.0,
-      "fairSpreadDisplay": "13+75",
-      "fairEffHome": -12.574,
+      "closingSpread": "12.5",
+      "closingEffHome": -12.5,
+      "clvHome": 0.074,
+      "clvForPick": 0.074,
+      "fairSpreadDisplay": "12.5",
+      "fairEffHome": -12.5,
       "vigPct": 2.6,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
@@ -326,9 +368,9 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
-      "pickText": "塞爾提克 讓分（13+75）",
+      "pickText": "塞爾提克 讓分（12.5）",
       "modelMargin": 16.18,
-      "edge": 3.61,
+      "edge": 3.68,
       "tags": [
         "深盤"
       ],
@@ -336,9 +378,16 @@
         "獨贏背離2.1",
         "深盤"
       ],
-      "factors": [],
-      "summaryText": "因為 較初盤累計移動 1.0 分，但觸發「獨贏背離2.1、深盤」收緊容錯 → 偏向 塞爾提克 讓分（13+75），建議先觀望或等臨場確認。",
-      "lockedAt": "12/19 01:45",
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "塞爾提克-0.00 / 爵士-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
+      "summaryText": "因為 較初盤累計移動 1.0 分，但觸發「獨贏背離2.1、深盤」收緊容錯 → 偏向 塞爾提克 讓分（12.5），建議先觀望或等臨場確認。",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "塞爾提克 讓分（12.5）",
       "manualLock": false,
@@ -360,16 +409,16 @@
       "lineSource": "Pinnacle信用換算",
       "favSide": "away",
       "spreadStr": "4-25",
-      "spreadEffHome": 4.095,
+      "spreadEffHome": 4.13,
       "firstSpread": "4-75",
       "firstEffHome": 4.426,
       "closingSpread": "4-25",
-      "closingEffHome": 4.095,
-      "clvHome": -0.331,
-      "clvForPick": 0.331,
+      "closingEffHome": 4.13,
+      "clvHome": -0.296,
+      "clvForPick": 0.296,
       "fairSpreadDisplay": "4-25",
-      "fairEffHome": 4.095,
-      "vigPct": 2.4,
+      "fairEffHome": 4.13,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "avoid",
@@ -380,14 +429,21 @@
       "pickIsHome": false,
       "pickText": "魔術 讓分（4-25）",
       "modelMargin": -5.51,
-      "edge": -1.42,
+      "edge": -1.38,
       "tags": [
         "大幅變盤"
       ],
       "warnings": [],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "籃網-0.00 / 魔術-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 較初盤累計移動 2.0 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "魔術 讓分（3平）",
       "manualLock": false,
@@ -408,17 +464,17 @@
       "homeZh": "活塞",
       "lineSource": "Pinnacle信用換算",
       "favSide": "home",
-      "spreadStr": "1+25",
-      "spreadEffHome": -0.852,
+      "spreadStr": "1+75",
+      "spreadEffHome": -0.595,
       "firstSpread": "1+25",
       "firstEffHome": -0.852,
-      "closingSpread": "1+25",
-      "closingEffHome": -0.852,
-      "clvHome": 0.0,
-      "clvForPick": 0.0,
-      "fairSpreadDisplay": "1+25",
-      "fairEffHome": -0.852,
-      "vigPct": 2.6,
+      "closingSpread": "1+75",
+      "closingEffHome": -0.595,
+      "clvHome": 0.257,
+      "clvForPick": 0.257,
+      "fairSpreadDisplay": "1+75",
+      "fairEffHome": -0.595,
+      "vigPct": 2.4,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "playable",
@@ -427,16 +483,23 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
-      "pickText": "活塞 讓分（1+25）",
+      "pickText": "活塞 讓分（1+75）",
       "modelMargin": 8.33,
-      "edge": 7.48,
+      "edge": 7.74,
       "tags": [],
       "warnings": [
         "歐美分歧0.5"
       ],
-      "factors": [],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後空間 +7.5 分且容錯過關 → 建議下【活塞 讓分（1+25）】。",
-      "lockedAt": "12/19 01:45",
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "活塞-0.00 / 騎士-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後空間 +7.7 分且容錯過關 → 建議下【活塞 讓分（1+75）】。",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "活塞 讓分（1+25）",
       "manualLock": false,
@@ -481,9 +544,16 @@
       "edge": 0.29,
       "tags": [],
       "warnings": [],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "黃蜂-0.00 / 雷霆-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 以去水等效 4-25 校準後，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "黃蜂 受讓（+4-25）",
       "manualLock": false,
@@ -504,17 +574,17 @@
       "homeZh": "巫師",
       "lineSource": "Pinnacle信用換算",
       "favSide": "away",
-      "spreadStr": "7-50",
-      "spreadEffHome": 7.258,
+      "spreadStr": "7-25",
+      "spreadEffHome": 7.148,
       "firstSpread": "7+25",
       "firstEffHome": 6.905,
-      "closingSpread": "7-50",
-      "closingEffHome": 7.258,
-      "clvHome": 0.353,
-      "clvForPick": 0.353,
-      "fairSpreadDisplay": "7-50",
-      "fairEffHome": 7.258,
-      "vigPct": 2.3,
+      "closingSpread": "7-25",
+      "closingEffHome": 7.148,
+      "clvHome": 0.243,
+      "clvForPick": 0.243,
+      "fairSpreadDisplay": "7-25",
+      "fairEffHome": 7.148,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "avoid",
@@ -523,14 +593,23 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "巫師 受讓（+7-50）",
+      "pickText": "巫師 受讓（+7-25）",
       "modelMargin": -6.22,
-      "edge": 1.04,
+      "edge": 0.93,
       "tags": [],
-      "warnings": [],
-      "factors": [],
-      "summaryText": "因為 以去水等效 7-50 校準後，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/19 01:45",
+      "warnings": [
+        "獨贏背離1.5"
+      ],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "巫師-0.00 / 尼克-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
+      "summaryText": "因為 以去水等效 7-25 校準後，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "巫師 受讓（+7+75）",
       "manualLock": false,
@@ -552,16 +631,16 @@
       "lineSource": "Pinnacle信用換算",
       "favSide": "away",
       "spreadStr": "2.5",
-      "spreadEffHome": 2.482,
+      "spreadEffHome": 2.556,
       "firstSpread": "2-75",
       "firstEffHome": 2.371,
       "closingSpread": "2.5",
-      "closingEffHome": 2.482,
-      "clvHome": 0.111,
-      "clvForPick": 0.111,
+      "closingEffHome": 2.556,
+      "clvHome": 0.185,
+      "clvForPick": 0.185,
       "fairSpreadDisplay": "2.5",
-      "fairEffHome": 2.482,
-      "vigPct": 2.9,
+      "fairEffHome": 2.556,
+      "vigPct": 3.0,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "wait",
@@ -572,16 +651,23 @@
       "pickIsHome": true,
       "pickText": "暴龍 受讓（+2.5）",
       "modelMargin": 5.67,
-      "edge": 8.15,
+      "edge": 8.23,
       "tags": [
         "大幅變盤"
       ],
       "warnings": [
         "反向變盤3.5"
       ],
-      "factors": [],
+      "factors": [
+        {
+          "label": "動態傷兵權重",
+          "valText": "暴龍-0.00 / 勇士-0.00",
+          "impact": 0.0,
+          "note": "無近戰先發缺陣加權"
+        }
+      ],
       "summaryText": "因為 較初盤累計移動 3.5 分，但觸發「反向變盤3.5」收緊容錯 → 偏向 暴龍 受讓（+2.5），建議先觀望或等臨場確認。",
-      "lockedAt": "12/19 01:45",
+      "lockedAt": "12/19 01:57",
       "firstLockedAt": "12/18 15:31",
       "firstPickText": "暴龍 讓分（1-25）",
       "manualLock": false,
