@@ -2,7 +2,6 @@ import base64
 import json
 import math
 import os
-import subprocess
 import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -686,6 +685,10 @@ def compute_team_basic(team_id, target_et_key, cache):
     }, completed[-5:]
 
 
+def _norm_name(name):
+    return " ".join(str(name or "").strip().lower().split())
+
+
 def fetch_recent_active_players(recent_games, team_id, summary_cache):
     active = {}
     for item in recent_games[-3:]:
@@ -709,16 +712,17 @@ def fetch_recent_active_players(recent_games, team_id, summary_cache):
             pts_i = labels.index("PTS") if "PTS" in labels else -1
             for ath in grp.get("athletes") or []:
                 name = ath.get("athlete", {}).get("displayName", "")
+                key = _norm_name(name)
                 stats = ath.get("stats") or []
                 mins_txt = str(stats[min_i] if min_i >= 0 and min_i < len(stats) else "0")
                 pts_val = parse_num(stats[pts_i] if pts_i >= 0 and pts_i < len(stats) else 0) or 0
                 played = mins_txt not in ("", "0", "0:00", "DNP")
-                if name and played:
-                    cur = active.get(name, {"games": 0, "pts_sum": 0.0, "starter": False})
+                if key and played:
+                    cur = active.get(key, {"games": 0, "pts_sum": 0.0, "starter": False})
                     cur["games"] += 1
                     cur["pts_sum"] += pts_val
                     cur["starter"] = cur["starter"] or bool(ath.get("starter"))
-                    active[name] = cur
+                    active[key] = cur
     return active
 
 
@@ -727,15 +731,15 @@ def compute_injury_weight(side_inj_out, recent_active_map):
     notes = []
     for entry in side_inj_out:
         name = entry.split("(")[0].strip()
+        key = _norm_name(name)
         base_w = STAR_TIER_WEIGHT.get(name, 0.35)
-        act = recent_active_map.get(name)
+        act = recent_active_map.get(key)
         if act and act["games"] >= 2:
             avg_pts = act["pts_sum"] / act["games"]
             dyn_w = max(base_w, 2.2 if (act["starter"] and avg_pts >= 18) else (1.2 if act["starter"] else 0.55))
             total += dyn_w
             notes.append(f"{name}(近戰缺陣-{dyn_w:.1f})")
         else:
-            # 長期缺陣降權，避免與近 10 場淨勝分重複扣分
             low_w = min(0.25, base_w * 0.15)
             total += low_w
     return round(clamp(total, 0.0, 5.5), 2), notes
@@ -885,37 +889,41 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
             side_key = ("home_fav" if is_fav else "home_dog") if pick_home else ("away_fav" if is_fav else "away_dog")
             pick_text = f"{pick_team} {side_type}（{disp_str if is_fav else '+' + disp_str}）"
 
+        hard_flags = []
+        soft_flags = []
+
         if (pick_home and h_st["is_b2b"]) or (not pick_home and a_st["is_b2b"]):
-            risk_flags.append("推薦側B2B")
+            hard_flags.append("推薦側B2B")
         hk = odds.get("home_hk") if pick_home else odds.get("away_hk")
         if hk is not None and hk <= 0.85:
-            risk_flags.append(f"低水{hk:.2f}")
+            hard_flags.append(f"低水{hk:.2f}")
         if abs(move_diff) >= 1.5:
             tags.append("大幅變盤")
             if (pick_home and move_diff > 0) or (not pick_home and move_diff < 0):
-                risk_flags.append(f"反向變盤{abs(move_diff):.1f}")
+                hard_flags.append(f"反向變盤{abs(move_diff):.1f}")
         if sharp_diff is not None and abs(sharp_diff) >= 0.5:
             if (pick_home and sharp_diff >= 0.5) or (not pick_home and sharp_diff <= -0.5):
-                risk_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
+                soft_flags.append(f"歐美分歧{abs(sharp_diff):.1f}")
         if spread is not None and us_avg_spread is not None and spread * us_avg_spread < 0:
-            risk_flags.append("歐美讓分方相反")
+            hard_flags.append("歐美讓分方相反")
         if ml_implied_spread is not None and spread is not None:
             ml_gap = round(ml_implied_spread - spread, 2)
             if abs(ml_gap) >= 1.5:
-                risk_flags.append(f"獨贏背離{abs(ml_gap):.1f}")
+                hard_flags.append(f"獨贏背離{abs(ml_gap):.1f}")
         if (h_gtd_n + a_gtd_n) >= 2:
             tags.append("傷兵GTD")
-            risk_flags.append(f"GTD {h_gtd_n+a_gtd_n}人")
+            soft_flags.append(f"GTD {h_gtd_n+a_gtd_n}人")
         if eval_home is not None and abs(eval_home) >= 12.5:
             tags.append("深盤")
-            risk_flags.append("深盤")
+            soft_flags.append("深盤")
 
+        risk_flags = hard_flags + soft_flags
         if risk_flags or abs(move_diff) >= 1.0:
             tolerance_mode = "收緊容錯（須≥3.0分且無風險）"
 
         if abs_edge < 1.5:
             rating, rating_zh = "avoid", "不可碰"
-        elif abs_edge >= 3.0 and not risk_flags:
+        elif abs_edge >= 3.0 and not hard_flags and (not soft_flags or abs_edge >= 6.0):
             rating, rating_zh = "playable", "可碰"
         else:
             rating, rating_zh = "wait", "觀望"
@@ -1010,16 +1018,18 @@ def run_cycle(st):
         curr = evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_gtd, starters, prev)
         odds = g.get("odds") or {}
 
-        # 開賽前即時同步評級與盤口，並記錄 CLV（首次鎖定 vs 開打前最新/收盤）
         if g["state"] == "pre" and curr["side_key"] and curr["eval_home"] is not None:
             old_bt = bt_map.get(gid) or {}
             if not old_bt.get("settled"):
                 nv = curr["nv"] or {}
                 first_sp = old_bt.get("firstSpread") if old_bt.get("firstSpread") is not None else curr["disp_str"]
-                first_eff = old_bt.get("firstEffHome") if old_bt.get("firstEffHome") is not None else curr["eval_home"]
+                first_eff = parse_num(old_bt.get("firstEffHome"))
+                if first_eff is None:
+                    first_eff = curr["eval_home"]
                 closing_sp = curr["disp_str"]
                 closing_eff = curr["eval_home"]
-                clv_home = round(closing_eff - first_eff, 3) if (first_eff is not None and closing_eff is not None) else None
+                clv_home = round(closing_eff - first_eff, 3)
+                clv_for_pick = round(clv_home if curr["pick_home"] else -clv_home, 3)
                 bt_map[gid] = {
                     "modelVer": "v2_novig",
                     "gameId": gid,
@@ -1037,6 +1047,7 @@ def run_cycle(st):
                     "closingSpread": closing_sp,
                     "closingEffHome": closing_eff,
                     "clvHome": clv_home,
+                    "clvForPick": clv_for_pick,
                     "fairSpreadDisplay": nv.get("fair_mag_str"),
                     "fairEffHome": nv.get("fair_home_spread"),
                     "vigPct": nv.get("vig_pct"),
