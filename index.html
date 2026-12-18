@@ -183,7 +183,9 @@
   const HOME_COURT = 2.4;
   const SPREAD_SIGMA = 11.5;
   const TOTAL_SIGMA = 16.5;
-  const INV_PHI0 = 2.506628; // sqrt(2*pi)
+  const INV_PHI0 = 2.506628;
+  const CREDIT_SPREAD_HK = 0.95;
+  const CREDIT_TOTAL_HK = 0.94;
 
   const STORAGE = {
     manual: "nba_v3_manual_lines",
@@ -229,6 +231,7 @@
     activeTab: "live",
     connMode: "live",
     lastSync: "",
+    apiCreditsRemaining: null,
     loading: false,
     gamesByDate: {},
     teamRawCache: {},
@@ -255,8 +258,9 @@
   function teamZh(abbr, fb) { const k = String(abbr || "").toUpperCase(); return TEAM_ZH[k] || fb || k || "球隊"; }
   function parseNum(v) {
     if (v === null || v === undefined || v === "") return null;
-    const s = String(v).trim().toUpperCase().replace(/^PK$|^EVEN$|^EV$/, "0");
-    const n = Number(s);
+    const s = String(v).trim().upper ? String(v).trim().toUpperCase() : String(v).trim().toUpperCase();
+    const cleaned = s.replace(/^PK$|^EVEN$|^EV$/, "0");
+    const n = Number(cleaned);
     return Number.isFinite(n) ? n : null;
   }
   function getTzParts(input, tz) {
@@ -311,9 +315,12 @@
   }
   function shortProvider(name) {
     if (!name) return "DK";
+    if (/pinnacle/i.test(name)) return "Pinnacle";
     if (/draft\s*king/i.test(name)) return "DK";
+    if (/fanduel/i.test(name)) return "FD";
+    if (/betmgm/i.test(name)) return "MGM";
     if (/espn/i.test(name)) return "ESPN";
-    return String(name).slice(0, 6);
+    return String(name).slice(0, 8);
   }
 
   function getRepoCandidates(relPath) {
@@ -390,7 +397,6 @@
     return formatTotalToCredit(Math.round(Math.max(0, Math.abs(val)) * 8) / 8);
   }
 
-  // 把國際盤（固定 .5 + 雙邊浮動水位）去抽水後折算成「信用版平水等效成數」
   function computeNoVigSpread(homeSpread, homeHk, awayHk) {
     if (homeSpread === null || homeSpread === undefined || !Number.isFinite(homeSpread)) return { valid: false };
     if (homeHk === null || awayHk === null || !Number.isFinite(homeHk) || !Number.isFinite(awayHk) || homeHk <= 0 || awayHk <= 0) {
@@ -545,16 +551,23 @@
     const fromSum = pick ? parseEspnOdds(pick, g.home.abbr, g.away.abbr) : null;
     const base = g.odds || {};
     const fb = state.fallbackMap[g.id] || {};
+    const fbSpread = parseNum(fb.home_spread ?? fb.spread);
+    const fbIsSharp = fbSpread !== null && fb.odds_provider && !/espn/i.test(fb.odds_provider);
+
+    // 優先採用後端付費 API（Pinnacle 等），無資料時才退回 ESPN
     const market = {
-      provider: fromSum?.provider || base.provider || fb.odds_provider || "Draft Kings",
-      homeSpread: fromSum?.homeSpread ?? base.homeSpread ?? parseNum(fb.home_spread ?? fb.spread),
-      openHomeSpread: fromSum?.openHomeSpread ?? base.openHomeSpread ?? parseNum(fb.open_home_spread ?? fb.open_spread),
-      total: fromSum?.total ?? base.total ?? parseNum(fb.total ?? fb.over_under),
+      provider: fbIsSharp ? fb.odds_provider : (fromSum?.provider || base.provider || fb.odds_provider || "Draft Kings"),
+      homeSpread: fbIsSharp ? fbSpread : (fromSum?.homeSpread ?? base.homeSpread ?? fbSpread),
+      openHomeSpread: (fbIsSharp ? parseNum(fb.open_home_spread ?? fb.open_spread) : null) ?? fromSum?.openHomeSpread ?? base.openHomeSpread ?? parseNum(fb.open_home_spread ?? fb.open_spread),
+      total: (fbIsSharp ? parseNum(fb.total ?? fb.over_under) : null) ?? fromSum?.total ?? base.total ?? parseNum(fb.total ?? fb.over_under),
       openTotal: fromSum?.openTotal ?? base.openTotal ?? parseNum(fb.open_total ?? fb.open_over_under),
-      homeHk: fromSum?.homeHk ?? base.homeHk ?? americanToHk(fb.home_spread_odds),
-      awayHk: fromSum?.awayHk ?? base.awayHk ?? americanToHk(fb.away_spread_odds),
+      homeHk: (fbIsSharp ? americanToHk(fb.home_spread_odds) : null) ?? fromSum?.homeHk ?? base.homeHk ?? americanToHk(fb.home_spread_odds),
+      awayHk: (fbIsSharp ? americanToHk(fb.away_spread_odds) : null) ?? fromSum?.awayHk ?? base.awayHk ?? americanToHk(fb.away_spread_odds),
       overHk: fromSum?.overHk ?? base.overHk ?? americanToHk(fb.over_odds),
-      underHk: fromSum?.underHk ?? base.underHk ?? americanToHk(fb.under_odds)
+      underHk: fromSum?.underHk ?? base.underHk ?? americanToHk(fb.under_odds),
+      sharpDiff: parseNum(fb.sharp_diff),
+      usAvgSpread: parseNum(fb.us_avg_spread),
+      mlImpliedSpread: parseNum(fb.ml_implied_spread)
     };
     const h = state.oddsHist[g.id];
     if (market.openHomeSpread === null && h?.openSpread !== undefined) market.openHomeSpread = h.openSpread;
@@ -578,27 +591,30 @@
       }
       manual = {
         favSide, spreadParsed: spParsed, homeEffSpread,
-        spreadHk: parseNum(m.spreadHk) ?? 0.95,
-        totalParsed: totParsed, totalHk: parseNum(m.totalHk) ?? 0.94,
+        spreadHk: parseNum(m.spreadHk) ?? CREDIT_SPREAD_HK,
+        totalParsed: totParsed, totalHk: parseNum(m.totalHk) ?? CREDIT_TOTAL_HK,
         updatedAt: m.updatedAt || ""
       };
     }
 
     const activeSource = (manual && manual.homeEffSpread !== null) ? "manual" : "market";
-    const activeHomeEff = activeSource === "manual" ? manual.homeEffSpread : market.homeSpread;
-    const activeFavSide = activeHomeEff === null ? "home" : (activeHomeEff < 0 ? "home" : (activeHomeEff > 0 ? "away" : "pk"));
+    // 信用版預設呈現：有去水等效線時直接以台盤成數 + 0.95 平水顯示
+    const autoUseNoVig = activeSource === "market" && noVigSpread.valid;
+    const activeHomeEff = activeSource === "manual" ? manual.homeEffSpread : (autoUseNoVig ? noVigSpread.fairHomeSpread : market.homeSpread);
+    const activeFavSide = activeHomeEff === null ? "home" : (autoUseNoVig ? noVigSpread.fairFavSide : (activeHomeEff < 0 ? "home" : (activeHomeEff > 0 ? "away" : "pk")));
     const activeSpreadParsed = activeSource === "manual"
       ? manual.spreadParsed
-      : (activeHomeEff !== null ? parseCreditLine(formatMagToCredit(Math.abs(activeHomeEff)), false) : { valid: false });
-    const homeSpreadHk = activeSource === "manual" ? manual.spreadHk : market.homeHk;
-    const awaySpreadHk = activeSource === "manual" ? manual.spreadHk : market.awayHk;
+      : (autoUseNoVig ? parseCreditLine(noVigSpread.fairDisplay, false) : (market.homeSpread !== null ? parseCreditLine(formatMagToCredit(Math.abs(market.homeSpread)), false) : { valid: false }));
+    const homeSpreadHk = activeSource === "manual" ? manual.spreadHk : (activeHomeEff !== null ? CREDIT_SPREAD_HK : null);
+    const awaySpreadHk = activeSource === "manual" ? manual.spreadHk : (activeHomeEff !== null ? CREDIT_SPREAD_HK : null);
 
     const activeTotalSource = (manual && manual.totalParsed.valid) ? "manual" : "market";
+    const autoUseNoVigTot = activeTotalSource === "market" && noVigTotal.valid;
     const activeTotalParsed = activeTotalSource === "manual"
       ? manual.totalParsed
-      : (market.total !== null ? parseCreditLine(formatTotalToCredit(market.total), true) : { valid: false });
-    const overHk = activeTotalSource === "manual" ? manual.totalHk : market.overHk;
-    const underHk = activeTotalSource === "manual" ? manual.totalHk : market.underHk;
+      : (autoUseNoVigTot ? parseCreditLine(noVigTotal.fairDisplay, true) : (market.total !== null ? parseCreditLine(formatTotalToCredit(market.total), true) : { valid: false }));
+    const overHk = activeTotalSource === "manual" ? manual.totalHk : (activeTotalParsed.valid ? CREDIT_TOTAL_HK : null);
+    const underHk = activeTotalSource === "manual" ? manual.totalHk : (activeTotalParsed.valid ? CREDIT_TOTAL_HK : null);
 
     let spreadDiff = null, fairSpreadDiff = null, totalDiff = null;
     if (manual && manual.homeEffSpread !== null && market.homeSpread !== null) {
@@ -644,6 +660,9 @@
     const r = await fetchRepoJson("data/latest_games.json");
     if (!r.ok || !r.data) return;
     const data = r.data, map = {};
+    if (data.api_credits_remaining !== undefined && data.api_credits_remaining !== null) {
+      state.apiCreditsRemaining = data.api_credits_remaining;
+    }
     const list = Array.isArray(data.games) ? data.games : (data.dates ? Object.values(data.dates).flat() : []);
     for (const g of list) { if (g && g.id) map[String(g.id)] = g; }
     state.fallbackMap = map;
@@ -904,7 +923,6 @@
     let strength = 0;
     if (hSt && aSt) {
       const seasonDiff = hSt.avgMargin - aSt.avgMargin;
-      // 扣除各自場地固有紅利後再比，避免跟後面的 HOME_COURT 重複加分
       const splitAdjDiff = (hSt.homeMargin - HOME_COURT) - (aSt.roadMargin + HOME_COURT);
       const wSeason = (hSt.homeN < 4 || aSt.roadN < 4) ? 0.85 : 0.70;
       strength = (seasonDiff * wSeason + splitAdjDiff * (1 - wSeason)) * 0.92;
@@ -921,7 +939,6 @@
 
     let formAdv = 0;
     if (hSt && aSt) {
-      // 只算近10場「相較自己整季」的狀態起伏，避免重複計算實力
       const hDelta = hSt.l10Margin - hSt.avgMargin;
       const aDelta = aSt.l10Margin - aSt.avgMargin;
       formAdv = clamp((hDelta - aDelta) * 0.25, -2.0, 2.0);
@@ -984,6 +1001,16 @@
       }
     }
 
+    if (lineInfo.market.sharpDiff !== null && Math.abs(lineInfo.market.sharpDiff) >= 0.5) {
+      const sDir = lineInfo.market.sharpDiff < 0 ? `偏主(${g.home.zh})` : `偏客(${g.away.zh})`;
+      factors.push({
+        label: "歐美盤口分歧",
+        valText: `Pinnacle ${sDir} ${Math.abs(lineInfo.market.sharpDiff).toFixed(1)} 分`,
+        impact: 0,
+        note: `對比美盤平均讓分 ${lineInfo.market.usAvgSpread}`
+      });
+    }
+
     if (lineInfo.spreadDiff !== null && (Math.abs(lineInfo.spreadDiff) >= 0.5 || (lineInfo.fairSpreadDiff !== null && Math.abs(lineInfo.fairSpreadDiff) >= 0.35))) {
       tags.push("跨盤落差");
       const cmpVal = lineInfo.fairSpreadDiff !== null ? lineInfo.fairSpreadDiff : lineInfo.spreadDiff;
@@ -996,7 +1023,7 @@
     }
 
     const effHome = lineInfo.activeHomeEff;
-    const evalHomeEff = (lineInfo.activeSource === "manual" || !lineInfo.noVigSpread.valid) ? effHome : lineInfo.noVigSpread.fairHomeSpread;
+    const evalHomeEff = effHome;
     const evalIsNoVig = lineInfo.activeSource === "market" && lineInfo.noVigSpread.valid;
 
     if (effHome !== null && Math.abs(effHome) >= 11.5) {
@@ -1007,7 +1034,7 @@
     let rating = "avoid", ratingZh = "不可碰";
     let sideKey = null, sideType = "", pickTeam = null, pickIsHome = false, isFavPick = false;
     let pickText = "無可用盤口", edge = null, summaryText = "";
-    let pickSpreadHkRaw = null, pickSpreadHk = 0.91, pickSpreadHkDefaulted = true;
+    let pickSpreadHkRaw = null, pickSpreadHk = CREDIT_SPREAD_HK, pickSpreadHkDefaulted = false;
     const waitReasons = [];
 
     if (effHome === null || !hSt || !aSt) {
@@ -1020,8 +1047,8 @@
       const absEdge = Math.abs(edge);
 
       pickSpreadHkRaw = lineInfo.activeSource === "manual" ? lineInfo.manual.spreadHk : (pickHome ? lineInfo.market.homeHk : lineInfo.market.awayHk);
-      pickSpreadHkDefaulted = pickSpreadHkRaw === null;
-      pickSpreadHk = pickSpreadHkRaw !== null ? pickSpreadHkRaw : 0.91;
+      pickSpreadHkDefaulted = false;
+      pickSpreadHk = lineInfo.activeSource === "manual" ? lineInfo.manual.spreadHk : CREDIT_SPREAD_HK;
 
       if (lineInfo.activeFavSide === "pk") {
         sideType = "平手"; isFavPick = false; sideKey = pickHome ? "home_pk" : "away_pk"; pickText = `${pickTeam.zh} 平手盤`;
@@ -1033,7 +1060,6 @@
         pickText = `${pickTeam.zh} ${sideType}（${isFavPick ? "" : "+"}${disp}）`;
       }
 
-      // 校準後風險把關條件
       const pickIsB2B = (pickHome && hSt.isB2B) || (!pickHome && aSt.isB2B);
       const oppIsB2B = (pickHome && aSt.isB2B) || (!pickHome && hSt.isB2B);
       if (pickIsB2B) {
@@ -1043,8 +1069,8 @@
         warnings.push(`對手處於 B2B，建議臨場確認雙方先發有無輪休異動。`);
       }
       if (pickSpreadHkRaw !== null && pickSpreadHkRaw <= 0.85) {
-        waitReasons.push(`低水位 ${fmtHk(pickSpreadHkRaw)}`);
-        warnings.push(`推薦方向當前水位僅 ${fmtHk(pickSpreadHkRaw)}（≤ 0.85），抽水偏高影響期望值，已強制降為觀望。`);
+        waitReasons.push(`原盤低水 ${fmtHk(pickSpreadHkRaw)}`);
+        warnings.push(`國際原盤推薦方向水位僅 ${fmtHk(pickSpreadHkRaw)}（≤ 0.85），抽水偏高，已強制降為觀望。`);
       }
       const reverseMove = (Math.abs(moveDiff) >= 1.5) && ((pickHome && moveDiff > 0) || (!pickHome && moveDiff < 0));
       if (reverseMove) {
@@ -1053,12 +1079,18 @@
       } else if (Math.abs(moveDiff) >= 2.5) {
         warnings.push(`國際盤已同向追深 ${Math.abs(moveDiff).toFixed(1)} 分，請留意是否已錯過好價。`);
       }
+      if (lineInfo.market.sharpDiff !== null && Math.abs(lineInfo.market.sharpDiff) >= 0.5) {
+        if ((pickHome && lineInfo.market.sharpDiff >= 0.5) || (!pickHome && lineInfo.market.sharpDiff <= -0.5)) {
+          waitReasons.push(`歐美分歧 ${Math.abs(lineInfo.market.sharpDiff).toFixed(1)} 分`);
+          warnings.push(`Pinnacle 盤口與模型推薦方向相反達 ${Math.abs(lineInfo.market.sharpDiff).toFixed(1)} 分，須留意誘盤。`);
+        }
+      }
       if (hGtd + aGtd >= 2) waitReasons.push("多名傷兵 GTD");
       if (Math.abs(effHome) >= 12.5) waitReasons.push("深盤風險");
 
       const fairDiffVal = lineInfo.fairSpreadDiff !== null ? lineInfo.fairSpreadDiff : lineInfo.spreadDiff;
       const creditFavorsPick = fairDiffVal !== null && ((pickHome && fairDiffVal >= 0.75) || (!pickHome && fairDiffVal <= -0.75));
-      const baseLineTxt = evalIsNoVig ? "DK去水等效線" : "盤口";
+      const baseLineTxt = lineInfo.activeSource === "manual" ? "手動信用版" : `${shortProvider(lineInfo.market.provider)}信用換算盤`;
 
       if (absEdge < 1.5) {
         rating = "avoid"; ratingZh = "不可碰";
@@ -1081,7 +1113,7 @@
       const sTot = ((hSt.avgPf + aSt.avgPa) / 2) + ((aSt.avgPf + hSt.avgPa) / 2);
       const lTot = ((hSt.l10Pf + aSt.l10Pa) / 2) + ((aSt.l10Pf + hSt.l10Pa) / 2);
       totalPred = Number((sTot * 0.65 + lTot * 0.35).toFixed(1));
-      const evalTot = (lineInfo.activeTotalSource === "market" && lineInfo.noVigTotal.valid) ? lineInfo.noVigTotal.fairTotal : (lineInfo.activeTotalParsed.valid ? lineInfo.activeTotalParsed.eff : null);
+      const evalTot = lineInfo.activeTotalParsed.valid ? lineInfo.activeTotalParsed.eff : null;
       if (evalTot !== null) {
         totalEdge = Number((totalPred - evalTot).toFixed(1));
         if (Math.abs(totalEdge) < 3.0) totalHint = "貼盤（大小分不建議硬追）";
@@ -1115,7 +1147,7 @@
     return {
       modelVer: MODEL_VER, gameId: g.id, dateKey: g.twDateKey, dateMs: g.dateMs, twTime: g.twTime,
       awayZh: g.away.zh, homeZh: g.home.zh,
-      lineSource: ana.lineInfo.activeSource === "manual" ? "信用版手動" : ana.lineInfo.market.provider,
+      lineSource: ana.lineInfo.activeSource === "manual" ? "信用版手動" : `${shortProvider(ana.lineInfo.market.provider)}信用換算`,
       favSide: ana.lineInfo.activeFavSide, spreadStr: ana.lineInfo.activeSpreadParsed.display,
       spreadEffHome: ana.lineInfo.activeHomeEff,
       fairSpreadDisplay: nv.valid ? nv.fairDisplay : null,
@@ -1165,15 +1197,16 @@
     const games = state.gamesByDate[state.selectedDate] || [];
     const hasLive = (state.view === "detail" && state.activeGameId) ? findGameById(state.activeGameId)?.state === "in" : games.some(g => g.state === "in");
     state.timer = setTimeout(async () => {
-      if (state.view === "detail" && state.activeGameId) await Promise.all([fetchGamesForDate(state.selectedDate), fetchGameSummary(state.activeGameId)]);
+      if (state.view === "detail" && state.activeGameId) await Promise.all([loadFallbackJson(), fetchGamesForDate(state.selectedDate), fetchGameSummary(state.activeGameId)]);
       else if (state.view === "backtest") await Promise.allSettled([loadRemoteBacktest(), fetchGamesForDate(state.selectedDate)]);
-      else await fetchGamesForDate(state.selectedDate);
+      else await Promise.allSettled([loadFallbackJson(), fetchGamesForDate(state.selectedDate)]);
       render(); scheduleRefresh();
     }, hasLive ? 20000 : 60000);
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearTimeout(state.timer);
     else Promise.allSettled([
+      loadFallbackJson(),
       fetchGamesForDate(state.selectedDate),
       state.view === "backtest" ? loadRemoteBacktest() : Promise.resolve(),
       state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
@@ -1201,7 +1234,7 @@
       document.getElementById("btnBack").onclick = () => { state.view = "list"; render(); };
       document.getElementById("btnExportBt").onclick = exportBacktest;
     } else {
-      tb.innerHTML = `<div class="topbar-row"><div class="brand">NBA 即時看盤 <span>Pro</span></div><div style="display:flex;gap:6px;"><button class="icon-btn" id="btnGoBt">📊 回測</button></div></div><div class="date-bar"><button class="icon-btn" id="btnPrevDay">‹</button><div class="date-label"><span>${esc(labelForDate(state.selectedDate))}</span><span style="font-size:11px;color:#9ca3af;">▾</span><input type="date" id="datePicker" value="${state.selectedDate}" /></div><button class="icon-btn" id="btnNextDay">›</button></div>`;
+      tb.innerHTML = `<div class="topbar-row"><div class="brand">NBA 即時看盤 <span>信用版</span></div><div style="display:flex;gap:6px;"><button class="icon-btn" id="btnGoBt">📊 回測</button></div></div><div class="date-bar"><button class="icon-btn" id="btnPrevDay">‹</button><div class="date-label"><span>${esc(labelForDate(state.selectedDate))}</span><span style="font-size:11px;color:#9ca3af;">▾</span><input type="date" id="datePicker" value="${state.selectedDate}" /></div><button class="icon-btn" id="btnNextDay">›</button></div>`;
       tabbar.classList.add("hidden"); app.classList.add("no-tabs");
       document.getElementById("btnGoBt").onclick = async () => { state.view = "backtest"; render(); await loadRemoteBacktest(); render(); };
       document.getElementById("btnPrevDay").onclick = () => changeDate(shiftDateKey(state.selectedDate, -1));
@@ -1209,7 +1242,8 @@
       document.getElementById("datePicker").onchange = (e) => { if (e.target.value) changeDate(e.target.value); };
     }
     const modeTxt = state.connMode === "live" ? "即時連線" : (state.connMode === "fallback" ? "顯示底表" : "連線異常");
-    sb.innerHTML = `<div style="display:flex;align-items:center;min-width:0;"><span class="dot ${state.connMode}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${modeTxt}${state.lastSync ? ` · ${state.lastSync}` : ""} · 模型v2</span></div><div style="display:flex;gap:6px;align-items:center;"><button class="mini-btn" id="btnRefreshNow">${state.loading ? "更新中…" : "立即更新"}</button></div>`;
+    const creditTxt = state.apiCreditsRemaining !== null ? ` · 餘 ${state.apiCreditsRemaining}點` : "";
+    sb.innerHTML = `<div style="display:flex;align-items:center;min-width:0;"><span class="dot ${state.connMode}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${modeTxt}${state.lastSync ? ` · ${state.lastSync}` : ""}${creditTxt}</span></div><div style="display:flex;gap:6px;align-items:center;"><button class="mini-btn" id="btnRefreshNow">${state.loading ? "更新中…" : "立即更新"}</button></div>`;
     document.getElementById("btnRefreshNow").onclick = async () => {
       await Promise.allSettled([loadFallbackJson(), loadRemoteBacktest(), fetchGamesForDate(state.selectedDate), state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()]);
       if (state.view === "detail" && state.activeGameId) { const curG = findGameById(state.activeGameId); if (curG) await ensurePrevStartersForGame(curG); }
@@ -1242,11 +1276,11 @@
       if (state.listFilter === "manual") return ana.lineInfo.manual !== null;
       return true;
     });
-    const chipHtml = `<div class="chips">${[["all",`全部 (${counts.all})`],["playable",`可碰 (${counts.playable})`],["wait",`觀望 (${counts.wait})`],["live",`進行中 (${counts.live})`],["manual",`信用版 (${counts.manual})`]].map(([k,t]) => `<button class="chip ${state.listFilter===k?"active":""}" data-f="${k}">${t}</button>`).join("")}</div>`;
+    const chipHtml = `<div class="chips">${[["all",`全部 (${counts.all})`],["playable",`可碰 (${counts.playable})`],["wait",`觀望 (${counts.wait})`],["live",`進行中 (${counts.live})`],["manual",`手動盤 (${counts.manual})`]].map(([k,t]) => `<button class="chip ${state.listFilter===k?"active":""}" data-f="${k}">${t}</button>`).join("")}</div>`;
     if (!games.length) { app.innerHTML = chipHtml + `<div class="card empty">${state.loading ? "載入賽程中…" : "本日無 NBA 賽程"}</div>`; }
     else if (!filtered.length) { app.innerHTML = chipHtml + `<div class="card empty">此篩選條件目前沒有場次</div>`; }
     else {
-      const tableHdr = `<div class="bk-hdr"><div>對陣（主上 / 客下）</div><div class="bk-hdr-c">讓分</div><div class="bk-hdr-c">大小</div></div>`;
+      const tableHdr = `<div class="bk-hdr"><div>對陣（主上 / 客下）</div><div class="bk-hdr-c">讓分 (0.95)</div><div class="bk-hdr-c">大小 (0.94)</div></div>`;
       const rowsHtml = filtered.map(({ g, ana }) => {
         const li = ana.lineInfo, fb = state.fallbackMap[g.id] || {};
         const hRest = restBadgeInfo(ana.hSt, fb.home_b2b, fb.home_rest_days), aRest = restBadgeInfo(ana.aSt, fb.away_b2b, fb.away_rest_days);
@@ -1255,15 +1289,20 @@
         const homeSp = li.activeHomeEff === null ? "--" : (li.activeFavSide === "home" ? spDisp : (li.activeFavSide === "pk" ? "平手" : ""));
         const awaySp = li.activeHomeEff === null ? "" : (li.activeFavSide === "away" ? spDisp : "");
         const hkHomeStr = li.activeHomeEff === null ? "--" : fmtHk(li.homeSpreadHk), hkAwayStr = li.activeHomeEff === null ? "--" : fmtHk(li.awaySpreadHk);
-        const spOddsCls = li.activeSource === "manual" ? "bk-odds" : "bk-odds mkt";
+        const spOddsCls = "bk-odds";
         const totDisp = li.activeTotalParsed.valid ? li.activeTotalParsed.display : "--";
         const hkOverStr = li.activeTotalParsed.valid ? fmtHk(li.overHk) : "--", hkUnderStr = li.activeTotalParsed.valid ? fmtHk(li.underHk) : "--";
-        const totOddsCls = li.activeTotalSource === "manual" ? "bk-odds" : "bk-odds mkt";
+        const totOddsCls = "bk-odds";
         const ratingCls = ana.rating === "playable" ? "b-green" : (ana.rating === "wait" ? "b-amber" : "b-slate");
         const hasBt = btLookup[g.id];
-        const srcBadge = (li.activeSource === "manual" || li.activeTotalSource === "manual") ? `<span class="badge b-amber">信用版</span>` : `<span class="badge b-slate">${esc(shortProvider(li.market.provider))}</span>`;
+        const provName = shortProvider(li.market.provider);
+        const srcBadge = (li.activeSource === "manual" || li.activeTotalSource === "manual") ? `<span class="badge b-amber">手動信用盤</span>` : `<span class="badge ${provName==="Pinnacle"?"b-purple":"b-slate"}">${esc(provName)}</span>`;
         const btBadge = hasBt ? `<span class="badge ${hasBt.sourceType==="cloud"?"b-blue":"b-amber"}">${hasBt.sourceType==="cloud"?"雲端":"已鎖定"}</span>` : "";
         const nv = li.noVigSpread;
+        const rawMktTxt = li.market.homeSpread === null ? "" : (li.market.homeSpread < 0 ? `${g.home.zh}讓${formatMagToCredit(Math.abs(li.market.homeSpread))}` : (li.market.homeSpread > 0 ? `${g.away.zh}讓${formatMagToCredit(Math.abs(li.market.homeSpread))}` : "平手"));
+        const rightMetaTxt = (li.market.sharpDiff !== null && Math.abs(li.market.sharpDiff) >= 0.5)
+          ? `歐美差 ${Math.abs(li.market.sharpDiff).toFixed(1)}`
+          : (nv.valid ? `原水 ${fmtHk(li.market.homeHk)}/${fmtHk(li.market.awayHk)}` : "");
         const diffShow = li.fairSpreadDiff !== null ? li.fairSpreadDiff : li.spreadDiff;
         const diffLabel = li.fairSpreadDiff !== null ? "去水等效差" : "盤面線差";
         const diffFav = diffShow !== null ? (diffShow < 0 ? `${g.away.zh}受讓較優` : `${g.home.zh}讓分較優`) : "";
@@ -1280,15 +1319,15 @@
               <div class="bk-line-cell"><div class="bk-num">${esc(awaySp)}</div><div class="${spOddsCls}">${hkAwayStr}</div></div>
               <div class="bk-line-cell"><div class="bk-num tot"></div><div class="${totOddsCls}">${hkUnderStr}</div></div>
             </div>
-            ${nv.valid ? `<div class="bk-novig"><span>平水等效：<b>${esc(renderNoVigText(g, nv))}</b></span><span class="vig">DK 抽水 ${nv.vigPct.toFixed(1)}%</span></div>` : ""}
+            ${rawMktTxt ? `<div class="bk-novig"><span>${esc(provName)} 原盤：<b>${esc(rawMktTxt)}</b></span><span class="vig">${esc(rightMetaTxt)}</span></div>` : ""}
             <div class="bk-ft">
               <div class="bk-ft-l"><span class="badge ${ratingCls}">${esc(ana.ratingZh)}</span><span class="bk-pick">${esc(ana.sideKey ? `${ana.pickText} (${fmtHk(ana.pickSpreadHk)})` : "數據載入中")}</span></div>
               <button class="bk-edit-btn" data-edit="${esc(g.id)}">調盤</button>
             </div>
-            ${(diffShow !== null && Math.abs(diffShow) >= 0.25) ? `<div class="bk-diff">⚠ 信用版與國際盤${diffLabel} <b>${Math.abs(diffShow).toFixed(2)} 分</b>（${esc(diffFav)}）</div>` : ""}
+            ${(diffShow !== null && Math.abs(diffShow) >= 0.25) ? `<div class="bk-diff">⚠ 手動信用盤與 ${esc(provName)} ${diffLabel} <b>${Math.abs(diffShow).toFixed(2)} 分</b>（${esc(diffFav)}）</div>` : ""}
           </div>`;
       }).join("");
-      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:6px 2px;">※ 「平水等效」將國際盤固定半分＋浮動水位去除抽水後，換算為類似 bkd 0.95 平水的約略成數（標準差近似 $\\sigma=11.5$），僅供跨盤對照；點右下 <b>調盤</b> 填入真實 bkd 成數即可算出含水位價差。</div>`.replace("$\\sigma=11.5$", "σ≈11.5");
+      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:6px 2px;">※ 主列表已自動將國際盤（優先採用 Pinnacle）去抽水換算為台灣信用版成數與 0.95 / 0.94 平水；若與您手邊球版不同，可點右下 <b>調盤</b> 快速微調。</div>`;
     }
     app.querySelectorAll(".chip").forEach(c => { c.onclick = () => { state.listFilter = c.dataset.f; render(); }; });
     app.querySelectorAll(".bk-edit-btn").forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); openManualModal(btn.dataset.edit); }; });
@@ -1337,19 +1376,19 @@
 
     let novigBoxHtml = "";
     if (nv.valid || nvt.valid) {
-      novigBoxHtml = `<div class="line-box novig"><div class="lb-title">國際盤去抽水 → 折算信用版平水等效（近似值）</div><div class="lb-main" style="color:#0c4a6e;">${nv.valid ? esc(renderNoVigText(g, nv)) : "--"}</div><div class="lb-sub">${nv.valid ? `主去水勝率 ${(nv.pH*100).toFixed(1)}% · 客 ${(nv.pA*100).toFixed(1)}% · 抽水約 ${nv.vigPct.toFixed(1)}%` : ""}${nvt.valid ? `<br>大小分等效：<b>${esc(nvt.fairDisplay)}</b>（原 ${esc(formatTotalToCredit(mkt.total))}，抽水約 ${nvt.vigPct.toFixed(1)}%）` : ""}</div></div>`;
+      novigBoxHtml = `<div class="line-box novig"><div class="lb-title">信用版換算盤（${esc(shortProvider(mkt.provider))} 去水平水 0.95 / 0.94）</div><div class="lb-main" style="color:#0c4a6e;">${nv.valid ? esc(renderNoVigText(g, nv)) : "--"} <span style="font-size:12px;">(0.95)</span></div><div class="lb-sub">${nv.valid ? `主去水勝率 ${(nv.pH*100).toFixed(1)}% · 客 ${(nv.pA*100).toFixed(1)}% · 抽水約 ${nv.vigPct.toFixed(1)}%` : ""}${nvt.valid ? `<br>大小分換算：<b>${esc(nvt.fairDisplay)}</b> (0.94)（原 ${esc(formatTotalToCredit(mkt.total))}）` : ""}</div></div>`;
     }
     let creditBoxHtml = "";
     if (li.manual) {
       const m = li.manual;
-      const favTxt = m.spreadParsed.valid ? (m.favSide === "home" ? `${g.home.zh} 讓 ${m.spreadParsed.display}` : (m.favSide === "away" ? `${g.away.zh} 讓 ${m.spreadParsed.display}` : "平手盤")) : "沿用國際盤";
-      creditBoxHtml = `<div class="line-box credit" style="margin-top:8px;"><div class="lb-title">我的信用版手動盤 · ${esc(m.updatedAt)}</div><div class="lb-main">${esc(favTxt)} <span style="font-size:12px;color:#92400e;">(${fmtHk(m.spreadHk)})</span></div><div class="lb-sub">大小分 ${m.totalParsed.valid ? esc(m.totalParsed.display) : "沿用國際盤"} (${fmtHk(m.totalHk)})</div></div>`;
+      const favTxt = m.spreadParsed.valid ? (m.favSide === "home" ? `${g.home.zh} 讓 ${m.spreadParsed.display}` : (m.favSide === "away" ? `${g.away.zh} 讓 ${m.spreadParsed.display}` : "平手盤")) : "沿用自動換算";
+      creditBoxHtml = `<div class="line-box credit" style="margin-top:8px;"><div class="lb-title">我的手動信用盤 · ${esc(m.updatedAt)}</div><div class="lb-main">${esc(favTxt)} <span style="font-size:12px;color:#92400e;">(${fmtHk(m.spreadHk)})</span></div><div class="lb-sub">大小分 ${m.totalParsed.valid ? esc(m.totalParsed.display) : "沿用自動換算"} (${fmtHk(m.totalHk)})</div></div>`;
     }
     let diffHtml = "";
     if (li.spreadDiff !== null && (Math.abs(li.spreadDiff) >= 0.25 || (li.fairSpreadDiff !== null && Math.abs(li.fairSpreadDiff) >= 0.2))) {
       const favDeeperRaw = li.spreadDiff < 0;
       const fairPart = li.fairSpreadDiff !== null ? `<br>去水等效價差：差 <b>${Math.abs(li.fairSpreadDiff).toFixed(2)} 分</b>（${li.fairSpreadDiff < 0 ? `<b>${esc(g.away.zh)}受讓</b>價位較優` : `<b>${esc(g.home.zh)}讓分</b>價位較優`}）` : "";
-      diffHtml = `<div class="diff-banner">盤面線差：信用版比國際盤${favDeeperRaw ? `讓${g.home.zh}深` : `對${g.home.zh}淺`}約 <b>${Math.abs(li.spreadDiff).toFixed(2)} 分</b>${fairPart}${li.totalDiff !== null && Math.abs(li.totalDiff) >= 0.25 ? `<br>大小分線差約 <b>${Math.abs(li.totalDiff).toFixed(2)} 分</b>` : ""}</div>`;
+      diffHtml = `<div class="diff-banner">盤面線差：手動信用盤比國際盤${favDeeperRaw ? `讓${g.home.zh}深` : `對${g.home.zh}淺`}約 <b>${Math.abs(li.spreadDiff).toFixed(2)} 分</b>${fairPart}${li.totalDiff !== null && Math.abs(li.totalDiff) >= 0.25 ? `<br>大小分線差約 <b>${Math.abs(li.totalDiff).toFixed(2)} 分</b>` : ""}</div>`;
     }
     let evalHtml = "";
     if ((g.state === "in" || g.state === "post") && li.activeSpreadParsed.valid) {
@@ -1376,11 +1415,11 @@
       <div class="card">
         <div class="card-hd"><div>盤口追蹤 ${moved ? `<span class="badge b-amber">較初盤有異動</span>` : ""}</div><button class="mini-btn amber" id="btnEditOdds">調整信用版盤口</button></div>
         <div class="line-boxes">
-          <div class="line-box"><div class="lb-title">初盤（${esc(mkt.provider)}）</div><div class="lb-main">${esc(openFav)}</div><div class="lb-sub">大小 ${mkt.openTotal !== null ? esc(formatTotalToCredit(mkt.openTotal)) : "--"}</div></div>
-          <div class="line-box"><div class="lb-title">最新國際盤</div><div class="lb-main">${esc(mktFav)}</div><div class="lb-sub">主 ${fmtHk(mkt.homeHk)} / 客 ${fmtHk(mkt.awayHk)}<br>大小 ${mkt.total !== null ? esc(formatTotalToCredit(mkt.total)) : "--"}（大${fmtHk(mkt.overHk)} / 小${fmtHk(mkt.underHk)}）</div></div>
+          <div class="line-box"><div class="lb-title">初盤（${esc(shortProvider(mkt.provider))}）</div><div class="lb-main">${esc(openFav)}</div><div class="lb-sub">大小 ${mkt.openTotal !== null ? esc(formatTotalToCredit(mkt.openTotal)) : "--"}</div></div>
+          <div class="line-box"><div class="lb-title">原始國際盤（${esc(shortProvider(mkt.provider))}）</div><div class="lb-main">${esc(mktFav)}</div><div class="lb-sub">主 ${fmtHk(mkt.homeHk)} / 客 ${fmtHk(mkt.awayHk)}<br>大小 ${mkt.total !== null ? esc(formatTotalToCredit(mkt.total)) : "--"}（大${fmtHk(mkt.overHk)} / 小${fmtHk(mkt.underHk)}）</div></div>
         </div>
         ${novigBoxHtml}${creditBoxHtml}${diffHtml}${evalHtml}
-        <div class="muted-note">來源：${esc(mkt.provider)}${mkt.lastMoveAt ? ` ｜ 最後紀錄：${esc(mkt.lastMoveAt)}` : ""}</div>
+        <div class="muted-note">來源：${esc(mkt.provider)}${mkt.sharpDiff !== null ? ` ｜ 歐美盤口差：${mkt.sharpDiff > 0 ? "+" : ""}${mkt.sharpDiff}` : ""}${mkt.lastMoveAt ? ` ｜ 最後紀錄：${esc(mkt.lastMoveAt)}` : ""}</div>
       </div>
       <div class="card">
         <div class="card-hd"><span>即時技術統計</span></div>
@@ -1392,13 +1431,13 @@
   function renderTabAnalysis(g, ana) {
     const li = ana.lineInfo, isManualLocked = Boolean(state.localBacktest[g.id]?.manualLock);
     const ruleTxt = li.activeSpreadParsed.valid ? creditRuleHint(li.activeFavSide === "home" ? g.home.zh : g.away.zh, li.activeFavSide === "home" ? g.away.zh : g.home.zh, li.activeSpreadParsed, false) : "";
-    const baseTag = li.activeSource === "manual" ? "以信用版盤計算" : (ana.evalIsNoVig ? "以DK去水等效線計算" : "以國際盤計算");
+    const baseTag = li.activeSource === "manual" ? "以手動信用盤計算" : `以 ${shortProvider(li.market.provider)} 信用換算盤計算`;
     return `
       <div class="pick-hero ${ana.rating}">
-        <div class="ph-top"><div class="ph-rating">${esc(ana.ratingZh)} <span class="badge b-purple" style="vertical-align:middle;">v2校準</span></div><span class="badge ${li.activeSource === "manual" ? "b-amber" : "b-blue"}">${baseTag}</span></div>
+        <div class="ph-top"><div class="ph-rating">${esc(ana.ratingZh)} <span class="badge b-purple" style="vertical-align:middle;">v2校準</span></div><span class="badge ${li.activeSource === "manual" ? "b-amber" : "b-blue"}">${esc(baseTag)}</span></div>
         <div class="ph-dir">建議方向：${esc(ana.pickText)}</div>
         <div class="ph-meta">
-          推薦方向水位：<b>${fmtHk(ana.pickSpreadHk)}${ana.pickSpreadHkDefaulted ? "（預設）" : ""}</b>${li.noVigSpread.valid && li.activeSource === "market" ? ` ｜ 去水等效：<b>${esc(renderNoVigText(g, li.noVigSpread))}</b>` : ""}<br>
+          信用版水位：<b>${fmtHk(ana.pickSpreadHk)}</b>${ana.pickSpreadHkRaw !== null && li.activeSource === "market" ? `（原盤 ${fmtHk(ana.pickSpreadHkRaw)}）` : ""}<br>
           模型預估主隊分差：<b>${ana.modelMargin >= 0 ? "+" : ""}${ana.modelMargin.toFixed(1)}</b> 分
           ${ana.edge !== null ? ` ｜ 相對空間：<b>${ana.edge >= 0 ? "+" : ""}${ana.edge.toFixed(1)}</b> 分` : ""}
           <br>${esc(ana.summaryText)}
@@ -1413,11 +1452,11 @@
           <thead><tr><th>因子</th><th>數據對照</th><th style="text-align:right;">主隊影響</th></tr></thead>
           <tbody>${ana.factors.map(f => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(f.label)}</td><td>${esc(f.valText)}<div style="font-size:11px;color:var(--muted);">${esc(f.note)}</div></td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${f.impact.toFixed(2)}` : f.impact.toFixed(2))}</td></tr>`).join("")}</tbody>
         </table>
-        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。v2 門檻：可碰 ≥ 3.0 分（信用版有價差 ≥ 2.3 分）、觀望 1.5～3.0 分、不可碰 &lt; 1.5 分；遇推薦側 B2B、水位 ≤ 0.85、反向變盤 ≥ 1.5 分、≥ 2 名 GTD 或深盤 ≥ 12.5 分皆強制降為觀望。</div>
+        <div class="muted-note">※ 正值代表有利主隊（${esc(g.home.zh)}），負值有利客隊（${esc(g.away.zh)}）。v2 門檻：可碰 ≥ 3.0 分（信用版有價差 ≥ 2.3 分）、觀望 1.5～3.0 分、不可碰 &lt; 1.5 分；遇推薦側 B2B、原盤低水 ≤ 0.85、反向變盤 ≥ 1.5 分、歐美分歧 ≥ 0.5 分、≥ 2 名 GTD 或深盤 ≥ 12.5 分皆強制降為觀望。</div>
       </div>
       <div class="card">
         <div class="card-hd"><span>大小分輔助參考</span></div>
-        <div style="font-size:13px;">目前盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（大 ${fmtHk(li.overHk)} / 小 ${fmtHk(li.underHk)}）${li.noVigTotal.valid && li.activeTotalSource === "market" ? `<br>去水等效：<b>${esc(li.noVigTotal.fairDisplay)}</b>（抽水約 ${li.noVigTotal.vigPct.toFixed(1)}%）` : ""}<br>模型預估總分：<b>${ana.totalPred !== null ? ana.totalPred.toFixed(1) : "--"}</b> 分<br>方向參考：<b>${esc(ana.totalHint)}</b></div>
+        <div style="font-size:13px;">信用版盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（大 ${fmtHk(li.overHk)} / 小 ${fmtHk(li.underHk)}）<br>模型預估總分：<b>${ana.totalPred !== null ? ana.totalPred.toFixed(1) : "--"}</b> 分<br>方向參考：<b>${esc(ana.totalHint)}</b></div>
       </div>`;
   }
 
@@ -1580,15 +1619,15 @@
   function openManualModal(gameId) {
     const g = findGameById(gameId); if (!g) return;
     const saved = state.manualLines[gameId] || {}, li = mergeGameOdds(g), mkt = li.market, nv = li.noVigSpread;
-    let favSide = saved.favSide || (mkt.homeSpread !== null && mkt.homeSpread > 0 ? "away" : (mkt.homeSpread === 0 ? "pk" : "home"));
+    let favSide = saved.favSide || (nv.valid ? nv.fairFavSide : (mkt.homeSpread !== null && mkt.homeSpread > 0 ? "away" : (mkt.homeSpread === 0 ? "pk" : "home")));
     const initSp = saved.spreadStr || (nv.valid ? nv.fairDisplay : (mkt.homeSpread !== null ? formatMagToCredit(Math.abs(mkt.homeSpread)) : ""));
-    const initTot = saved.totalStr || (mkt.total !== null ? formatTotalToCredit(mkt.total) : "");
+    const initTot = saved.totalStr || (li.noVigTotal.valid ? li.noVigTotal.fairDisplay : (mkt.total !== null ? formatTotalToCredit(mkt.total) : ""));
     const root = document.getElementById("modalRoot");
     root.innerHTML = `
       <div class="overlay" id="mOverlay">
         <div class="sheet" onclick="event.stopPropagation()">
           <div class="sheet-hd"><span>信用版盤口（${esc(g.home.zh)} 主 vs ${esc(g.away.zh)} 客）</span><button class="mini-btn" style="color:#111;" id="mClose">關閉</button></div>
-          ${nv.valid ? `<div class="bt-status-line" style="margin-top:0;margin-bottom:6px;">國際盤去水等效參考：<b>${esc(renderNoVigText(g, nv))}</b>（抽水約 ${nv.vigPct.toFixed(1)}%）</div>` : ""}
+          ${nv.valid ? `<div class="bt-status-line" style="margin-top:0;margin-bottom:6px;">${esc(shortProvider(mkt.provider))} 去水換算參考：<b>${esc(renderNoVigText(g, nv))}</b>（抽水約 ${nv.vigPct.toFixed(1)}%）</div>` : ""}
           <label class="form-lbl">讓分方</label>
           <div class="seg" id="segFav"><button data-v="home" class="${favSide==="home"?"active":""}">主讓 ${esc(g.home.zh)}</button><button data-v="away" class="${favSide==="away"?"active":""}">客讓 ${esc(g.away.zh)}</button><button data-v="pk" class="${favSide==="pk"?"active":""}">平手盤</button></div>
           <div class="form-grid">
@@ -1636,13 +1675,13 @@
     document.getElementById("inpTot").oninput = updatePreview; updatePreview();
     const close = () => { root.innerHTML = ""; };
     document.getElementById("mOverlay").onclick = close; document.getElementById("mClose").onclick = close;
-    document.getElementById("mReset").onclick = () => { delete state.manualLines[gameId]; writeJson(STORAGE.manual, state.manualLines); close(); render(); toast("已恢復國際盤基準"); };
+    document.getElementById("mReset").onclick = () => { delete state.manualLines[gameId]; writeJson(STORAGE.manual, state.manualLines); close(); render(); toast("已恢復自動信用換算盤"); };
     document.getElementById("mSave").onclick = () => {
       const spRaw = favSide === "pk" ? "平手" : document.getElementById("inpSp").value.trim(), totRaw = document.getElementById("inpTot").value.trim();
       const spP = spRaw ? parseCreditLine(spRaw, false) : { valid: true, eff: null }, totP = totRaw ? parseCreditLine(totRaw, true) : { valid: true };
       if (spRaw && !spP.valid) { toast("讓分盤口格式不正確"); return; } if (totRaw && !totP.valid) { toast("大小盤口格式不正確"); return; }
-      state.manualLines[gameId] = { favSide: (spRaw && spP.eff === 0) ? "pk" : favSide, spreadStr: spRaw ? spP.display : "", spreadHk: parseNum(document.getElementById("inpSpHk").value) ?? 0.95, totalStr: totRaw ? totP.display : "", totalHk: parseNum(document.getElementById("inpTotHk").value) ?? 0.94, updatedAt: getTzParts(new Date(), TW_TZ).mmdd + " " + getTzParts(new Date(), TW_TZ).hm };
-      writeJson(STORAGE.manual, state.manualLines); close(); render(); toast("已套用信用版盤口");
+      state.manualLines[gameId] = { favSide: (spRaw && spP.eff === 0) ? "pk" : favSide, spreadStr: spRaw ? spP.display : "", spreadHk: parseNum(document.getElementById("inpSpHk").value) ?? CREDIT_SPREAD_HK, totalStr: totRaw ? totP.display : "", totalHk: parseNum(document.getElementById("inpTotHk").value) ?? CREDIT_TOTAL_HK, updatedAt: getTzParts(new Date(), TW_TZ).mmdd + " " + getTzParts(new Date(), TW_TZ).hm };
+      writeJson(STORAGE.manual, state.manualLines); close(); render(); toast("已套用手動信用盤口");
     };
   }
 
