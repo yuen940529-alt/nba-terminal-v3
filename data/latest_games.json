@@ -1,6 +1,245 @@
 {
-  "updated_at_tw": "2026-12-20 02:19:17",
-  "api_credits_remaining": 18621,
+  "model_version": "v4_lean_quant",
+  "updated_at_tw": "2026-12-20 02:47:25",
+  "api_credits_remaining": 18618,
+  "health": {
+    "status": "ok",
+    "model_version": "v4_lean_quant",
+    "espn_ok": 2,
+    "espn_err": 0,
+    "odds_ok": true,
+    "odds_status": "fetched",
+    "last_odds_ok_tw": "2026-12-20 02:47:25",
+    "api_credits_remaining": 18618,
+    "pin_available_cnt": 4,
+    "srs_teams_cnt": 30
+  },
+  "bucket_summary": {
+    "overall": {
+      "n": 15,
+      "w": 9,
+      "l": 6,
+      "p": 0,
+      "winRate": 0.6,
+      "profitCredit": 2.43,
+      "roiCredit": 0.162,
+      "profitReal": 2.43,
+      "roiReal": 0.162,
+      "avgClvFirst": null
+    },
+    "byRating": {
+      "playable": {
+        "n": 1,
+        "w": 1,
+        "l": 0,
+        "p": 0,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
+        "avgClvFirst": null
+      },
+      "wait": {
+        "n": 9,
+        "w": 6,
+        "l": 3,
+        "p": 0,
+        "winRate": 0.6667,
+        "profitCredit": 2.58,
+        "roiCredit": 0.2867,
+        "profitReal": 2.58,
+        "roiReal": 0.2867,
+        "avgClvFirst": null
+      },
+      "avoid": {
+        "n": 5,
+        "w": 2,
+        "l": 3,
+        "p": 0,
+        "winRate": 0.4,
+        "profitCredit": -1.1,
+        "roiCredit": -0.22,
+        "profitReal": -1.1,
+        "roiReal": -0.22,
+        "avgClvFirst": null
+      }
+    },
+    "byEdgeBucket": {
+      "<1.5": {
+        "n": 5,
+        "w": 2,
+        "l": 3,
+        "p": 0,
+        "winRate": 0.4,
+        "profitCredit": -1.1,
+        "roiCredit": -0.22,
+        "profitReal": -1.1,
+        "roiReal": -0.22,
+        "avgClvFirst": null
+      },
+      "1.5-2.2": {
+        "n": 4,
+        "w": 2,
+        "l": 2,
+        "p": 0,
+        "winRate": 0.5,
+        "profitCredit": -0.1,
+        "roiCredit": -0.025,
+        "profitReal": -0.1,
+        "roiReal": -0.025,
+        "avgClvFirst": null
+      },
+      "2.2-3.5": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      },
+      "3.5-4.8": {
+        "n": 1,
+        "w": 1,
+        "l": 0,
+        "p": 0,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
+        "avgClvFirst": null
+      },
+      ">4.8": {
+        "n": 5,
+        "w": 4,
+        "l": 1,
+        "p": 0,
+        "winRate": 0.8,
+        "profitCredit": 2.68,
+        "roiCredit": 0.536,
+        "profitReal": 2.68,
+        "roiReal": 0.536,
+        "avgClvFirst": null
+      }
+    },
+    "bySpreadBucket": {
+      "normal": {
+        "n": 8,
+        "w": 4,
+        "l": 4,
+        "p": 0,
+        "winRate": 0.5,
+        "profitCredit": -0.26,
+        "roiCredit": -0.0325,
+        "profitReal": -0.26,
+        "roiReal": -0.0325,
+        "avgClvFirst": null
+      },
+      "mid_deep": {
+        "n": 5,
+        "w": 4,
+        "l": 1,
+        "p": 0,
+        "winRate": 0.8,
+        "profitCredit": 2.74,
+        "roiCredit": 0.548,
+        "profitReal": 2.74,
+        "roiReal": 0.548,
+        "avgClvFirst": null
+      },
+      "deep_fav": {
+        "n": 2,
+        "w": 1,
+        "l": 1,
+        "p": 0,
+        "winRate": 0.5,
+        "profitCredit": -0.05,
+        "roiCredit": -0.025,
+        "profitReal": -0.05,
+        "roiReal": -0.025,
+        "avgClvFirst": null
+      },
+      "deep_dog": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      }
+    },
+    "shadowCompare": {
+      "rawMargin": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      },
+      "srsMargin": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      },
+      "srs3ptMargin": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      },
+      "withFatigueMargin": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      },
+      "withAtsMargin": {
+        "n": 0,
+        "w": 0,
+        "l": 0,
+        "p": 0,
+        "winRate": null,
+        "profitCredit": 0.0,
+        "roiCredit": null,
+        "profitReal": 0.0,
+        "roiReal": null,
+        "avgClvFirst": null
+      }
+    }
+  },
   "games": [
     {
       "id": "401910145",
@@ -13,20 +252,61 @@
       "home_score": 0,
       "away_score": 0,
       "odds_provider": "Pinnacle",
-      "home_spread": 5.0,
+      "has_pinnacle": true,
+      "home_spread": 4.0,
       "open_home_spread": 4.5,
-      "total": 211.5,
-      "home_spread_odds": 0.93,
-      "away_spread_odds": 0.95,
-      "us_avg_spread": 5.17,
-      "sharp_diff": -0.17,
-      "ml_home_prob": 0.3672,
-      "ml_implied_spread": 3.68,
-      "auto_verdict": "因為 黃蜂:Kon Knueppel(Out)、拓荒者:Yang Hansen(Out) 最新缺陣，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "拓荒者 讓分（5+25）",
-      "auto_tolerance": "標準容錯",
-      "updated_at_tw": "2026-12-20 02:19:17"
+      "total": 212.5,
+      "home_spread_odds": 0.91,
+      "away_spread_odds": 1.0,
+      "us_avg_spread": 3.83,
+      "sharp_diff": 0.17,
+      "ml_home_prob": 0.4077,
+      "ml_implied_spread": 2.52,
+      "pin_age_min": 0.6,
+      "auto_verdict": "因為 黃蜂:Kon Knueppel(Out)、拓荒者:Yang Hansen(Out) 新列缺陣、三分回歸修正(-2.2)，但觸發「主力GTD(1)」 → 偏向 拓荒者 讓分（4+75），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "拓荒者 讓分（4+75）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "主力GTD(1)"
+      ],
+      "tags": [
+        "B2B",
+        "主力GTD"
+      ],
+      "fatigue_flags": [
+        "黃蜂4天3戰",
+        "黃蜂6天4戰"
+      ],
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": 3.668,
+          "spreadRaw": 4.0,
+          "spreadStr": "4+75",
+          "homeHk": 0.91,
+          "awayHk": 1.0,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": 3.668,
+          "spreadRaw": 4.0,
+          "spreadStr": "4+75",
+          "homeHk": 0.91,
+          "awayHk": 1.0,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "updated_at_tw": "2026-12-20 02:47:25"
     },
     {
       "id": "401910146",
@@ -39,20 +319,62 @@
       "home_score": 0,
       "away_score": 0,
       "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": -4.5,
       "open_home_spread": -4.5,
-      "total": 215.0,
-      "home_spread_odds": 0.94,
-      "away_spread_odds": 0.96,
+      "total": 216.0,
+      "home_spread_odds": 0.97,
+      "away_spread_odds": 0.93,
       "us_avg_spread": -4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6191,
-      "ml_implied_spread": -3.28,
-      "auto_verdict": "因為 老鷹:Aaron Wiggins(Out)、老鷹:Mouhamed Gueye(Out) 最新缺陣，但觸發「推薦側B2B」收緊容錯 → 偏向 魔術 受讓（+5+75），建議先觀望或等臨場確認。",
+      "ml_home_prob": 0.6134,
+      "ml_implied_spread": -3.12,
+      "pin_age_min": 0.7,
+      "auto_verdict": "因為 老鷹:Aaron Wiggins(Out)、老鷹:Mouhamed Gueye(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「主力GTD(1)」 → 偏向 老鷹 讓分（4-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "魔術 受讓（+5+75）",
-      "auto_tolerance": "收緊容錯（須≥3.0分且無風險）",
-      "updated_at_tw": "2026-12-20 02:19:17"
+      "auto_pick_text": "老鷹 讓分（4-75）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "主力GTD(1)"
+      ],
+      "tags": [
+        "B2B",
+        "主力GTD"
+      ],
+      "fatigue_flags": [
+        "魔術4天3戰",
+        "魔術6天4戰",
+        "老鷹跨時區"
+      ],
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -4.352,
+          "spreadRaw": -4.5,
+          "spreadStr": "4-75",
+          "homeHk": 0.97,
+          "awayHk": 0.93,
+          "vigPct": 2.6,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -4.352,
+          "spreadRaw": -4.5,
+          "spreadStr": "4-75",
+          "homeHk": 0.97,
+          "awayHk": 0.93,
+          "vigPct": 2.6,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "updated_at_tw": "2026-12-20 02:47:25"
     },
     {
       "id": "401910147",
@@ -65,6 +387,7 @@
       "home_score": 0,
       "away_score": 0,
       "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": -6.5,
       "open_home_spread": -6.5,
       "total": 228.0,
@@ -74,11 +397,53 @@
       "sharp_diff": -0.33,
       "ml_home_prob": 0.6618,
       "ml_implied_spread": -4.54,
-      "auto_verdict": "因為 以去水等效 6-25 校準後，但觸發「獨贏背離2.0」收緊容錯 → 偏向 獨行俠 讓分（6-25），建議先觀望或等臨場確認。",
+      "pin_age_min": 0.7,
+      "auto_verdict": "因為 對照去水等效 6-25，但觸發「獨贏背離2.0、推薦側4天3戰」 → 偏向 獨行俠 讓分（6-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "獨行俠 讓分（6-25）",
-      "auto_tolerance": "收緊容錯（須≥3.0分且無風險）",
-      "updated_at_tw": "2026-12-20 02:19:17"
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "獨贏背離2.0",
+        "推薦側4天3戰"
+      ],
+      "tags": [
+        "B2B"
+      ],
+      "fatigue_flags": [
+        "獨行俠4天3戰",
+        "公牛4天3戰",
+        "獨行俠6天4戰",
+        "公牛6天4戰"
+      ],
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -6.168,
+          "spreadRaw": -6.5,
+          "spreadStr": "6-25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -6.168,
+          "spreadRaw": -6.5,
+          "spreadStr": "6-25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "updated_at_tw": "2026-12-20 02:47:25"
     },
     {
       "id": "401910148",
@@ -91,20 +456,66 @@
       "home_score": 0,
       "away_score": 0,
       "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": -5.0,
       "open_home_spread": -2.5,
       "total": 233.5,
       "home_spread_odds": 0.87,
-      "away_spread_odds": 1.04,
+      "away_spread_odds": 1.05,
       "us_avg_spread": -5.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.6599,
-      "ml_implied_spread": -4.48,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分、較初盤累計移動 2.5 分，但觸發「推薦側B2B、反向變盤2.5」收緊容錯 → 偏向 湖人 受讓（+6+75），建議先觀望或等臨場確認。",
+      "ml_home_prob": 0.6535,
+      "ml_implied_spread": -4.29,
+      "pin_age_min": 0.7,
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「推薦側B2B、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+6+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 受讓（+6+75）",
-      "auto_tolerance": "收緊容錯（須≥3.0分且無風險）",
-      "updated_at_tw": "2026-12-20 02:19:17"
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "推薦側B2B",
+        "推薦側4天3戰",
+        "推薦側連客3",
+        "異常偏差(先查新聞)"
+      ],
+      "tags": [
+        "B2B",
+        "美盤較甜",
+        "異常偏差"
+      ],
+      "fatigue_flags": [
+        "湖人4天3戰",
+        "湖人6天4戰",
+        "湖人連客第3戰"
+      ],
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -5.662,
+          "spreadRaw": -5.0,
+          "spreadStr": "6+75",
+          "homeHk": 0.87,
+          "awayHk": 1.05,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1797706045.7,
+          "tsTw": "12/20 02:47",
+          "effHome": -5.662,
+          "spreadRaw": -5.0,
+          "spreadStr": "6+75",
+          "homeHk": 0.87,
+          "awayHk": 1.05,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "updated_at_tw": "2026-12-20 02:47:25"
     }
   ]
 }
