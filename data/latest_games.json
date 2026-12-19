@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 04:17:04",
-  "api_credits_remaining": 18612,
+  "updated_at_tw": "2026-12-20 05:17:42",
+  "api_credits_remaining": 18609,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-20 04:17:04",
-    "api_credits_remaining": 18612,
+    "last_odds_ok_tw": "2026-12-20 05:17:42",
+    "api_credits_remaining": 18609,
     "pin_available_cnt": 4,
     "srs_teams_cnt": 30
   },
@@ -253,19 +253,19 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": 3.5,
+      "home_spread": 4.0,
       "open_home_spread": 4.5,
-      "total": 212.5,
+      "total": 213.5,
       "home_spread_odds": 0.98,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": 3.83,
-      "sharp_diff": -0.33,
-      "ml_home_prob": 0.4067,
-      "ml_implied_spread": 2.55,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「主力GTD(1)」 → 偏向 拓荒者 讓分（4+75），建議先觀望或查臨場新聞。",
+      "away_spread_odds": 0.92,
+      "us_avg_spread": 4.17,
+      "sharp_diff": -0.17,
+      "ml_home_prob": 0.3916,
+      "ml_implied_spread": 2.98,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「主力GTD(1)」 → 偏向 拓荒者 讓分（4-50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "拓荒者 讓分（4+75）",
+      "auto_pick_text": "拓荒者 讓分（4-50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)"
@@ -294,19 +294,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797711424.3,
-          "tsTw": "12/20 04:17",
-          "effHome": 3.684,
-          "spreadRaw": 3.5,
-          "spreadStr": "4+75",
+          "ts": 1797715062.3,
+          "tsTw": "12/20 05:17",
+          "effHome": 4.222,
+          "spreadRaw": 4.0,
+          "spreadStr": "4-50",
           "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "awayHk": 0.92,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 04:17:04"
+      "updated_at_tw": "2026-12-20 05:17:42"
     },
     {
       "id": "401910146",
@@ -329,7 +329,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.6039,
       "ml_implied_spread": -2.85,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.1,
       "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.6、主力GTD(1)」 → 偏向 老鷹 讓分（4平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "老鷹 讓分（4平）",
@@ -363,8 +363,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797711424.3,
-          "tsTw": "12/20 04:17",
+          "ts": 1797715062.3,
+          "tsTw": "12/20 05:17",
           "effHome": -4.021,
           "spreadRaw": -4.5,
           "spreadStr": "4平",
@@ -375,7 +375,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 04:17:04"
+      "updated_at_tw": "2026-12-20 05:17:42"
     },
     {
       "id": "401910147",
@@ -393,15 +393,15 @@
       "open_home_spread": -6.5,
       "total": 226.5,
       "home_spread_odds": 0.9,
-      "away_spread_odds": 0.98,
+      "away_spread_odds": 0.99,
       "us_avg_spread": -6.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6796,
-      "ml_implied_spread": -5.08,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.6819,
+      "ml_implied_spread": -5.15,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(+2.2)，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "獨行俠 讓分（7+50）",
+      "auto_pick_text": "獨行俠 讓分（7+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(2)",
@@ -433,19 +433,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797711424.3,
-          "tsTw": "12/20 04:17",
-          "effHome": -6.797,
+          "ts": 1797715062.3,
+          "tsTw": "12/20 05:17",
+          "effHome": -6.833,
           "spreadRaw": -6.5,
-          "spreadStr": "7+50",
+          "spreadStr": "7+25",
           "homeHk": 0.9,
-          "awayHk": 0.98,
-          "vigPct": 3.1,
+          "awayHk": 0.99,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 04:17:04"
+      "updated_at_tw": "2026-12-20 05:17:42"
     },
     {
       "id": "401910148",
@@ -468,8 +468,8 @@
       "sharp_diff": 0.17,
       "ml_home_prob": 0.6968,
       "ml_implied_spread": -5.62,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 金塊:Trevon Brazile(Out)、湖人:Luka Doncic(Out) 新列缺陣、三分回歸修正(+1.0)、較首見基準移動 1.2 分，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(+1.0)、較首見基準移動 1.2 分，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 受讓（+7+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -506,8 +506,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797711424.3,
-          "tsTw": "12/20 04:17",
+          "ts": 1797715062.3,
+          "tsTw": "12/20 05:17",
           "effHome": -6.852,
           "spreadRaw": -7.0,
           "spreadStr": "7+25",
@@ -518,7 +518,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 04:17:04"
+      "updated_at_tw": "2026-12-20 05:17:42"
     }
   ]
 }
