@@ -62,6 +62,7 @@ NAME_ALIAS = {
 STATE_PATH = os.getenv("DAEMON_STATE_PATH", "/tmp/nba_monitor_state.json")
 LOCAL_GAMES_PATH = os.getenv("LOCAL_GAMES_PATH", "data/latest_games.json")
 LOCAL_BACKTEST_PATH = os.getenv("LOCAL_BACKTEST_PATH", "data/backtest_log.json")
+RUN_MODE = os.getenv("RUN_MODE", "once").strip().lower()
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 ODDS_API_KEY = os.getenv("ODDS_API_KEY", "").strip()
@@ -88,6 +89,20 @@ def parse_num(v):
         return n if math.isfinite(n) else None
     except ValueError:
         return None
+
+
+def parse_minutes(m_txt):
+    s = str(m_txt or "").strip()
+    if not s or s.upper() in ("DNP", "0", "0:00", "--"):
+        return 0.0
+    if ":" in s:
+        parts = s.split(":")
+        try:
+            return float(parts[0]) + float(parts[1]) / 60.0
+        except ValueError:
+            return 0.0
+    val = parse_num(s)
+    return float(val) if val is not None else 0.0
 
 
 def american_to_hk(odds):
@@ -194,6 +209,7 @@ def load_state():
                     data.setdefault("last_odds_fetch", 0.0)
                     data.setdefault("odds_cache", {})
                     data.setdefault("last_gh_push", 0.0)
+                    data.setdefault("last_bt_push", 0.0)
                     data.setdefault("api_credits_remaining", None)
                     return data
         except Exception:
@@ -204,6 +220,7 @@ def load_state():
         "last_odds_fetch": 0.0,
         "odds_cache": {},
         "last_gh_push": 0.0,
+        "last_bt_push": 0.0,
         "api_credits_remaining": None,
     }
 
@@ -234,7 +251,90 @@ def load_backtest_log():
     return records_map
 
 
-def save_backtest_log(records_map, now_tw):
+def build_team_ats_stats(bt_map):
+    """從已結算的 backtest_log 建立各隊近期 ATS 淨勝盤分與深盤(>=7.5)履約統計"""
+    team_games = {}
+    settled = [
+        r for r in bt_map.values()
+        if r.get("settled")
+        and r.get("homeScore") is not None
+        and r.get("awayScore") is not None
+        and parse_num(r.get("spreadEffHome")) is not None
+    ]
+    settled.sort(key=lambda x: x.get("dateMs") or 0)
+
+    for r in settled:
+        h_zh = str(r.get("homeZh") or "").strip()
+        a_zh = str(r.get("awayZh") or "").strip()
+        eff_home = float(parse_num(r.get("spreadEffHome")))
+        actual_margin = float(r["homeScore"]) - float(r["awayScore"])
+        ats_home = actual_margin + eff_home  # > 0 代表主隊過盤
+        ats_away = -ats_home                 # > 0 代表客隊過盤
+        is_deep = abs(eff_home) >= 7.5
+
+        if h_zh:
+            team_games.setdefault(h_zh, []).append({
+                "ats_margin": ats_home,
+                "covered": ats_home > 0.05,
+                "push": abs(ats_home) <= 0.05,
+                "is_deep": is_deep,
+                "is_fav": eff_home < -0.05,
+            })
+        if a_zh:
+            team_games.setdefault(a_zh, []).append({
+                "ats_margin": ats_away,
+                "covered": ats_away > 0.05,
+                "push": abs(ats_away) <= 0.05,
+                "is_deep": is_deep,
+                "is_fav": eff_home > 0.05,
+            })
+
+    stats = {}
+    for team, arr in team_games.items():
+        recent = arr[-10:]
+        n = len(recent)
+        valid = [x for x in recent if not x["push"]]
+        avg_ats_margin = sum(x["ats_margin"] for x in recent) / n if n else 0.0
+        ats_rate = (sum(1 for x in valid if x["covered"]) / len(valid)) if valid else 0.5
+
+        deep_fav = [x for x in arr[-15:] if x["is_deep"] and x["is_fav"] and not x["push"]]
+        deep_dog = [x for x in arr[-15:] if x["is_deep"] and not x["is_fav"] and not x["push"]]
+        stats[team] = {
+            "n": n,
+            "avg_ats_margin": round(avg_ats_margin, 2),
+            "ats_rate": round(ats_rate, 3),
+            "deep_fav_n": len(deep_fav),
+            "deep_fav_rate": round(sum(1 for x in deep_fav if x["covered"]) / len(deep_fav), 3) if deep_fav else None,
+            "deep_dog_n": len(deep_dog),
+            "deep_dog_rate": round(sum(1 for x in deep_dog if x["covered"]) / len(deep_dog), 3) if deep_dog else None,
+        }
+    return stats
+
+
+def push_json_to_github(repo_path, payload, commit_msg):
+    if not GH_TOKEN or not GH_REPO:
+        return False
+    api_url = f"https://api.github.com/repos/{GH_REPO}/contents/{repo_path}"
+    headers = {"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"}
+    try:
+        sha = None
+        get_r = requests.get(f"{api_url}?ref={GH_BRANCH}", headers=headers, timeout=12)
+        if get_r.ok:
+            sha = get_r.json().get("sha")
+        content_b64 = base64.b64encode(
+            json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+        ).decode("ascii")
+        body = {"message": commit_msg, "content": content_b64, "branch": GH_BRANCH}
+        if sha:
+            body["sha"] = sha
+        put_r = requests.put(api_url, headers=headers, json=body, timeout=15)
+        return put_r.ok
+    except Exception as exc:
+        print(f"[GitHub 同步錯誤 {repo_path}] {exc}")
+        return False
+
+
+def save_backtest_log(records_map, now_tw, st, now_ts, force_push=False):
     records = sorted(records_map.values(), key=lambda x: x.get("dateMs") or 0, reverse=True)[:300]
     payload = {
         "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
@@ -250,6 +350,10 @@ def save_backtest_log(records_map, now_tw):
     except Exception as exc:
         print(f"[寫入回測檔錯誤] {exc}")
 
+    if force_push or (now_ts - st.get("last_bt_push", 0.0) >= 600):
+        if push_json_to_github("data/backtest_log.json", payload, "chore: auto sync NBA backtest log"):
+            st["last_bt_push"] = now_ts
+
 
 def sync_games_to_repo(payload, st, now_ts, force=False):
     try:
@@ -261,27 +365,10 @@ def sync_games_to_repo(payload, st, now_ts, force=False):
     except Exception as exc:
         print(f"[本機寫檔錯誤] {exc}")
 
-    if not GH_TOKEN or not GH_REPO:
-        return
     if not force and (now_ts - st.get("last_gh_push", 0.0) < 180):
         return
-
-    api_url = f"https://api.github.com/repos/{GH_REPO}/contents/data/latest_games.json"
-    headers = {"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"}
-    try:
-        sha = None
-        get_r = requests.get(f"{api_url}?ref={GH_BRANCH}", headers=headers, timeout=12)
-        if get_r.ok:
-            sha = get_r.json().get("sha")
-        content_b64 = base64.b64encode(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii")
-        body = {"message": "chore: auto sync NBA A+B verdict", "content": content_b64, "branch": GH_BRANCH}
-        if sha:
-            body["sha"] = sha
-        put_r = requests.put(api_url, headers=headers, json=body, timeout=15)
-        if put_r.ok:
-            st["last_gh_push"] = now_ts
-    except Exception as exc:
-        print(f"[GitHub 同步錯誤] {exc}")
+    if push_json_to_github("data/latest_games.json", payload, "chore: auto sync NBA A+B verdict"):
+        st["last_gh_push"] = now_ts
 
 
 def fetch_json(url, timeout=12):
@@ -592,6 +679,7 @@ def settle_pending_backtest(bt_map, current_games, now_tw):
 
     if settled_cnt:
         print(f"[雲端回測結算] 本次自動結算 {settled_cnt} 場完賽紀錄。")
+    return settled_cnt
 
 
 def maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame):
@@ -724,31 +812,40 @@ def fetch_recent_active_players(recent_games, team_id, summary_cache):
             labels = [str(x).upper() for x in (grp.get("labels") or [])]
             min_i = labels.index("MIN") if "MIN" in labels else -1
             pts_i = labels.index("PTS") if "PTS" in labels else -1
+            pm_i = labels.index("+/-") if "+/-" in labels else -1
             for ath in grp.get("athletes") or []:
                 ath_obj = ath.get("athlete") or {}
                 aid = str(ath_obj.get("id") or "").strip()
                 name = ath_obj.get("displayName", "")
                 key = _norm_name(name)
                 stats = ath.get("stats") or []
-                mins_txt = str(stats[min_i] if min_i >= 0 and min_i < len(stats) else "0")
-                pts_val = parse_num(stats[pts_i] if pts_i >= 0 and pts_i < len(stats) else 0) or 0
-                played = mins_txt not in ("", "0", "0:00", "DNP")
+                mins_val = parse_minutes(stats[min_i] if 0 <= min_i < len(stats) else "0")
+                pts_val = parse_num(stats[pts_i] if 0 <= pts_i < len(stats) else 0) or 0.0
+                pm_val = parse_num(stats[pm_i] if 0 <= pm_i < len(stats) else 0) or 0.0
+                played = mins_val > 0.5
                 is_starter = bool(ath.get("starter"))
                 if played:
                     for k in ({key} | ({f"id:{aid}"} if aid else set())):
                         if not k:
                             continue
-                        cur = active.get(k, {"games": 0, "starter_games": 0, "pts_sum": 0.0, "starter": False})
+                        cur = active.get(k, {
+                            "games": 0, "starter_games": 0,
+                            "pts_sum": 0.0, "min_sum": 0.0, "pm_sum": 0.0,
+                            "starter": False,
+                        })
                         cur["games"] += 1
                         if is_starter:
                             cur["starter_games"] += 1
                         cur["pts_sum"] += pts_val
+                        cur["min_sum"] += mins_val
+                        cur["pm_sum"] += pm_val
                         cur["starter"] = cur["starter"] or is_starter
                         active[k] = cur
     return active
 
 
 def compute_injury_weight(side_inj_out, recent_active_map):
+    """實時動態球員權重：結合上場時間(MIN)、得分(PTS)、正負值(+/-)與明星底盤"""
     total = 0.0
     notes = []
     for entry in side_inj_out:
@@ -763,20 +860,21 @@ def compute_injury_weight(side_inj_out, recent_active_map):
         act = (recent_active_map.get(f"id:{aid}") if aid else None) or recent_active_map.get(key)
         if act and act["games"] >= 2:
             avg_pts = act["pts_sum"] / act["games"]
+            avg_min = act["min_sum"] / act["games"]
+            avg_pm = act["pm_sum"] / act["games"]
             starter_ratio = act["starter_games"] / act["games"]
-            is_core_starter = starter_ratio >= 0.67 or (act["starter"] and avg_pts >= 15)
-            if is_core_starter and avg_pts >= 18:
-                dyn_w = max(base_w, 2.4)
-            elif is_core_starter:
-                dyn_w = max(base_w, 1.55)
-            elif avg_pts >= 14:
-                dyn_w = max(base_w, 0.95)
-            else:
-                dyn_w = max(base_w, 0.55)
+            is_core_starter = starter_ratio >= 0.67 or (act["starter"] and avg_min >= 26)
+
+            # 動態表現評分：依近期上場時間、得分與正負值實時計算
+            perf_w = (avg_min / 34.0) * 1.15 + (avg_pts / 24.0) * 1.35 + clamp(avg_pm / 12.0, -0.35, 0.45)
+            if is_core_starter:
+                perf_w = max(perf_w, 1.35)
+            dyn_w = clamp(max(base_w * 0.85, perf_w), 0.35, 3.8)
             total += dyn_w
             role_tag = "先發" if is_core_starter else "輪替"
-            notes.append(f"{name}({role_tag}-{dyn_w:.1f})")
+            notes.append(f"{name}({role_tag}-{dyn_w:.1f}|近{avg_min:.0f}分/{avg_pts:.0f}pts)")
         else:
+            # 長期缺陣（近 3 場皆未上）：市場已大致消化，只留低權重
             low_w = min(0.25, base_w * 0.15)
             total += low_w
     return round(clamp(total, 0.0, 5.5), 2), notes
@@ -829,7 +927,7 @@ def _clean_inj_display(entry):
     return re.sub(r"#\d+", "", entry)
 
 
-def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff):
+def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff, ats_note=""):
     causes = []
     prev_out = set((prev or {}).get("inj_out_flat") or [])
     curr_out_flat = [f"{g['home']['zh']}:{_clean_inj_display(x)}" for x in inj_out["home"]] + [f"{g['away']['zh']}:{_clean_inj_display(x)}" for x in inj_out["away"]]
@@ -843,6 +941,9 @@ def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, r
     if sharp_diff is not None and abs(sharp_diff) >= 0.5:
         dir_txt = "偏主" if sharp_diff < 0 else "偏客"
         causes.append(f"Pinnacle 較美盤{dir_txt} {abs(sharp_diff):.1f} 分")
+
+    if ats_note:
+        causes.append(ats_note)
 
     prev_sp = (prev or {}).get("spread")
     if prev_sp is not None and spread is not None and abs(spread - prev_sp) >= 0.25:
@@ -867,7 +968,7 @@ def build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, r
     return f"因為 {reason_str}，重算後僅 {abs(edge):.1f} 分屬貼盤區間 → 建議【不碰】，等更好價差。"
 
 
-def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_gtd, starters, prev):
+def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_gtd, starters, prev, ats_stats):
     odds = g.get("odds") or {}
     spread = odds.get("spread")
     open_spread = odds.get("open_spread")
@@ -892,12 +993,25 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
         if h_st["is_b2b"] or a_st["is_b2b"]:
             tags.append("B2B")
 
+    # 莊家思維：ATS 淨勝盤分調整（樣本縮水防過擬合）
+    h_ats = ats_stats.get(g["home"]["zh"]) or {}
+    a_ats = ats_stats.get(g["away"]["zh"]) or {}
+    h_ats_n = h_ats.get("n", 0)
+    a_ats_n = a_ats.get("n", 0)
+    h_ats_adj = (h_ats.get("avg_ats_margin", 0.0) * min(1.0, h_ats_n / 8.0)) if h_ats_n >= 3 else 0.0
+    a_ats_adj = (a_ats.get("avg_ats_margin", 0.0) * min(1.0, a_ats_n / 8.0)) if a_ats_n >= 3 else 0.0
+    ats_adv = round(clamp((h_ats_adj - a_ats_adj) * 0.22, -1.5, 1.5), 2)
+    ats_note = ""
+    if abs(ats_adv) >= 0.45:
+        lead_team = g["home"]["zh"] if ats_adv > 0 else g["away"]["zh"]
+        ats_note = f"{lead_team}近期過盤履約佔優({ats_adv:+.1f})"
+
     h_gtd_n = len(inj_gtd["home"])
     a_gtd_n = len(inj_gtd["away"])
     h_inj_w, h_inj_notes = compute_injury_weight(inj_out["home"], h_recent_active)
     a_inj_w, a_inj_notes = compute_injury_weight(inj_out["away"], a_recent_active)
     inj_adv = clamp(a_inj_w - h_inj_w, -4.5, 4.5)
-    model_margin = round(strength + HOME_COURT + form_adv + rest_adv + inj_adv, 2) if (h_st and a_st) else 0.0
+    model_margin = round(strength + HOME_COURT + form_adv + rest_adv + inj_adv + ats_adv, 2) if (h_st and a_st) else 0.0
 
     eval_home = nv["fair_home_spread"] if nv else spread
     edge = round(model_margin + eval_home, 2) if (eval_home is not None and h_st and a_st) else None
@@ -957,9 +1071,23 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
         if (h_gtd_n + a_gtd_n) >= 2:
             tags.append("傷兵GTD")
             soft_flags.append(f"GTD {h_gtd_n+a_gtd_n}人")
-        if eval_home is not None and abs(eval_home) >= 12.5:
+
+        # 深盤履約率分流：區分「讓深盤」與「受讓深盤」
+        if eval_home is not None and abs(eval_home) >= 9.5:
             tags.append("深盤")
-            soft_flags.append("深盤")
+            pick_ats = h_ats if pick_home else a_ats
+            if is_fav:
+                # 強隊讓深盤：除非歷史深盤讓分過盤率 >= 60%(至少3場)，否則收緊
+                df_n = pick_ats.get("deep_fav_n", 0)
+                df_r = pick_ats.get("deep_fav_rate")
+                if not (df_n >= 3 and df_r is not None and df_r >= 0.6):
+                    soft_flags.append("強隊讓深盤")
+            else:
+                # 弱隊受讓深盤：若歷史深盤受讓過盤率極差(<35%且>=3場)才示警，否則不誤殺咬盤隊
+                dd_n = pick_ats.get("deep_dog_n", 0)
+                dd_r = pick_ats.get("deep_dog_rate")
+                if dd_n >= 3 and dd_r is not None and dd_r < 0.35:
+                    soft_flags.append("弱隊深盤易崩")
 
         risk_flags = hard_flags + soft_flags
         if risk_flags or abs(move_diff) >= 1.0:
@@ -972,7 +1100,10 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
         else:
             rating, rating_zh = "wait", "觀望"
 
-    verdict = build_causal_verdict(g, prev, spread, open_spread, nv, model_margin, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff)
+    verdict = build_causal_verdict(
+        g, prev, spread, open_spread, nv, model_margin, edge,
+        rating_zh, pick_text, risk_flags, inj_out, sharp_diff, ats_note
+    )
     fair_txt = (
         f"{g['home']['zh'] if nv['fair_fav']=='home' else g['away']['zh']} 讓 {nv['fair_mag_str']}"
         if (nv and nv["fair_fav"] != "pk")
@@ -985,11 +1116,18 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
             "valText": f"{g['home']['zh']}-{h_inj_w:.2f} / {g['away']['zh']}-{a_inj_w:.2f}",
             "impact": round(inj_adv, 2),
             "note": " / ".join((h_inj_notes + a_inj_notes)[:4]) or "無近戰先發缺陣加權",
-        }
+        },
+        {
+            "label": "ATS 過盤履約",
+            "valText": f"{g['home']['zh']}({h_ats.get('avg_ats_margin', 0):+.1f}) / {g['away']['zh']}({a_ats.get('avg_ats_margin', 0):+.1f})",
+            "impact": ats_adv,
+            "note": ats_note or f"樣本 主{h_ats_n}場 / 客{a_ats_n}場",
+        },
     ]
     sig_str = f"{spread}|{round(model_margin,1)}|{rating}|{pick_text}|{','.join(inj_out_flat)}|{','.join(starters['home']+starters['away'])}"
     return {
         "sig": sig_str,
+        "is_pregame": True,
         "spread": spread,
         "eval_home": eval_home,
         "fav_side": fav_side,
@@ -1047,29 +1185,38 @@ def run_cycle(st):
     maybe_fetch_odds_api(st, now_ts, has_any_pregame, has_soon_pregame)
 
     bt_map = load_backtest_log()
+    ats_stats = build_team_ats_stats(bt_map)
     team_cache = {}
     summary_cache = {}
     export_games = []
     any_verdict_change = False
 
     for g in games:
-        merge_odds_api_into_game(g, st.get("odds_cache") or {})
         gid = g["id"]
-        mins_to_start = (g["start_dt_tw"] - now_tw).total_seconds() / 60.0
-        need_summary = g["state"] in ("in", "post") or (-10 <= mins_to_start <= 360)
-        h_st, h_recent = compute_team_basic(g["home"]["id"], g["et_date_key"], team_cache)
-        a_st, a_recent = compute_team_basic(g["away"]["id"], g["et_date_key"], team_cache)
-        inj_out, inj_gtd, starters = (
-            fetch_summary_info(gid, g["home"]["id"], g["away"]["id"], summary_cache)
-            if need_summary
-            else ({"home": [], "away": []}, {"home": [], "away": []}, {"home": [], "away": []})
-        )
-        h_recent_active = fetch_recent_active_players(h_recent, g["home"]["id"], summary_cache) if (need_summary and inj_out["home"]) else {}
-        a_recent_active = fetch_recent_active_players(a_recent, g["away"]["id"], summary_cache) if (need_summary and inj_out["away"]) else {}
-
         prev = st["snapshots"].get(gid)
-        curr = evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_gtd, starters, prev)
-        odds = g.get("odds") or {}
+        mins_to_start = (g["start_dt_tw"] - now_tw).total_seconds() / 60.0
+
+        # 開打後凍結賽前判讀，杜絕誤吃滾球盤產生假空間
+        if g["state"] in ("in", "post") and prev and prev.get("is_pregame"):
+            curr = dict(prev)
+            odds = g.get("odds") or {}
+            changed = False
+        else:
+            merge_odds_api_into_game(g, st.get("odds_cache") or {})
+            need_summary = g["state"] in ("in", "post") or (-10 <= mins_to_start <= 360)
+            h_st, h_recent = compute_team_basic(g["home"]["id"], g["et_date_key"], team_cache)
+            a_st, a_recent = compute_team_basic(g["away"]["id"], g["et_date_key"], team_cache)
+            inj_out, inj_gtd, starters = (
+                fetch_summary_info(gid, g["home"]["id"], g["away"]["id"], summary_cache)
+                if need_summary
+                else ({"home": [], "away": []}, {"home": [], "away": []}, {"home": [], "away": []})
+            )
+            h_recent_active = fetch_recent_active_players(h_recent, g["home"]["id"], summary_cache) if (need_summary and inj_out["home"]) else {}
+            a_recent_active = fetch_recent_active_players(a_recent, g["away"]["id"], summary_cache) if (need_summary and inj_out["away"]) else {}
+
+            curr = evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_gtd, starters, prev, ats_stats)
+            odds = g.get("odds") or {}
+            changed = (prev is None) or (prev.get("sig") != curr["sig"])
 
         if g["state"] == "pre" and curr["side_key"] and curr["eval_home"] is not None:
             old_bt = bt_map.get(gid) or {}
@@ -1084,7 +1231,7 @@ def run_cycle(st):
                 clv_home = round(closing_eff - first_eff, 3)
                 clv_for_pick = round(clv_home if curr["pick_home"] else -clv_home, 3)
                 bt_map[gid] = {
-                    "modelVer": "v2_novig",
+                    "modelVer": "v3_ats_dyn",
                     "gameId": gid,
                     "dateKey": g["tw_date_key"],
                     "dateMs": g["date_ms"],
@@ -1136,16 +1283,16 @@ def run_cycle(st):
             st["last_alerts"][done_key] = now_ts
             send_telegram(
                 f"[完賽結算] {g['away']['zh']} {g['away']['score']} @ {g['home']['zh']} {g['home']['score']}\n"
-                f"最終結論：{prev['verdict'] if prev else curr['verdict']}"
+                f"賽前最終結論：{curr['verdict']}"
             )
 
         alert_key = f"upd_{gid}"
         last_sent = st["last_alerts"].get(alert_key, 0.0)
-        changed = (prev is None) or (prev.get("sig") != curr["sig"])
         if changed:
             any_verdict_change = True
 
-        if g["state"] in ("pre", "in") and changed and mins_to_start <= 360 and (now_ts - last_sent >= 180):
+        # 僅在賽前(pre)發送變盤與評級推播，避免滾球干擾
+        if g["state"] == "pre" and changed and mins_to_start <= 360 and (now_ts - last_sent >= 180):
             st["last_alerts"][alert_key] = now_ts
             send_telegram(
                 f"[{curr['rating_zh']}] {g['away']['zh']} @ {g['home']['zh']}（{g['tw_time']}）\n"
@@ -1165,8 +1312,8 @@ def run_cycle(st):
             "home_score": g["home"]["score"],
             "away_score": g["away"]["score"],
             "odds_provider": odds.get("provider"),
-            "home_spread": odds.get("spread"),
-            "open_home_spread": odds.get("open_spread"),
+            "home_spread": curr.get("spread") if g["state"] in ("in", "post") else odds.get("spread"),
+            "open_home_spread": curr.get("open_spread") if g["state"] in ("in", "post") else odds.get("open_spread"),
             "total": odds.get("total"),
             "home_spread_odds": odds.get("home_hk"),
             "away_spread_odds": odds.get("away_hk"),
@@ -1181,8 +1328,8 @@ def run_cycle(st):
             "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
         })
 
-    settle_pending_backtest(bt_map, games, now_tw)
-    save_backtest_log(bt_map, now_tw)
+    settled_cnt = settle_pending_backtest(bt_map, games, now_tw)
+    save_backtest_log(bt_map, now_tw, st, now_ts, force_push=(settled_cnt > 0))
 
     payload = {
         "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
@@ -1195,14 +1342,24 @@ def run_cycle(st):
 
 
 def main():
-    print("啟動 NBA A+B 因果重算（歐美雙區 + 獨贏校準 + 動態傷兵權重 + CLV 回測）...")
+    print(f"啟動 NBA 終極升級版（模式：{RUN_MODE}｜開打凍結 + ATS過盤履約 + 實時球員權重 + CLV回測）...")
     st = load_state()
-    try:
-        run_cycle(st)
-        print("單次更新完成，準備提交 JSON。")
-    except Exception as exc:
-        print(f"[執行例外] {exc}")
-        raise
+    if RUN_MODE == "daemon":
+        while True:
+            try:
+                sleep_sec = run_cycle(st)
+                print(f"[常駐休眠] 本輪完成，{sleep_sec} 秒後進入下一輪。")
+                time.sleep(sleep_sec)
+            except Exception as exc:
+                print(f"[常駐迴圈例外] {exc}，60 秒後重試。")
+                time.sleep(60)
+    else:
+        try:
+            run_cycle(st)
+            print("單次更新完成，準備提交 JSON。")
+        except Exception as exc:
+            print(f"[執行例外] {exc}")
+            raise
 
 
 if __name__ == "__main__":
