@@ -1,8 +1,8 @@
 {
-  "updated_at_tw": "2026-12-19 22:17:55",
+  "updated_at_tw": "2026-12-19 23:20:49",
   "records": [
     {
-      "modelVer": "v2_novig",
+      "modelVer": "v3_ats_dyn",
       "gameId": "401910148",
       "dateKey": "2026-12-20",
       "dateMs": 1797732000000,
@@ -11,17 +11,17 @@
       "homeZh": "金塊",
       "lineSource": "Pinnacle信用換算",
       "favSide": "home",
-      "spreadStr": "5-50",
-      "spreadEffHome": -5.258,
+      "spreadStr": "5平",
+      "spreadEffHome": -5.0,
       "firstSpread": "4+75",
       "firstEffHome": -3.574,
-      "closingSpread": "5-50",
-      "closingEffHome": -5.258,
-      "clvHome": -1.684,
-      "clvForPick": 1.684,
-      "fairSpreadDisplay": "5-50",
-      "fairEffHome": -5.258,
-      "vigPct": 2.3,
+      "closingSpread": "5平",
+      "closingEffHome": -5.0,
+      "clvHome": -1.426,
+      "clvForPick": 1.426,
+      "fairSpreadDisplay": "5平",
+      "fairEffHome": -5.0,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "wait",
@@ -30,9 +30,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "湖人 受讓（+5-50）",
+      "pickText": "湖人 受讓（+5平）",
       "modelMargin": -3.15,
-      "edge": -8.41,
+      "edge": -8.15,
       "tags": [
         "B2B",
         "大幅變盤"
@@ -47,10 +47,16 @@
           "valText": "金塊-0.00 / 湖人-0.00",
           "impact": 0.0,
           "note": "無近戰先發缺陣加權"
+        },
+        {
+          "label": "ATS 過盤履約",
+          "valText": "金塊(-11.5) / 湖人(+16.1)",
+          "impact": 0.0,
+          "note": "樣本 主1場 / 客1場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分、較初盤累計移動 2.5 分，但觸發「推薦側B2B、反向變盤2.5」收緊容錯 → 偏向 湖人 受讓（+5-50），建議先觀望或等臨場確認。",
-      "lockedAt": "12/19 22:17",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分、較初盤累計移動 2.5 分，但觸發「推薦側B2B、反向變盤2.5」收緊容錯 → 偏向 湖人 受讓（+5平），建議先觀望或等臨場確認。",
+      "lockedAt": "12/19 23:20",
       "firstLockedAt": "12/19 12:51",
       "firstPickText": "湖人 受讓（+4+75）",
       "manualLock": false,
@@ -62,7 +68,7 @@
       "profit": null
     },
     {
-      "modelVer": "v2_novig",
+      "modelVer": "v3_ats_dyn",
       "gameId": "401910147",
       "dateKey": "2026-12-20",
       "dateMs": 1797728400000,
@@ -71,42 +77,50 @@
       "homeZh": "獨行俠",
       "lineSource": "Pinnacle信用換算",
       "favSide": "home",
-      "spreadStr": "5-75",
-      "spreadEffHome": -5.316,
+      "spreadStr": "6-25",
+      "spreadEffHome": -6.148,
       "firstSpread": "6-75",
       "firstEffHome": -6.349,
-      "closingSpread": "5-75",
-      "closingEffHome": -5.316,
-      "clvHome": 1.033,
-      "clvForPick": 1.033,
-      "fairSpreadDisplay": "5-75",
-      "fairEffHome": -5.316,
-      "vigPct": 2.3,
+      "closingSpread": "6-25",
+      "closingEffHome": -6.148,
+      "clvHome": 0.201,
+      "clvForPick": 0.201,
+      "fairSpreadDisplay": "6-25",
+      "fairEffHome": -6.148,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
-      "rating": "playable",
-      "ratingZh": "可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_fav",
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
-      "pickText": "獨行俠 讓分（5-75）",
+      "pickText": "獨行俠 讓分（6-25）",
       "modelMargin": 10.08,
-      "edge": 4.76,
+      "edge": 3.93,
       "tags": [
         "B2B"
       ],
-      "warnings": [],
+      "warnings": [
+        "歐美分歧0.5"
+      ],
       "factors": [
         {
           "label": "動態傷兵權重",
           "valText": "獨行俠-0.00 / 公牛-0.00",
           "impact": 0.0,
           "note": "無近戰先發缺陣加權"
+        },
+        {
+          "label": "ATS 過盤履約",
+          "valText": "獨行俠(+5.5) / 公牛(+16.8)",
+          "impact": 0.0,
+          "note": "樣本 主1場 / 客1場"
         }
       ],
-      "summaryText": "因為 較初盤累計移動 1.0 分，重算後空間 +4.8 分且容錯過關 → 建議下【獨行俠 讓分（5-75）】。",
-      "lockedAt": "12/19 22:17",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5」收緊容錯 → 偏向 獨行俠 讓分（6-25），建議先觀望或等臨場確認。",
+      "lockedAt": "12/19 23:20",
       "firstLockedAt": "12/19 12:09",
       "firstPickText": "獨行俠 讓分（6-75）",
       "manualLock": false,
@@ -118,7 +132,7 @@
       "profit": null
     },
     {
-      "modelVer": "v2_novig",
+      "modelVer": "v3_ats_dyn",
       "gameId": "401910146",
       "dateKey": "2026-12-20",
       "dateMs": 1797724800000,
@@ -161,10 +175,16 @@
           "valText": "老鷹-0.00 / 魔術-0.00",
           "impact": 0.0,
           "note": "無近戰先發缺陣加權"
+        },
+        {
+          "label": "ATS 過盤履約",
+          "valText": "老鷹(+11.5) / 魔術(+0.8)",
+          "impact": 0.0,
+          "note": "樣本 主1場 / 客1場"
         }
       ],
       "summaryText": "因為 以去水等效 4-75 校準後，但觸發「推薦側B2B」收緊容錯 → 偏向 魔術 受讓（+4-75），建議先觀望或等臨場確認。",
-      "lockedAt": "12/19 22:17",
+      "lockedAt": "12/19 23:20",
       "firstLockedAt": "12/19 12:09",
       "firstPickText": "魔術 受讓（+4-25）",
       "manualLock": false,
@@ -176,7 +196,7 @@
       "profit": null
     },
     {
-      "modelVer": "v2_novig",
+      "modelVer": "v3_ats_dyn",
       "gameId": "401910145",
       "dateKey": "2026-12-20",
       "dateMs": 1797721200000,
@@ -185,17 +205,17 @@
       "homeZh": "黃蜂",
       "lineSource": "Pinnacle信用換算",
       "favSide": "away",
-      "spreadStr": "5+75",
-      "spreadEffHome": 4.685,
+      "spreadStr": "5+50",
+      "spreadEffHome": 4.759,
       "firstSpread": "5-50",
       "firstEffHome": 5.198,
-      "closingSpread": "5+75",
-      "closingEffHome": 4.685,
-      "clvHome": -0.513,
-      "clvForPick": 0.513,
-      "fairSpreadDisplay": "5+75",
-      "fairEffHome": 4.685,
-      "vigPct": 2.8,
+      "closingSpread": "5+50",
+      "closingEffHome": 4.759,
+      "clvHome": -0.439,
+      "clvForPick": 0.439,
+      "fairSpreadDisplay": "5+50",
+      "fairEffHome": 4.759,
+      "vigPct": 2.9,
       "spreadHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "wait",
@@ -204,9 +224,9 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": false,
-      "pickText": "拓荒者 讓分（5+75）",
+      "pickText": "拓荒者 讓分（5+50）",
       "modelMargin": -6.34,
-      "edge": -1.66,
+      "edge": -1.58,
       "tags": [
         "B2B"
       ],
@@ -217,10 +237,16 @@
           "valText": "黃蜂-0.00 / 拓荒者-0.00",
           "impact": 0.0,
           "note": "無近戰先發缺陣加權"
+        },
+        {
+          "label": "ATS 過盤履約",
+          "valText": "黃蜂(+15.7) / 拓荒者(+5.5)",
+          "impact": 0.0,
+          "note": "樣本 主1場 / 客1場"
         }
       ],
-      "summaryText": "因為 以去水等效 5+75 校準後，但觸發「空間未達高信心門檻」收緊容錯 → 偏向 拓荒者 讓分（5+75），建議先觀望或等臨場確認。",
-      "lockedAt": "12/19 22:17",
+      "summaryText": "因為 以去水等效 5+50 校準後，但觸發「空間未達高信心門檻」收緊容錯 → 偏向 拓荒者 讓分（5+50），建議先觀望或等臨場確認。",
+      "lockedAt": "12/19 23:20",
       "firstLockedAt": "12/19 12:09",
       "firstPickText": "拓荒者 讓分（5-50）",
       "manualLock": false,
