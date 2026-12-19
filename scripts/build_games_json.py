@@ -14,6 +14,16 @@ ET_TZ = ZoneInfo("America/New_York")
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds"
 
+ESPN_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://www.espn.com",
+    "Referer": "https://www.espn.com/",
+}
+_ESPN_SESSION = requests.Session()
+_ESPN_SESSION.headers.update(ESPN_HEADERS)
+
 HOME_COURT = 2.4
 SPREAD_SIGMA = 11.5
 INV_PHI0 = 2.506628
@@ -405,10 +415,39 @@ def sync_games_to_repo(payload, st, now_ts, force=False):
         st["last_gh_push"] = now_ts
 
 
-def fetch_json(url, timeout=12):
-    resp = requests.get(url, timeout=timeout)
-    resp.raise_for_status()
-    return resp.json()
+def fetch_json(url, timeout=12, retries=2):
+    last_exc = None
+    for attempt in range(retries + 1):
+        try:
+            resp = _ESPN_SESSION.get(url, timeout=timeout)
+            if not resp.ok:
+                snippet = " ".join((resp.text or "").split())[:140]
+                err = requests.HTTPError(
+                    f"HTTP {resp.status_code} for url: {url} | body: {snippet}",
+                    response=resp,
+                )
+                if resp.status_code == 403:
+                    if attempt == 0:
+                        last_exc = err
+                        time.sleep(1.0)
+                        continue
+                    raise err
+                if (resp.status_code == 429 or resp.status_code >= 500) and attempt < retries:
+                    last_exc = err
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                raise err
+            return resp.json()
+        except requests.HTTPError:
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
+    if last_exc:
+        raise last_exc
 
 
 def parse_espn_odds(odds_obj, home_abbr, away_abbr):
@@ -598,7 +637,7 @@ def compute_novig_spread(home_spread, home_hk, away_hk):
     }
 
 
-def _fetch_games_for_tw_date(target_dt):
+def _fetch_games_for_tw_date(target_dt, stats=None):
     d_prev = (target_dt - timedelta(days=1)).strftime("%Y%m%d")
     d_curr = target_dt.strftime("%Y%m%d")
     target_key = target_dt.strftime("%Y-%m-%d")
@@ -606,7 +645,11 @@ def _fetch_games_for_tw_date(target_dt):
     for d_str in (d_prev, d_curr):
         try:
             data = fetch_json(f"{ESPN_BASE}/scoreboard?dates={d_str}")
+            if stats is not None:
+                stats["ok"] += 1
         except Exception as exc:
+            if stats is not None:
+                stats["err"] += 1
             print(f"[ESPN Scoreboard 失敗 {d_str}] {exc}")
             continue
         for ev in data.get("events") or []:
@@ -652,16 +695,17 @@ def _fetch_games_for_tw_date(target_dt):
 
 
 def get_scoreboard_games(now_tw):
-    today_games = _fetch_games_for_tw_date(now_tw)
+    stats = {"ok": 0, "err": 0}
+    today_games = _fetch_games_for_tw_date(now_tw, stats=stats)
     has_active_today = any(g["state"] in ("pre", "in") for g in today_games)
     if today_games and has_active_today:
-        return today_games
+        return today_games, stats
     tomorrow_dt = now_tw + timedelta(days=1)
-    tomorrow_games = _fetch_games_for_tw_date(tomorrow_dt)
+    tomorrow_games = _fetch_games_for_tw_date(tomorrow_dt, stats=stats)
     if tomorrow_games:
         print(f"[賽程切換] 今日賽事已結束或無賽程，自動切換抓取明日（{tomorrow_dt.strftime('%Y-%m-%d')}）賽程。")
-        return tomorrow_games
-    return today_games
+        return tomorrow_games, stats
+    return today_games, stats
 
 
 def settle_pending_backtest(bt_map, current_games, now_tw):
@@ -767,7 +811,8 @@ def compute_team_basic(team_id, target_et_key, cache):
         try:
             data = fetch_json(f"{ESPN_BASE}/teams/{team_id}/schedule?seasontype=2")
             cache[team_id] = data.get("events") or []
-        except Exception:
+        except Exception as exc:
+            print(f"[ESPN Schedule 失敗 {team_id}] {exc}")
             cache[team_id] = []
     events = cache[team_id]
     completed = []
@@ -919,7 +964,8 @@ def fetch_summary_info(game_id, home_id, away_id, summary_cache):
     try:
         data = fetch_json(f"{ESPN_BASE}/summary?event={game_id}")
         summary_cache[str(game_id)] = data
-    except Exception:
+    except Exception as exc:
+        print(f"[ESPN Summary 失敗 {game_id}] {exc}")
         return inj_out, inj_gtd, starters
 
     for blk in data.get("injuries") or []:
@@ -1206,7 +1252,15 @@ def run_cycle(st):
     now_tw = datetime.now(TW_TZ)
     now_ts = time.time()
     now_short = now_tw.strftime("%m/%d %H:%M")
-    games = get_scoreboard_games(now_tw)
+    games, espn_stats = get_scoreboard_games(now_tw)
+
+    if not games and espn_stats["err"] > 0:
+        print(
+            f"[保護略過] ESPN 賽程抓取失敗（成功 {espn_stats['ok']}／失敗 {espn_stats['err']}），"
+            "本輪不覆蓋 latest_games.json 與 backtest_log.json，600 秒後重試。"
+        )
+        return 600
+
     has_any_pregame = any(g["state"] == "pre" for g in games)
     has_soon_pregame = any(
         g["state"] == "pre" and -10 <= (g["start_dt_tw"] - now_tw).total_seconds() / 60.0 <= 180
