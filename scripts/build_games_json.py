@@ -70,6 +70,8 @@ GH_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GH_REPO = os.getenv("GITHUB_REPO", "yuen940529-alt/nba-terminal-v3").strip()
 GH_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
 
+_BT_SEED_FAILED = False
+
 
 def norm_abbr(abbr):
     a = str(abbr or "").strip().upper()
@@ -237,6 +239,8 @@ def save_state(st):
 
 
 def load_backtest_log():
+    global _BT_SEED_FAILED
+    _BT_SEED_FAILED = False
     records_map = {}
     if os.path.exists(LOCAL_BACKTEST_PATH):
         try:
@@ -248,6 +252,28 @@ def load_backtest_log():
                     records_map[str(r["gameId"])] = r
         except Exception as exc:
             print(f"[讀取回測檔錯誤] {exc}")
+        return records_map
+
+    if GH_TOKEN and GH_REPO:
+        api_url = f"https://api.github.com/repos/{GH_REPO}/contents/data/backtest_log.json"
+        headers = {"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github.raw"}
+        try:
+            r = requests.get(f"{api_url}?ref={GH_BRANCH}", headers=headers, timeout=15)
+            if r.status_code == 404:
+                print("[回測初始化] GitHub 尚無舊 backtest_log.json，從空白紀錄開始。")
+                return records_map
+            r.raise_for_status()
+            if not r.text.strip():
+                return records_map
+            data = r.json()
+            arr = data if isinstance(data, list) else (data.get("records") or [])
+            for item in arr:
+                if isinstance(item, dict) and item.get("gameId"):
+                    records_map[str(item["gameId"])] = item
+            print(f"[回測繼承] 已從 GitHub 載入既有 {len(records_map)} 筆紀錄。")
+        except Exception as exc:
+            _BT_SEED_FAILED = True
+            print(f"[回測繼承失敗] 暫停寫入與回推避免覆蓋舊檔：{exc}")
     return records_map
 
 
@@ -321,6 +347,9 @@ def push_json_to_github(repo_path, payload, commit_msg):
         get_r = requests.get(f"{api_url}?ref={GH_BRANCH}", headers=headers, timeout=12)
         if get_r.ok:
             sha = get_r.json().get("sha")
+        elif get_r.status_code != 404:
+            print(f"[GitHub 讀取失敗 {repo_path}] HTTP {get_r.status_code}: {get_r.text[:160]}")
+            return False
         content_b64 = base64.b64encode(
             json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
         ).decode("ascii")
@@ -328,6 +357,8 @@ def push_json_to_github(repo_path, payload, commit_msg):
         if sha:
             body["sha"] = sha
         put_r = requests.put(api_url, headers=headers, json=body, timeout=15)
+        if not put_r.ok:
+            print(f"[GitHub 同步失敗 {repo_path}] HTTP {put_r.status_code}: {put_r.text[:160]}")
         return put_r.ok
     except Exception as exc:
         print(f"[GitHub 同步錯誤 {repo_path}] {exc}")
@@ -335,6 +366,9 @@ def push_json_to_github(repo_path, payload, commit_msg):
 
 
 def save_backtest_log(records_map, now_tw, st, now_ts, force_push=False):
+    if _BT_SEED_FAILED:
+        print("[跳過寫入回測] 尚未成功從 GitHub 繼承舊紀錄，本輪略過以防覆蓋。")
+        return
     records = sorted(records_map.values(), key=lambda x: x.get("dateMs") or 0, reverse=True)[:300]
     payload = {
         "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
@@ -350,7 +384,7 @@ def save_backtest_log(records_map, now_tw, st, now_ts, force_push=False):
     except Exception as exc:
         print(f"[寫入回測檔錯誤] {exc}")
 
-    if force_push or (now_ts - st.get("last_bt_push", 0.0) >= 600):
+    if force_push or (now_ts - st.get("last_bt_push", 0.0) >= 1200):
         if push_json_to_github("data/backtest_log.json", payload, "chore: auto sync NBA backtest log"):
             st["last_bt_push"] = now_ts
 
@@ -365,7 +399,7 @@ def sync_games_to_repo(payload, st, now_ts, force=False):
     except Exception as exc:
         print(f"[本機寫檔錯誤] {exc}")
 
-    if not force and (now_ts - st.get("last_gh_push", 0.0) < 180):
+    if not force and (now_ts - st.get("last_gh_push", 0.0) < 300):
         return
     if push_json_to_github("data/latest_games.json", payload, "chore: auto sync NBA A+B verdict"):
         st["last_gh_push"] = now_ts
@@ -865,7 +899,6 @@ def compute_injury_weight(side_inj_out, recent_active_map):
             starter_ratio = act["starter_games"] / act["games"]
             is_core_starter = starter_ratio >= 0.67 or (act["starter"] and avg_min >= 26)
 
-            # 動態表現評分：依近期上場時間、得分與正負值實時計算
             perf_w = (avg_min / 34.0) * 1.15 + (avg_pts / 24.0) * 1.35 + clamp(avg_pm / 12.0, -0.35, 0.45)
             if is_core_starter:
                 perf_w = max(perf_w, 1.35)
@@ -874,7 +907,6 @@ def compute_injury_weight(side_inj_out, recent_active_map):
             role_tag = "先發" if is_core_starter else "輪替"
             notes.append(f"{name}({role_tag}-{dyn_w:.1f}|近{avg_min:.0f}分/{avg_pts:.0f}pts)")
         else:
-            # 長期缺陣（近 3 場皆未上）：市場已大致消化，只留低權重
             low_w = min(0.25, base_w * 0.15)
             total += low_w
     return round(clamp(total, 0.0, 5.5), 2), notes
@@ -1077,13 +1109,11 @@ def evaluate_game(g, h_st, a_st, h_recent_active, a_recent_active, inj_out, inj_
             tags.append("深盤")
             pick_ats = h_ats if pick_home else a_ats
             if is_fav:
-                # 強隊讓深盤：除非歷史深盤讓分過盤率 >= 60%(至少3場)，否則收緊
                 df_n = pick_ats.get("deep_fav_n", 0)
                 df_r = pick_ats.get("deep_fav_rate")
                 if not (df_n >= 3 and df_r is not None and df_r >= 0.6):
                     soft_flags.append("強隊讓深盤")
             else:
-                # 弱隊受讓深盤：若歷史深盤受讓過盤率極差(<35%且>=3場)才示警，否則不誤殺咬盤隊
                 dd_n = pick_ats.get("deep_dog_n", 0)
                 dd_r = pick_ats.get("deep_dog_rate")
                 if dd_n >= 3 and dd_r is not None and dd_r < 0.35:
@@ -1196,7 +1226,7 @@ def run_cycle(st):
         prev = st["snapshots"].get(gid)
         mins_to_start = (g["start_dt_tw"] - now_tw).total_seconds() / 60.0
 
-        # 開打後凍結賽前判讀，杜絕誤吃滾球盤產生假空間
+        # 開打後凍結賽前判讀，避免誤吃滾球盤產生假空間
         if g["state"] in ("in", "post") and prev and prev.get("is_pregame"):
             curr = dict(prev)
             odds = g.get("odds") or {}
