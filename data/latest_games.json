@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 06:57:47",
-  "api_credits_remaining": 18603,
+  "updated_at_tw": "2026-12-20 07:27:33",
+  "api_credits_remaining": 18600,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,9 +9,9 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-20 06:57:47",
-    "api_credits_remaining": 18603,
-    "pin_available_cnt": 4,
+    "last_odds_ok_tw": "2026-12-20 07:27:33",
+    "api_credits_remaining": 18600,
+    "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -246,23 +246,23 @@
       "league": "NBA",
       "tw_date_key": "2026-12-20",
       "tw_time": "07:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "黃蜂",
       "away_zh": "拓荒者",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 17.0,
+      "away_score": 17.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 4.0,
       "open_home_spread": 4.5,
-      "total": 213.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.95,
-      "us_avg_spread": 4.17,
-      "sharp_diff": -0.17,
-      "ml_home_prob": 0.3953,
-      "ml_implied_spread": 2.87,
-      "pin_age_min": 0.0,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 三分回歸修正(-2.2)，重算後空間 -4.2 分且護欄全過 → 建議留意【拓荒者 讓分（4平）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "拓荒者 讓分（4平）",
@@ -314,7 +314,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 06:57:47"
+      "updated_at_tw": "2026-12-20 07:27:33"
     },
     {
       "id": "401910146",
@@ -331,23 +331,22 @@
       "home_spread": -4.0,
       "open_home_spread": -4.5,
       "total": 216.0,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.93,
+      "home_spread_odds": 1.0,
+      "away_spread_odds": 0.91,
       "us_avg_spread": -3.83,
       "sharp_diff": -0.17,
-      "ml_home_prob": 0.5971,
-      "ml_implied_spread": -2.66,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)」 → 偏向 老鷹 讓分（4+25），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.5898,
+      "ml_implied_spread": -2.45,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 魔術:Izaiyah Nelson(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「獨贏背離1.5」 → 偏向 老鷹 讓分（4+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "老鷹 讓分（4+25）",
+      "auto_pick_text": "老鷹 讓分（4+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "主力GTD(1)"
+        "獨贏背離1.5"
       ],
       "tags": [
-        "B2B",
-        "主力GTD"
+        "B2B"
       ],
       "fatigue_flags": [
         "魔術4天3戰",
@@ -381,19 +380,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797721067.6,
-          "tsTw": "12/20 06:57",
-          "effHome": -3.816,
+          "ts": 1797722853.7,
+          "tsTw": "12/20 07:27",
+          "effHome": -3.668,
           "spreadRaw": -4.0,
-          "spreadStr": "4+25",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "spreadStr": "4+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 06:57:47"
+      "updated_at_tw": "2026-12-20 07:27:33"
     },
     {
       "id": "401910147",
@@ -407,27 +406,28 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": -6.5,
+      "home_spread": -6.0,
       "open_home_spread": -6.5,
-      "total": 227.0,
-      "home_spread_odds": 0.93,
-      "away_spread_odds": 0.96,
-      "us_avg_spread": -6.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.6763,
-      "ml_implied_spread": -4.98,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "獨行俠 讓分（7+75）",
+      "total": 228.0,
+      "home_spread_odds": 1.0,
+      "away_spread_odds": 0.91,
+      "us_avg_spread": -5.5,
+      "sharp_diff": -0.5,
+      "ml_home_prob": 0.6519,
+      "ml_implied_spread": -4.24,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏主 0.5 分，但觸發「獨贏背離1.8、主力GTD(2)、推薦側4天3戰」 → 偏向 獨行俠 讓分（6+75），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "獨行俠 讓分（6+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.5",
+        "獨贏背離1.8",
         "主力GTD(2)",
         "推薦側4天3戰"
       ],
       "tags": [
         "B2B",
+        "美盤較甜",
         "主力GTD"
       ],
       "fatigue_flags": [
@@ -452,19 +452,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797721067.6,
-          "tsTw": "12/20 06:57",
-          "effHome": -6.611,
-          "spreadRaw": -6.5,
-          "spreadStr": "7+75",
-          "homeHk": 0.93,
-          "awayHk": 0.96,
-          "vigPct": 2.8,
+          "ts": 1797722853.7,
+          "tsTw": "12/20 07:27",
+          "effHome": -5.668,
+          "spreadRaw": -6.0,
+          "spreadStr": "6+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 06:57:47"
+      "updated_at_tw": "2026-12-20 07:27:33"
     },
     {
       "id": "401910148",
@@ -487,7 +487,7 @@
       "sharp_diff": 0.5,
       "ml_home_prob": 0.6953,
       "ml_implied_spread": -5.57,
-      "pin_age_min": 0.1,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 三分回歸修正(+1.0)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 1.2 分，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 受讓（+7+25）",
@@ -526,8 +526,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797721067.6,
-          "tsTw": "12/20 06:57",
+          "ts": 1797722853.7,
+          "tsTw": "12/20 07:27",
           "effHome": -6.852,
           "spreadRaw": -7.0,
           "spreadStr": "7+25",
@@ -538,7 +538,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 06:57:47"
+      "updated_at_tw": "2026-12-20 07:27:33"
     }
   ]
 }
