@@ -21,8 +21,20 @@ ESPN_HEADERS = {
     "Origin": "https://www.espn.com",
     "Referer": "https://www.espn.com/",
 }
-_ESPN_SESSION = requests.Session()
-_ESPN_SESSION.headers.update(ESPN_HEADERS)
+try:
+    from curl_cffi import requests as cffi_requests
+    _ESPN_SESSION = cffi_requests.Session(impersonate="chrome")
+    _ESPN_SESSION.headers.update({
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Origin": "https://www.espn.com",
+        "Referer": "https://www.espn.com/",
+    })
+    print("[ESPN Client] 已啟用 curl_cffi（Chrome TLS 偽裝）")
+except Exception as _exc:
+    _ESPN_SESSION = requests.Session()
+    _ESPN_SESSION.headers.update(ESPN_HEADERS)
+    print(f"[ESPN Client] 未啟用 curl_cffi，退回 requests：{_exc}")
 
 HOME_COURT = 2.4
 SPREAD_SIGMA = 11.5
@@ -420,7 +432,7 @@ def fetch_json(url, timeout=12, retries=2):
     for attempt in range(retries + 1):
         try:
             resp = _ESPN_SESSION.get(url, timeout=timeout)
-            if not resp.ok:
+            if resp.status_code >= 400:
                 snippet = " ".join((resp.text or "").split())[:140]
                 err = requests.HTTPError(
                     f"HTTP {resp.status_code} for url: {url} | body: {snippet}",
