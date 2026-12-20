@@ -1155,7 +1155,7 @@ def settle_pending_backtest(bt_map, current_games, now_tw):
 
 
 def maybe_fetch_odds_api(st, now_ts, now_tw, has_any_pregame, has_soon_pregame):
-    """集中點數在開打前 90 分鐘內抓取；離賽遠時拉長間隔省點數"""
+    """集中點數在開打前 90 分鐘內抓取；離賽遠時配合晚上 10 分鐘排程每 500 秒更新"""
     if not ODDS_API_KEY:
         return True, "no_key"
     if not has_any_pregame:
@@ -1163,7 +1163,7 @@ def maybe_fetch_odds_api(st, now_ts, now_tw, has_any_pregame, has_soon_pregame):
         return True, "skipped_no_pregame"
 
     cache_empty = not bool(st.get("odds_cache"))
-    interval = 240 if has_soon_pregame else 1800
+    interval = 240 if has_soon_pregame else 500
     if (not cache_empty) and (now_ts - st.get("last_odds_fetch", 0.0) < interval):
         return True, "cached"
 
@@ -2050,7 +2050,8 @@ def run_cycle(st):
             nv_pre = compute_novig_spread(odds.get("spread"), odds.get("home_hk"), odds.get("away_hk"))
             pin_tl, pin_move, steam = update_pin_timeline(st, gid, g, nv_pre, odds, now_ts, now_tw, mins_to_start)
 
-            need_summary = (-10 <= mins_to_start <= 360)
+            # 開打前 16 小時內就抓取 ESPN 傷兵與三分校正，讓 22:00 看隔天早場也能拿到完整分析
+            need_summary = (-10 <= mins_to_start <= 960)
             h_st, h_recent = compute_team_basic(g["home"]["id"], g["home"]["abbr"], g["et_date_key"], g["home"]["abbr"], team_sched_cache, srs_teams)
             a_st, a_recent = compute_team_basic(g["away"]["id"], g["away"]["abbr"], g["et_date_key"], g["home"]["abbr"], team_sched_cache, srs_teams)
             inj_out, inj_gtd, starters = (
