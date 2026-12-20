@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 08:41:49",
+  "updated_at_tw": "2026-12-20 09:33:12",
   "bucket_summary": {
     "overall": {
       "n": 15,
@@ -238,16 +238,16 @@
       "homeZh": "金塊",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "7+25",
-      "spreadEffHome": -6.852,
+      "spreadStr": "7+75",
+      "spreadEffHome": -6.668,
       "firstSpread": "6+75",
       "firstEffHome": -5.662,
-      "closingSpread": "7+25",
-      "closingEffHome": -6.852,
-      "clvHome": 1.19,
-      "clvForPick": -1.19,
-      "clvFromFirst": -1.19,
-      "clvFromT60": -0.0,
+      "closingSpread": "7+75",
+      "closingEffHome": -6.668,
+      "clvHome": 1.006,
+      "clvForPick": -1.006,
+      "clvFromFirst": -1.006,
+      "clvFromT60": 0.184,
       "pinSnapshots": {
         "first": {
           "ts": 1797706045.7,
@@ -274,23 +274,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797727309.5,
-          "tsTw": "12/20 08:41",
-          "effHome": -6.852,
+          "ts": 1797730392.8,
+          "tsTw": "12/20 09:33",
+          "effHome": -6.668,
           "spreadRaw": -7.0,
-          "spreadStr": "7+25",
-          "homeHk": 0.97,
-          "awayHk": 0.93,
-          "vigPct": 2.6,
+          "spreadStr": "7+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "7+25",
-      "fairEffHome": -6.852,
-      "vigPct": 2.6,
+      "fairSpreadDisplay": "7+75",
+      "fairEffHome": -6.668,
+      "vigPct": 2.4,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.91,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -298,15 +298,16 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "湖人 受讓（+7+25）",
+      "pickText": "湖人 受讓（+7+75）",
       "modelMargin": 3.71,
-      "edge": -3.14,
+      "edge": -2.96,
       "edgeBucket": "2.2-3.5",
       "tags": [
         "B2B"
       ],
       "warnings": [
         "推薦側B2B",
+        "獨贏背離1.5",
         "推薦側4天3戰",
         "推薦側連客3"
       ],
@@ -344,7 +345,7 @@
           "label": "突發傷兵加權",
           "valText": "金塊-1.16 / 湖人-4.77",
           "impact": 3.61,
-          "note": "Trevon Brazile(輪替-1.2|近5場) / Adou Thiero(輪替-0.5|近5場) / Matisse Thybulle(主力-1.1|近5場) / Luka Doncic(主力-3.1|近3場)"
+          "note": "Trevon Brazile(輪替-1.2|近5場) / Matisse Thybulle(主力-1.1|近5場) / Adou Thiero(輪替-0.5|近5場) / Luka Doncic(主力-3.1|近3場)"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -353,8 +354,8 @@
           "note": "僅影子記帳 主1場/客1場"
         }
       ],
-      "summaryText": "因為 湖人:Adou Thiero(Out)、湖人:Matisse Thybulle(Out) 新列缺陣、三分回歸修正(+1.0)、較首見基準移動 1.2 分，但觸發「推薦側B2B、推薦側4天3戰、推薦側連客3」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/20 08:41",
+      "summaryText": "因為 三分回歸修正(+1.0)、較首見基準移動 1.0 分，但觸發「推薦側B2B、獨贏背離1.5、推薦側4天3戰、推薦側連客3」 → 偏向 湖人 受讓（+7+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/20 09:33",
       "firstLockedAt": "12/19 12:51",
       "firstPickText": "湖人 受讓（+4+75）",
       "manualLock": false,
