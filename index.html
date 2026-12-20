@@ -9,187 +9,277 @@
 <title>NBA 即時看盤 v4</title>
 <style>
   :root, :root[data-theme="dark"] {
-    --bg:#090d16;--card:#111827;--card2:#172033;--dark:#0b101b;--dark2:#121a2b;--border:#243047;
-    --text:#f1f5f9;--muted:#94a3b8;--amber:#f59e0b;--amber-bg:rgba(245,158,11,.16);--amber-text:#fbbf24;
-    --green:#10b981;--green-bg:rgba(16,185,129,.16);--green-text:#34d399;--red:#ef4444;--red-bg:rgba(239,68,68,.16);--red-text:#f87171;
-    --blue:#38bdf8;--blue-bg:rgba(56,189,248,.16);--blue-text:#7dd3fc;--purple-bg:rgba(167,139,250,.18);--purple-text:#c4b5fd;
-    --teal-hdr:#132638;--teal-hdr-bd:#23415c;--teal-sub:#0d1522;--box-bg:#0b121e;
-    --slate-bg:rgba(148,163,184,.15);--slate-text:#cbd5e1;--shadow:0 8px 24px rgba(0,0,0,.35);
+    --bg:#060911;
+    --bg-grad:radial-gradient(circle at 18% 0%, rgba(56,189,248,.11), transparent 42%), radial-gradient(circle at 85% 12%, rgba(16,185,129,.09), transparent 40%), #060911;
+    --card:rgba(15,23,42,.74);
+    --card-solid:#101827;
+    --card2:rgba(22,33,54,.82);
+    --dark:rgba(8,12,22,.82);
+    --dark2:rgba(13,20,35,.86);
+    --border:rgba(148,163,184,.16);
+    --border-strong:rgba(148,163,184,.28);
+    --text:#f8fafc;--muted:#94a3b8;
+    --amber:#f59e0b;--amber-bg:rgba(245,158,11,.15);--amber-text:#fbbf24;
+    --green:#10b981;--green-bg:rgba(16,185,129,.16);--green-text:#34d399;
+    --red:#ef4444;--red-bg:rgba(239,68,68,.16);--red-text:#f87171;
+    --blue:#38bdf8;--blue-bg:rgba(56,189,248,.16);--blue-text:#7dd3fc;
+    --purple-bg:rgba(167,139,250,.18);--purple-text:#c4b5fd;
+    --teal-hdr:rgba(18,34,54,.84);--teal-hdr-bd:rgba(56,189,248,.22);
+    --teal-sub:rgba(10,16,28,.65);--box-bg:rgba(8,13,24,.78);
+    --slate-bg:rgba(148,163,184,.14);--slate-text:#cbd5e1;
+    --shadow:0 12px 30px rgba(0,0,0,.42);
+    --glass:blur(18px);
     --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
   }
   :root[data-theme="light"] {
-    --bg:#f1f5f9;--card:#ffffff;--card2:#f8fafc;--dark:#111827;--dark2:#1f2937;--border:#e2e8f0;
+    --bg:#f1f5f9;
+    --bg-grad:#f1f5f9;
+    --card:#ffffff;--card-solid:#ffffff;--card2:#f8fafc;--dark:rgba(17,24,39,.94);--dark2:#1f2937;
+    --border:#e2e8f0;--border-strong:#cbd5e1;
     --text:#0f172a;--muted:#64748b;--amber:#f59e0b;--amber-bg:#fef3c7;--amber-text:#92400e;
     --green:#10b981;--green-bg:#d1fae5;--green-text:#065f46;--red:#dc2626;--red-bg:#fee2e2;--red-text:#991b1b;
     --blue:#0284c7;--blue-bg:#dbeafe;--blue-text:#1e40af;--purple-bg:#ede9fe;--purple-text:#5b21b6;
-    --teal-hdr:#1e6070;--teal-hdr-bd:#184f5c;--teal-sub:#f8fafc;--box-bg:#f8fafc;
-    --slate-bg:#f1f5f9;--slate-text:#475569;--shadow:0 2px 10px rgba(15,23,42,.06);
+    --teal-hdr:#1e3a52;--teal-hdr-bd:#183044;--teal-sub:#f8fafc;--box-bg:#f8fafc;
+    --slate-bg:#f1f5f9;--slate-text:#475569;--shadow:0 4px 16px rgba(15,23,42,.07);
+    --glass:blur(12px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased;}
+  html,body{margin:0;padding:0;min-height:100%;background:var(--bg-grad);background-attachment:fixed;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC","Noto Sans TC","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.42;-webkit-font-smoothing:antialiased;}
   button,input,select{font-family:inherit;}
   .hidden{display:none!important;}
-  .topbar{position:sticky;top:0;z-index:40;background:var(--dark);color:#fff;padding:calc(10px + var(--safe-top)) 12px 10px;border-bottom:1px solid var(--border);}
+  .num{font-variant-numeric:tabular-nums;}
+
+  /* Topbar & Statusbar (iOS Glass) */
+  .topbar{position:sticky;top:0;z-index:40;background:var(--dark);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:#fff;padding:calc(10px + var(--safe-top)) 12px 10px;border-bottom:1px solid var(--border);}
   .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .brand{font-size:16px;font-weight:800;letter-spacing:.2px;white-space:nowrap;}
-  .brand span{color:var(--amber);}
-  .icon-btn{border:1px solid var(--border);background:var(--card2);color:#f9fafb;border-radius:9px;padding:6px 10px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;cursor:pointer;}
-  :root[data-theme="light"] .icon-btn{background:#1f2937;border-color:#374151;color:#f9fafb;}
-  .date-bar{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px;}
-  .date-label{background:var(--card2);border:1px solid var(--border);color:#fff;padding:5px 10px;border-radius:9px;font-size:13px;font-weight:600;position:relative;display:inline-flex;align-items:center;gap:4px;}
-  :root[data-theme="light"] .date-label{background:#1f2937;border-color:#374151;color:#fff;}
+  .brand{font-size:16px;font-weight:800;letter-spacing:.2px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-width:0;}
+  .brand span{color:var(--green-text);}
+  .icon-btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#f8fafc;border-radius:11px;padding:6px 11px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:background .15s, transform .1s;}
+  .icon-btn:active{transform:scale(.96);background:rgba(255,255,255,.14);}
+  .date-bar{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:8px;}
+  .date-label{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;padding:6px 14px;border-radius:11px;font-size:13px;font-weight:700;position:relative;display:inline-flex;align-items:center;gap:5px;}
   .date-label input[type="date"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;}
-  .status-bar{background:var(--dark2);color:#cbd5e1;padding:6px 12px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);}
-  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;background:#9ca3af;flex-shrink:0;}
-  .dot.live{background:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,.24);}
+  .status-bar{background:var(--dark2);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:#cbd5e1;padding:6px 12px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;background:#9ca3af;flex-shrink:0;}
+  .dot.live{background:var(--green);box-shadow:0 0 8px rgba(16,185,129,.75), 0 0 0 3px rgba(16,185,129,.22);}
   .dot.fallback{background:var(--amber);}
   .dot.error{background:var(--red);}
-  .credit-pill{background:var(--amber-bg);color:var(--amber-text);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:5px;white-space:nowrap;}
-  .ver-pill{background:var(--blue-bg);color:var(--blue-text);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:1px 6px;font-size:10px;font-weight:700;margin-left:5px;white-space:nowrap;}
-  .mini-btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;}
-  .status-bar .mini-btn{background:transparent;color:#f3f4f6;border-color:#4b5563;}
-  .mini-btn.amber{background:var(--amber);border-color:var(--amber);color:#090d16;}
-  .wrap{padding:10px 10px calc(78px + var(--safe-bot));max-width:680px;margin:0 auto;}
-  .wrap.no-tabs{padding-bottom:calc(28px + var(--safe-bot));}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);}
-  .card-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;font-weight:700;font-size:14px;}
-  .badge{display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;white-space:nowrap;}
-  .b-green{background:var(--green-bg);color:var(--green-text);}
-  .b-amber{background:var(--amber-bg);color:var(--amber-text);}
-  .b-red{background:var(--red-bg);color:var(--red-text);}
-  .b-blue{background:var(--blue-bg);color:var(--blue-text);}
-  .b-purple{background:var(--purple-bg);color:var(--purple-text);}
-  .b-slate{background:var(--slate-bg);color:var(--slate-text);}
-  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none;}
+  .credit-pill{background:var(--amber-bg);color:var(--amber-text);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:5px;white-space:nowrap;}
+  .ver-pill{background:var(--green-bg);color:var(--green-text);border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:1px 7px;font-size:10px;font-weight:800;margin-left:5px;white-space:nowrap;}
+  .mini-btn{border:1px solid var(--border-strong);background:var(--card2);color:var(--text);border-radius:9px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:transform .1s;}
+  .mini-btn:active{transform:scale(.96);}
+  .status-bar .mini-btn{background:rgba(255,255,255,.08);color:#f3f4f6;border-color:rgba(255,255,255,.16);}
+  .mini-btn.amber{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:rgba(251,191,36,.45);color:#090d16;}
+
+  .wrap{padding:12px 11px calc(88px + var(--safe-bot));max-width:680px;margin:0 auto;}
+  .wrap.no-tabs{padding-bottom:calc(30px + var(--safe-bot));}
+
+  /* Glass Cards */
+  .card{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .card-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;font-weight:800;font-size:14px;letter-spacing:.2px;}
+  .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;letter-spacing:.2px;}
+  .b-green{background:var(--green-bg);color:var(--green-text);border:1px solid rgba(52,211,153,.28);}
+  .b-amber{background:var(--amber-bg);color:var(--amber-text);border:1px solid rgba(251,191,36,.28);}
+  .b-red{background:var(--red-bg);color:var(--red-text);border:1px solid rgba(248,113,113,.28);}
+  .b-blue{background:var(--blue-bg);color:var(--blue-text);border:1px solid rgba(56,189,248,.28);}
+  .b-purple{background:var(--purple-bg);color:var(--purple-text);border:1px solid rgba(196,181,253,.28);}
+  .b-slate{background:var(--slate-bg);color:var(--slate-text);border:1px solid rgba(148,163,184,.2);}
+
+  .team-logo{width:22px;height:22px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));}
+  .team-logo-sm{width:18px;height:18px;object-fit:contain;flex-shrink:0;}
+  .team-logo-lg{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));}
+
+  /* Filter Chips */
+  .chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;}
   .chips::-webkit-scrollbar{display:none;}
-  .chip{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;}
-  .chip.active{background:var(--amber);color:#090d16;border-color:var(--amber);}
-  .bk-hdr{display:grid;grid-template-columns:minmax(0,1fr) 102px 102px;gap:6px;background:var(--teal-hdr);border:1px solid var(--teal-hdr-bd);color:#e2e8f0;padding:7px 12px;border-radius:11px;margin-bottom:8px;font-size:11px;font-weight:700;letter-spacing:.3px;}
-  .bk-hdr-c{text-align:center;border-left:1px solid rgba(255,255,255,.18);padding-left:4px;}
-  .bk-list{display:flex;flex-direction:column;gap:10px;}
-  .bk-card{border:1px solid var(--border);border-left:4px solid #64748b;border-radius:14px;cursor:pointer;background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:transform .12s ease;}
-  .bk-card.r-playable{border-left-color:var(--green);}
-  .bk-card.r-wait{border-left-color:var(--amber);}
-  .bk-card:active{transform:scale(.992);background:var(--card2);}
-  .bk-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--teal-sub);color:var(--muted);padding:6px 11px;font-size:11px;font-weight:700;border-bottom:1px solid var(--border);}
+  .chip{border:1px solid var(--border);background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer;transition:all .15s;}
+  .chip.active{background:linear-gradient(135deg,#10b981,#059669);color:#04120c;border-color:rgba(52,211,153,.6);box-shadow:0 0 14px rgba(16,185,129,.35);}
+
+  /* List View Bookmaker Cards */
+  .bk-hdr{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;gap:6px;background:var(--teal-hdr);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--teal-hdr-bd);color:#cbd5e1;padding:8px 12px;border-radius:13px;margin-bottom:10px;font-size:11px;font-weight:700;letter-spacing:.3px;}
+  .bk-hdr-c{text-align:center;border-left:1px solid rgba(255,255,255,.12);padding-left:4px;}
+  .bk-list{display:flex;flex-direction:column;gap:12px;}
+  .bk-card{position:relative;border:1px solid var(--border);border-radius:18px;cursor:pointer;background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:var(--shadow);overflow:hidden;transition:transform .14s ease, border-color .15s;}
+  .bk-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#475569;}
+  .bk-card.r-playable{border-color:rgba(52,211,153,.42);box-shadow:0 10px 28px rgba(0,0,0,.42), 0 0 22px rgba(16,185,129,.12);}
+  .bk-card.r-playable::before{background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 0 12px rgba(52,211,153,.75);}
+  .bk-card.r-wait{border-color:rgba(251,191,36,.32);}
+  .bk-card.r-wait::before{background:linear-gradient(180deg,#fbbf24,#d97706);}
+  .bk-card:active{transform:scale(.988);}
+  .bk-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--teal-sub);color:var(--muted);padding:7px 12px 7px 14px;font-size:11px;font-weight:700;border-bottom:1px solid var(--border);}
   .bk-meta-l{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .bk-meta-l .live-txt{color:var(--red-text);font-weight:800;}
-  .bk-meta-r{display:flex;align-items:center;gap:4px;flex-shrink:0;}
-  .bk-row{display:grid;grid-template-columns:minmax(0,1fr) 102px 102px;gap:6px;align-items:center;padding:7px 11px;}
-  .bk-row + .bk-row{padding-top:2px;padding-bottom:8px;}
+  .bk-meta-r{display:flex;align-items:center;gap:5px;flex-shrink:0;}
+  .bk-row{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;gap:6px;align-items:center;padding:8px 12px 5px 14px;}
+  .bk-row + .bk-row{padding-top:3px;padding-bottom:9px;}
   .bk-team-cell{display:flex;align-items:center;gap:6px;min-width:0;}
-  .bk-sq{width:20px;height:20px;border-radius:5px;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .bk-sq-h{background:#dc2626;}
-  .bk-sq-a{background:#0284c7;}
+  .bk-sq{width:18px;height:18px;border-radius:6px;color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .bk-sq-h{background:linear-gradient(135deg,#ef4444,#b91c1c);}
+  .bk-sq-a{background:linear-gradient(135deg,#38bdf8,#0284c7);}
   .bk-tname{font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bk-score{margin-left:auto;font-size:16px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;padding-left:4px;flex-shrink:0;}
-  .bk-line-cell{display:grid;grid-template-columns:1fr 34px;gap:4px;align-items:center;background:var(--box-bg);border:1px solid var(--border);border-radius:8px;padding:4px 6px;font-variant-numeric:tabular-nums;}
+  .bk-score{margin-left:auto;font-size:17px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;padding-left:4px;flex-shrink:0;}
+  .bk-line-cell{display:grid;grid-template-columns:1fr 34px;gap:4px;align-items:center;background:var(--box-bg);border:1px solid var(--border);border-radius:10px;padding:5px 7px;font-variant-numeric:tabular-nums;}
   .bk-num{text-align:right;font-size:13px;font-weight:800;color:var(--amber-text);white-space:nowrap;letter-spacing:-.2px;}
   .bk-num.tot{color:var(--text);}
   .bk-odds{text-align:right;font-size:11px;font-weight:700;color:var(--green-text);white-space:nowrap;}
-  .bk-odds.mkt{color:var(--muted);}
-  .bk-novig{padding:5px 11px;background:var(--teal-sub);color:var(--muted);font-size:11px;font-weight:600;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .bk-novig{padding:6px 12px 6px 14px;background:var(--teal-sub);color:var(--muted);font-size:11px;font-weight:600;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;}
   .bk-novig b{color:var(--text);}
   .bk-novig span.vig{color:var(--blue-text);font-weight:700;white-space:nowrap;}
-  .bk-tags-strip{padding:4px 11px 6px;display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-top:1px dashed var(--border);}
-  .bk-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px 9px;background:var(--card2);border-top:1px solid var(--border);font-size:12px;}
-  .bk-ft-l{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;}
-  .bk-pick{font-weight:700;color:var(--text);font-size:12px;}
-  .bk-edit-btn{border:1px solid rgba(245,158,11,.55);background:var(--amber-bg);color:var(--amber-text);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;flex-shrink:0;}
-  .bk-diff{padding:5px 11px 7px;background:var(--amber-bg);font-size:11px;font-weight:700;color:var(--amber-text);border-top:1px solid rgba(245,158,11,.3);}
+  .bk-tags-strip{padding:5px 12px 7px 14px;display:flex;flex-wrap:wrap;gap:5px;background:transparent;border-top:1px dashed var(--border);}
+  .bk-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 10px 14px;background:var(--card2);border-top:1px solid var(--border);font-size:12px;}
+  .bk-ft-l{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap;}
+  .bk-pick{font-weight:800;color:var(--text);font-size:12.5px;}
+  .bk-edit-btn{border:1px solid rgba(251,191,36,.45);background:var(--amber-bg);color:var(--amber-text);border-radius:9px;padding:5px 12px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;flex-shrink:0;}
+  .bk-diff{padding:6px 12px 7px 14px;background:var(--amber-bg);font-size:11px;font-weight:700;color:var(--amber-text);border-top:1px solid rgba(245,158,11,.3);}
   @media (max-width:380px){
     .bk-hdr,.bk-row{grid-template-columns:minmax(0,1fr) 90px 90px;gap:4px;}
     .bk-num{font-size:12px;}.bk-odds{font-size:10px;}.bk-tname{font-size:13px;}
     .bk-line-cell{grid-template-columns:1fr 30px;gap:2px;padding:4px 5px;}
   }
-  .detail-top{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);}
-  .sb-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;}
-  .sb-team-name{font-size:16px;font-weight:800;}
-  .sb-team-sub{font-size:11px;color:var(--muted);margin-top:2px;}
-  .sb-score-big{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:4px;}
-  .sb-mid{min-width:78px;}
-  .sb-state{font-size:13px;font-weight:800;}.sb-state.live{color:var(--red-text);}
-  .sb-clock{font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums;}
-  .gc-role{font-size:10px;font-weight:700;color:#fff;padding:1px 5px;border-radius:4px;vertical-align:middle;}
+
+  /* Detail Top Scoreboard (Apple Sports Team-Color Glow) */
+  .detail-top{position:relative;overflow:hidden;background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--border);border-radius:20px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .detail-top .accent-l,.detail-top .accent-r{position:absolute;top:14px;bottom:14px;width:4px;border-radius:99px;}
+  .detail-top .accent-l{left:0;}
+  .detail-top .accent-r{right:0;}
+  .sb-grid{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;}
+  .sb-team-box{display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .sb-team-name{font-size:16px;font-weight:900;display:inline-flex;align-items:center;gap:5px;}
+  .sb-team-sub{font-size:11px;color:var(--muted);}
+  .sb-score-big{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:2px;letter-spacing:-.5px;}
+  .sb-mid{min-width:82px;}
+  .sb-state{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);display:inline-block;}
+  .sb-state.live{color:#fff;background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 0 12px rgba(239,68,68,.55);}
+  .sb-clock{font-size:13px;color:var(--text);font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;}
+  .gc-role{font-size:10px;font-weight:800;color:#fff;padding:1px 5px;border-radius:5px;vertical-align:middle;}
   .gc-role.h{background:#dc2626;}.gc-role.a{background:#0284c7;}
-  .q-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}
-  .q-table th,.q-table td{border-top:1px solid var(--border);padding:6px 4px;}
-  .q-table th{color:var(--muted);font-weight:600;}
+  .q-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;}
+  .q-table th,.q-table td{border-top:1px solid var(--border);padding:7px 4px;}
+  .q-table th{color:var(--muted);font-weight:600;font-size:11px;}
   .q-table td:first-child,.q-table th:first-child{text-align:left;font-weight:700;}
+
+  /* Line Boxes & Timeline */
   .line-boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .line-box{background:var(--box-bg);border:1px solid var(--border);border-radius:11px;padding:9px;text-align:center;}
+  .line-box{background:var(--box-bg);border:1px solid var(--border);border-radius:13px;padding:10px;text-align:center;}
   .line-box.credit{background:var(--amber-bg);border-color:rgba(245,158,11,.45);}
-  .line-box.novig{background:var(--blue-bg);border-color:rgba(56,189,248,.4);margin-top:8px;}
-  .lb-title{font-size:11px;color:var(--muted);font-weight:600;}
-  .lb-main{font-size:15px;font-weight:800;margin-top:3px;color:var(--text);}
-  .lb-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+  .line-box.novig{background:var(--blue-bg);border-color:rgba(56,189,248,.35);margin-top:8px;}
+  .lb-title{font-size:11px;color:var(--muted);font-weight:700;}
+  .lb-main{font-size:15px;font-weight:800;margin-top:3px;color:var(--text);font-variant-numeric:tabular-nums;}
+  .lb-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;}
   .tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
-  .tl-cell{background:var(--box-bg);border:1px solid var(--border);border-radius:9px;padding:6px;text-align:center;}
-  .tl-k{font-size:10px;color:var(--muted);}.tl-v{font-size:12px;font-weight:800;color:var(--text);}.tl-t{font-size:9px;color:var(--muted);}
-  .shadow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;}
-  @media (max-width:420px){.shadow-grid{grid-template-columns:repeat(3,1fr);}}
-  .shadow-cell{background:var(--box-bg);border:1px solid var(--border);border-radius:8px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums;}
-  .shadow-cell .k{font-size:9px;color:var(--muted);}.shadow-cell .v{font-size:12px;font-weight:800;}
-  .diff-banner{margin-top:8px;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;background:var(--amber-bg);border:1px solid rgba(245,158,11,.4);color:var(--amber-text);}
-  .eval-banner{margin-top:7px;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--box-bg);border:1px solid var(--border);color:var(--text);}
-  .stat-row{display:grid;grid-template-columns:1fr 78px 1fr;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;font-variant-numeric:tabular-nums;}
-  .stat-row:last-child{border-bottom:none;}
-  .stat-l{text-align:left;font-weight:700;}.stat-c{text-align:center;font-size:11px;color:var(--muted);font-weight:600;}.stat-r{text-align:right;font-weight:700;}
-  .pick-hero{border-radius:14px;padding:13px;margin-bottom:10px;border:1.5px solid var(--border);background:var(--card);}
-  .pick-hero.playable{background:var(--green-bg);border-color:rgba(16,185,129,.45);}
-  .pick-hero.wait{background:var(--amber-bg);border-color:rgba(245,158,11,.45);}
-  .pick-hero.avoid{background:var(--card);border-color:var(--border);}
+  .tl-cell{background:var(--box-bg);border:1px solid var(--border);border-radius:11px;padding:7px 5px;text-align:center;}
+  .tl-k{font-size:10px;color:var(--muted);font-weight:700;}.tl-v{font-size:12px;font-weight:800;color:var(--text);margin-top:2px;}.tl-t{font-size:9px;color:var(--muted);margin-top:2px;}
+
+  /* Pick Hero Card (Glowing Emerald / Amber Glass + Edge Energy Bar) */
+  .pick-hero{position:relative;border-radius:20px;padding:15px;margin-bottom:12px;border:1px solid var(--border);background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:var(--shadow);}
+  .pick-hero.playable{background:linear-gradient(155deg, rgba(16,185,129,.22) 0%, rgba(12,24,36,.88) 58%, rgba(16,185,129,.12) 100%);border:1.5px solid rgba(52,211,153,.52);box-shadow:0 12px 34px rgba(0,0,0,.45), 0 0 32px rgba(16,185,129,.18);}
+  :root[data-theme="light"] .pick-hero.playable{background:linear-gradient(155deg,#d1fae5,#ecfdf5);border-color:#10b981;}
+  .pick-hero.wait{background:linear-gradient(155deg, rgba(245,158,11,.18) 0%, rgba(15,23,42,.88) 65%);border:1.5px solid rgba(251,191,36,.48);box-shadow:0 10px 28px rgba(0,0,0,.4), 0 0 24px rgba(245,158,11,.14);}
+  :root[data-theme="light"] .pick-hero.wait{background:linear-gradient(155deg,#fef3c7,#fffbeb);border-color:#f59e0b;}
   .ph-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
-  .ph-rating{font-size:18px;font-weight:900;}.ph-dir{font-size:16px;font-weight:800;margin-top:6px;}
-  .ph-meta{font-size:12px;color:var(--text);opacity:.92;margin-top:5px;line-height:1.5;}
-  .factor-table{width:100%;border-collapse:collapse;font-size:12px;}
-  .factor-table th,.factor-table td{padding:8px 4px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left;}
+  .ph-rating{font-size:21px;font-weight:900;letter-spacing:.3px;display:inline-flex;align-items:center;gap:7px;}
+  .pick-hero.playable .ph-rating{color:var(--green-text);}
+  .pick-hero.wait .ph-rating{color:var(--amber-text);}
+  .ph-dir-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .ph-dir{font-size:17px;font-weight:900;letter-spacing:.1px;}
+  .pick-hero.playable .ph-dir .hl{color:var(--green-text);}
+  .pick-hero.wait .ph-dir .hl{color:var(--amber-text);}
+  .odds-pill{background:rgba(255,255,255,.08);border:1px solid var(--border-strong);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .ph-meta{font-size:12.5px;color:var(--text);opacity:.92;margin-top:7px;line-height:1.55;}
+
+  /* Edge Energy Bar */
+  .edge-meter{margin-top:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+  .edge-track{flex:1;height:10px;border-radius:999px;background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.08);overflow:hidden;position:relative;}
+  :root[data-theme="light"] .edge-track{background:#e2e8f0;}
+  .edge-fill{height:100%;border-radius:999px;transition:width .4s ease;}
+  .edge-fill.playable{background:linear-gradient(90deg,#059669,#34d399,#6ee7b7);box-shadow:0 0 14px rgba(52,211,153,.75);}
+  .edge-fill.wait{background:linear-gradient(90deg,#d97706,#fbbf24);box-shadow:0 0 12px rgba(251,191,36,.6);}
+  .edge-fill.avoid{background:linear-gradient(90deg,#475569,#94a3b8);}
+  .edge-val{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .edge-val.playable{color:var(--green-text);}
+  .edge-val.wait{color:var(--amber-text);}
+  .edge-val.avoid{color:var(--muted);}
+
+  .rule-box{margin-top:10px;background:rgba(6,10,18,.55);border:1px solid var(--border);border-radius:11px;padding:8px 11px;font-size:11.5px;color:var(--slate-text);line-height:1.45;}
+  :root[data-theme="light"] .rule-box{background:#f8fafc;color:#475569;}
+
+  /* Shadow Model Grid */
+  .shadow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;}
+  @media (max-width:420px){.shadow-grid{grid-template-columns:repeat(3,1fr);}}
+  .shadow-cell{position:relative;background:var(--box-bg);border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;font-variant-numeric:tabular-nums;}
+  .shadow-cell .k{font-size:10px;color:var(--muted);font-weight:600;}.shadow-cell .v{font-size:14px;font-weight:900;margin-top:3px;}
+  .shadow-cell.main{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.52);box-shadow:0 0 14px rgba(16,185,129,.16);}
+  .shadow-cell.main .k{color:var(--green-text);font-weight:800;}
+  .shadow-cell.main::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--green-text);box-shadow:0 0 6px var(--green-text);}
+
+  .diff-banner{margin-top:8px;padding:9px 11px;border-radius:11px;font-size:12px;font-weight:600;background:var(--amber-bg);border:1px solid rgba(245,158,11,.4);color:var(--amber-text);}
+  .eval-banner{margin-top:7px;padding:9px 11px;border-radius:11px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--box-bg);border:1px solid var(--border);color:var(--text);}
+  .stat-row{display:grid;grid-template-columns:1fr 82px 1fr;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;font-variant-numeric:tabular-nums;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-l{text-align:left;font-weight:800;}.stat-c{text-align:center;font-size:11px;color:var(--muted);font-weight:600;}.stat-r{text-align:right;font-weight:800;}
+
+  .factor-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .factor-table th,.factor-table td{padding:9px 4px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left;}
+  .factor-table tr:last-child td{border-bottom:none;}
   .factor-table th{color:var(--muted);font-weight:700;font-size:11px;}
-  .factor-table td.imp{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .factor-table td.imp{text-align:right;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;}
   .pos{color:var(--green-text);}.neg{color:var(--red-text);}.neu{color:var(--muted);}
-  .warn-item{background:var(--amber-bg);border-left:3px solid var(--amber);padding:7px 9px;border-radius:6px;font-size:12px;color:var(--amber-text);margin-top:6px;}
-  .btn-row{display:flex;gap:8px;margin-top:10px;}
-  .btn{flex:1;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;background:var(--card2);color:var(--text);}
-  .btn.amber{background:var(--amber);color:#090d16;border-color:var(--amber);}.btn.light{background:var(--card);color:var(--text);border:1px solid var(--border);}.btn.danger{background:var(--red-bg);color:var(--red-text);border-color:rgba(239,68,68,.35);}
-  .link-val{color:var(--blue-text);text-decoration:underline;text-underline-offset:2px;font-weight:700;cursor:pointer;}
-  .data-table{width:100%;border-collapse:collapse;font-size:12px;}
-  .data-table th,.data-table td{padding:8px 5px;border-bottom:1px solid var(--border);text-align:center;}
-  .data-table th{color:var(--muted);font-weight:600;font-size:11px;}
+  .warn-item{background:var(--amber-bg);border:1px solid rgba(245,158,11,.35);border-left:3px solid var(--amber);padding:8px 10px;border-radius:9px;font-size:12px;color:var(--amber-text);margin-top:8px;}
+
+  .btn-row{display:flex;gap:9px;margin-top:12px;}
+  .btn{flex:1;border:1px solid var(--border-strong);border-radius:12px;padding:11px 12px;font-size:13px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.07);color:var(--text);transition:transform .1s, filter .15s;}
+  .btn:active{transform:scale(.97);}
+  .btn.amber{background:linear-gradient(135deg,rgba(245,158,11,.28),rgba(217,119,6,.18));color:#fde68a;border-color:rgba(251,191,36,.52);}
+  :root[data-theme="light"] .btn.amber{background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;border-color:#d97706;}
+  .btn.light{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border-strong);}
+  .btn.danger{background:var(--red-bg);color:var(--red-text);border-color:rgba(239,68,68,.38);}
+
+  .link-val{color:var(--blue-text);text-decoration:underline;text-underline-offset:3px;font-weight:800;cursor:pointer;}
+  .data-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;}
+  .data-table th,.data-table td{padding:9px 5px;border-bottom:1px solid var(--border);text-align:center;}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table th{color:var(--muted);font-weight:700;font-size:11px;}
   .data-table td:first-child,.data-table th:first-child{text-align:left;font-weight:700;}
-  .player-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}
-  .player-row:last-child{border-bottom:none;}.p-name{font-weight:700;font-size:13px;}.p-sub{color:var(--muted);font-size:11px;margin-top:2px;}
-  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;}
+  .player-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .player-row:last-child{border-bottom:none;}.p-name{font-weight:800;font-size:13.5px;}.p-sub{color:var(--muted);font-size:11.5px;margin-top:2px;}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px;}
   @media (min-width:520px){.kpi-grid{grid-template-columns:repeat(4,1fr);}}
-  .kpi-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;box-shadow:var(--shadow);}
-  .kpi-lbl{font-size:11px;color:var(--muted);}.kpi-val{font-size:17px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;}
-  .bt-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow);}
-  .bt-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;}.bt-sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5;}.bt-sub b{color:var(--text);}
-  .bt-exp{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);line-height:1.5;}.bt-exp b{color:var(--text);}
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--dark);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(8px + var(--safe-bot));}
-  .tab{background:transparent;border:none;color:var(--muted);font-size:12px;font-weight:700;padding:7px 2px;border-radius:9px;cursor:pointer;}
-  .tab.active{color:var(--amber);background:var(--amber-bg);}
-  .overlay{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.72);display:flex;align-items:flex-end;justify-content:center;}
-  .sheet{background:var(--card);color:var(--text);border-top:1px solid var(--border);width:100%;max-width:640px;max-height:90vh;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + var(--safe-bot));overflow-y:auto;}
-  .sheet-hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:8px;font-weight:800;font-size:15px;}
-  .form-lbl{font-size:12px;font-weight:700;color:var(--muted);margin:9px 0 4px;display:block;}
+  .kpi-box{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--border);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);}
+  .kpi-lbl{font-size:11px;color:var(--muted);font-weight:600;}.kpi-val{font-size:19px;font-weight:900;margin-top:3px;font-variant-numeric:tabular-nums;}
+  .bt-item{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1px solid var(--border);border-radius:16px;padding:12px 13px;margin-bottom:9px;cursor:pointer;box-shadow:var(--shadow);}
+  .bt-hd{display:flex;justify-content:space-between;align-items:center;gap:6px;}.bt-sub{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55;}.bt-sub b{color:var(--text);}
+  .bt-exp{margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);line-height:1.55;}.bt-exp b{color:var(--text);}
+
+  /* iOS Glass Bottom Tabbar */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--dark);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 8px calc(9px + var(--safe-bot));}
+  .tab{background:transparent;border:1px solid transparent;color:var(--muted);font-size:11px;font-weight:700;padding:6px 2px;border-radius:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s;}
+  .tab svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .tab.active{color:var(--green-text);background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.32);}
+
+  /* Modal Sheet */
+  .overlay{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;}
+  .sheet{background:var(--card-solid);color:var(--text);border-top:1px solid var(--border-strong);width:100%;max-width:640px;max-height:90vh;border-radius:22px 22px 0 0;padding:16px 15px calc(20px + var(--safe-bot));overflow-y:auto;box-shadow:0 -12px 36px rgba(0,0,0,.5);}
+  .sheet-hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--border);margin-bottom:10px;font-weight:800;font-size:15px;}
+  .form-lbl{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px;display:block;}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .inp{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;font-size:14px;font-weight:700;background:var(--box-bg);color:var(--text);}
+  .inp{width:100%;padding:10px 11px;border:1px solid var(--border-strong);border-radius:11px;font-size:14px;font-weight:800;background:var(--box-bg);color:var(--text);}
   .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
-  .seg button{padding:8px 6px;border:1px solid var(--border);border-radius:9px;background:var(--box-bg);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;}
-  .seg button.active{background:var(--amber);color:#090d16;border-color:var(--amber);}
-  .nudge-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;}
-  .nudge-btn{padding:6px 2px;border:1px solid var(--border);background:var(--box-bg);color:var(--text);border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;min-height:32px;}
+  .seg button{padding:9px 6px;border:1px solid var(--border);border-radius:11px;background:var(--box-bg);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;}
+  .seg button.active{background:linear-gradient(135deg,#10b981,#059669);color:#04120c;border-color:rgba(52,211,153,.6);}
+  .nudge-row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:7px;}
+  .nudge-btn{padding:7px 2px;border:1px solid var(--border);background:var(--box-bg);color:var(--text);border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;min-height:33px;}
   .nudge-btn:active{opacity:.8;}.nudge-btn.hl{background:var(--blue-bg);border-color:rgba(56,189,248,.35);color:var(--blue-text);}
   .odds-chips{display:flex;gap:4px;margin-top:5px;}
-  .odds-chip{flex:1;padding:4px 2px;border:1px solid var(--border);background:var(--box-bg);border-radius:6px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;}
-  .preview-box{margin-top:10px;background:var(--box-bg);border:1px solid var(--border);border-radius:9px;padding:9px;font-size:12px;line-height:1.5;color:var(--text);}
-  .muted-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:5px;}
-  .bt-status-line{margin-top:6px;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:700;background:var(--blue-bg);color:var(--blue-text);border:1px solid rgba(56,189,248,.35);word-break:break-all;}
+  .odds-chip{flex:1;padding:5px 2px;border:1px solid var(--border);background:var(--box-bg);border-radius:7px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;}
+  .preview-box{margin-top:11px;background:var(--box-bg);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;line-height:1.55;color:var(--text);}
+  .muted-note{font-size:11px;color:var(--muted);line-height:1.48;margin-top:6px;}
+  .bt-status-line{margin-top:7px;padding:7px 10px;border-radius:10px;font-size:11px;font-weight:700;background:var(--blue-bg);color:var(--blue-text);border:1px solid rgba(56,189,248,.35);word-break:break-all;}
   .bt-status-line.err{background:var(--red-bg);color:var(--red-text);border-color:rgba(239,68,68,.35);}
-  .empty{text-align:center;padding:34px 16px;color:var(--muted);font-size:13px;}
-  .toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-bot));transform:translateX(-50%);background:var(--dark2);color:#fff;border:1px solid var(--border);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:600;z-index:80;white-space:nowrap;box-shadow:var(--shadow);}
-  .toggle-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text);padding:5px 0;}
-  .log-item{padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}.log-item:last-child{border-bottom:none;}
+  .empty{text-align:center;padding:38px 16px;color:var(--muted);font-size:13px;}
+  .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-bot));transform:translateX(-50%);background:rgba(15,23,42,.95);backdrop-filter:blur(12px);color:#fff;border:1px solid var(--border-strong);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:80;white-space:nowrap;box-shadow:var(--shadow);}
+  .toggle-line{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text);padding:5px 0;}
+  .log-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}.log-item:last-child{border-bottom:none;}
 </style>
 </head>
 <body>
@@ -228,6 +318,43 @@
     OKC:"雷霆", ORL:"魔術", PHI:"76人", PHX:"太陽", PHO:"太陽", POR:"拓荒者",
     SAC:"國王", SAS:"馬刺", SA:"馬刺", TOR:"暴龍", UTA:"爵士", UTAH:"爵士",
     WAS:"巫師", WSH:"巫師"
+  };
+
+  const TEAM_LOGO_CODE = {
+    ATL:"atl", BOS:"bos", BKN:"bkn", BRK:"bkn", CHA:"cha", CHO:"cha",
+    CHI:"chi", CLE:"cle", DAL:"dal", DEN:"den", DET:"det", GSW:"gs", GS:"gs",
+    HOU:"hou", IND:"ind", LAC:"lac", LAL:"lal", MEM:"mem", MIA:"mia",
+    MIL:"mil", MIN:"min", NOP:"no", NO:"no", NYK:"ny", NY:"ny",
+    OKC:"okc", ORL:"orl", PHI:"phi", PHX:"phx", PHO:"phx", POR:"por",
+    SAC:"sac", SAS:"sa", SA:"sa", TOR:"tor", UTA:"utah", UTAH:"utah",
+    WAS:"wsh", WSH:"wsh"
+  };
+
+  const TEAM_COLOR = {
+    ATL:"#e03a3e", BOS:"#007a33", BKN:"#64748b", BRK:"#64748b", CHA:"#00788c", CHO:"#00788c",
+    CHI:"#ce1141", CLE:"#860038", DAL:"#00538c", DEN:"#0e2240", DET:"#c8102e", GSW:"#1d428a", GS:"#1d428a",
+    HOU:"#ce1141", IND:"#fdbb30", LAC:"#c8102e", LAL:"#552583", MEM:"#5d76a9", MIA:"#98002e",
+    MIL:"#00471b", MIN:"#236192", NOP:"#0c2340", NO:"#0c2340", NYK:"#f58426", NY:"#f58426",
+    OKC:"#007ac1", ORL:"#0077c0", PHI:"#006bb6", PHX:"#e56020", PHO:"#e56020", POR:"#e03a3e",
+    SAC:"#5a2d81", SAS:"#8a8d8f", SA:"#8a8d8f", TOR:"#ce1141", UTA:"#4b306a", UTAH:"#4b306a",
+    WAS:"#002b5c", WSH:"#002b5c"
+  };
+
+  function teamColor(abbr) {
+    return TEAM_COLOR[String(abbr || "").toUpperCase()] || "#38bdf8";
+  }
+  function teamLogoHtml(abbr, cls = "team-logo") {
+    const code = TEAM_LOGO_CODE[String(abbr || "").toUpperCase()];
+    if (!code) return "";
+    return `<img class="${cls}" src="https://a.espncdn.com/i/teamlogos/nba/500/${code}.png" alt="" loading="lazy" onerror="this.style.display='none'" />`;
+  }
+
+  const TAB_ICONS = {
+    live: `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h2m4 0h2M12 9v6"/></svg>`,
+    analysis: `<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M16 7h4v4"/></svg>`,
+    stats: `<svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m6 8v-5"/></svg>`,
+    players: `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3.5-6 7-6s7 2 7 6"/></svg>`,
+    log: `<svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>`
   };
 
   const PLAYER_ZH = {
@@ -318,16 +445,8 @@
     "F-C":"前鋒/中鋒", "C-F":"中鋒/前鋒", "PG":"控衛", "SG":"分衛", "SF":"小前鋒", "PF":"大前鋒"
   };
 
-  function trPlayer(en) {
-    if (!en) return "";
-    const t = String(en).trim();
-    return PLAYER_ZH[t] || t;
-  }
-  function trPos(p) {
-    if (!p) return "";
-    const t = String(p).trim().toUpperCase();
-    return POS_ZH[t] || p;
-  }
+  function trPlayer(en) { if (!en) return ""; const t = String(en).trim(); return PLAYER_ZH[t] || t; }
+  function trPos(p) { if (!p) return ""; const t = String(p).trim().toUpperCase(); return POS_ZH[t] || p; }
 
   const INJ_STATUS_ZH = {
     "Out":"缺陣", "Doubtful":"極可能缺陣", "Questionable":"賽前決定(GTD)",
@@ -926,9 +1045,7 @@
       const stats = a.stats || [];
       const rawName = a.athlete?.displayName || "";
       return {
-        rawName,
-        name: trPlayer(rawName),
-        pos: trPos(a.athlete?.position?.abbreviation || ""),
+        rawName, name: trPlayer(rawName), pos: trPos(a.athlete?.position?.abbreviation || ""),
         min: minIdx >= 0 ? (stats[minIdx] ?? "") : "", pts: ptsIdx >= 0 ? (stats[ptsIdx] ?? "") : "",
         reb: rebIdx >= 0 ? (stats[rebIdx] ?? "") : "", ast: astIdx >= 0 ? (stats[astIdx] ?? "") : ""
       };
@@ -1047,8 +1164,7 @@
         for (const inj of (blk.injuries || [])) {
           const rawName = inj.athlete?.displayName || "球員";
           out[key].push({
-            rawName,
-            name: trPlayer(rawName), pos: trPos(inj.athlete?.position?.abbreviation || ""),
+            rawName, name: trPlayer(rawName), pos: trPos(inj.athlete?.position?.abbreviation || ""),
             statusEn: inj.status || "", statusZh: INJ_STATUS_ZH[inj.status] || inj.status || "",
             detail: trInjuryText(inj.details?.detail || inj.details?.type || inj.shortComment || ""),
             ret: inj.details?.returnDate || ""
@@ -1428,9 +1544,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clearTimeout(state.timer);
     else Promise.allSettled([
-      loadFallbackJson(),
-      loadRemoteBacktest(),
-      fetchGamesForDate(state.selectedDate),
+      loadFallbackJson(), loadRemoteBacktest(), fetchGamesForDate(state.selectedDate),
       state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
     ]).then(() => { render(); scheduleRefresh(); });
   });
@@ -1440,9 +1554,12 @@
     const themeIcon = state.settings.theme === "dark" ? "☀️" : "🌙";
     if (state.view === "detail" && state.activeGameId) {
       const g = findGameById(state.activeGameId);
-      tb.innerHTML = `<div class="topbar-row"><button class="icon-btn" id="btnBack">← 返回</button><div class="brand" style="font-size:14px;overflow:hidden;text-overflow:ellipsis;">${g ? `${esc(g.home.zh)} 主 ${esc(g.twTime)} 客 ${esc(g.away.zh)}` : "比賽詳情"}</div><div style="display:flex;gap:5px;"><button class="icon-btn" id="btnTheme">${themeIcon}</button><button class="icon-btn" id="btnEditTop">盤口</button></div></div>`;
+      const titleHtml = g
+        ? `${teamLogoHtml(g.home.abbr, "team-logo-sm")}<span style="overflow:hidden;text-overflow:ellipsis;color:#fff;">${esc(g.home.zh)} 主 ${esc(g.twTime)} 客 ${esc(g.away.zh)}</span>${teamLogoHtml(g.away.abbr, "team-logo-sm")}`
+        : "比賽詳情";
+      tb.innerHTML = `<div class="topbar-row"><button class="icon-btn" id="btnBack">← 返回</button><div class="brand" style="font-size:13.5px;">${titleHtml}</div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="icon-btn" id="btnTheme">${themeIcon}</button><button class="icon-btn" id="btnEditTop">盤口</button></div></div>`;
       tabbar.classList.remove("hidden"); app.classList.remove("no-tabs");
-      tabbar.innerHTML = [["live","實況"],["analysis","分析"],["stats","數據"],["players","球員"],["log","紀錄"]].map(([k,lbl]) => `<button class="tab ${state.activeTab===k?"active":""}" data-tab="${k}">${lbl}</button>`).join("");
+      tabbar.innerHTML = [["live","實況"],["analysis","分析"],["stats","數據"],["players","球員"],["log","紀錄"]].map(([k,lbl]) => `<button class="tab ${state.activeTab===k?"active":""}" data-tab="${k}">${TAB_ICONS[k]}<span>${lbl}</span></button>`).join("");
       tabbar.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => {
           state.activeTab = btn.dataset.tab; render(); window.scrollTo(0,0);
@@ -1542,12 +1659,12 @@
           <div class="bk-card r-${ana.rating}" data-gid="${esc(g.id)}">
             <div class="bk-meta"><div class="bk-meta-l">${stTxt}${g.state === "in" ? `<span>· 總分 ${g.home.score + g.away.score}</span>` : ""}</div><div class="bk-meta-r">${srcBadge}${btBadge}</div></div>
             <div class="bk-row">
-              <div class="bk-team-cell"><span class="bk-sq bk-sq-h">主</span><span class="bk-tname">${esc(g.home.zh)}</span>${hRest ? `<span class="badge ${hRest.cls}">${hRest.text}</span>` : ""}${g.state !== "pre" ? `<span class="bk-score">${g.home.score}</span>` : ""}</div>
+              <div class="bk-team-cell">${teamLogoHtml(g.home.abbr, "team-logo")}<span class="bk-sq bk-sq-h">主</span><span class="bk-tname">${esc(g.home.zh)}</span>${hRest ? `<span class="badge ${hRest.cls}">${hRest.text}</span>` : ""}${g.state !== "pre" ? `<span class="bk-score">${g.home.score}</span>` : ""}</div>
               <div class="bk-line-cell"><div class="bk-num">${esc(homeSp)}</div><div class="bk-odds">${hkHomeStr}</div></div>
               <div class="bk-line-cell"><div class="bk-num tot">${esc(totDisp)}</div><div class="bk-odds">${hkOverStr}</div></div>
             </div>
             <div class="bk-row">
-              <div class="bk-team-cell"><span class="bk-sq bk-sq-a">客</span><span class="bk-tname">${esc(g.away.zh)}</span>${aRest ? `<span class="badge ${aRest.cls}">${aRest.text}</span>` : ""}${g.state !== "pre" ? `<span class="bk-score">${g.away.score}</span>` : ""}</div>
+              <div class="bk-team-cell">${teamLogoHtml(g.away.abbr, "team-logo")}<span class="bk-sq bk-sq-a">客</span><span class="bk-tname">${esc(g.away.zh)}</span>${aRest ? `<span class="badge ${aRest.cls}">${aRest.text}</span>` : ""}${g.state !== "pre" ? `<span class="bk-score">${g.away.score}</span>` : ""}</div>
               <div class="bk-line-cell"><div class="bk-num">${esc(awaySp)}</div><div class="bk-odds">${hkAwayStr}</div></div>
               <div class="bk-line-cell"><div class="bk-num tot"></div><div class="bk-odds">${hkUnderStr}</div></div>
             </div>
@@ -1560,7 +1677,7 @@
             ${(diffShow !== null && Math.abs(diffShow) >= 0.25) ? `<div class="bk-diff">⚠ 手動盤與 ${esc(provName)} ${diffLabel} <b>${Math.abs(diffShow).toFixed(2)} 分</b>（${esc(diffFav)}）</div>` : ""}
           </div>`;
       }).join("");
-      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:6px 2px;">※ 主列表已與雲端 v4 結論同步並於開打後凍結賽前評級；完整保留即時比分、單節分數、球員傷兵與技術統計。</div>`;
+      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:8px 4px;">※ 主列表已與雲端 v4 結論同步並於開打後凍結賽前評級；完整保留即時比分、單節分數、球員傷兵與技術統計。</div>`;
     }
     app.querySelectorAll(".chip").forEach(c => { c.onclick = () => { state.listFilter = c.dataset.f; render(); }; });
     app.querySelectorAll(".bk-edit-btn").forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); openManualModal(btn.dataset.edit); }; });
@@ -1580,15 +1697,35 @@
     const ana = analyzeGame(g), li = ana.lineInfo, fb = state.fallbackMap[g.id] || {}, sum = state.gameSummary[g.id]?.data;
     const maxQ = Math.max(4, g.home.linescores.length, g.away.linescores.length);
     const qHead = Array.from({ length: maxQ }, (_, i) => `<th>${i < 4 ? i + 1 : `OT${i - 3}`}</th>`).join("");
-    const qRow = (t) => `<tr><td>${esc(t.zh)}</td>${Array.from({ length: maxQ }, (_, i) => `<td>${t.linescores[i] ?? "-"}</td>`).join("")}<td style="font-weight:800;">${g.state === "pre" ? "-" : t.score}</td></tr>`;
+    const qRow = (t) => `<tr><td>${esc(t.zh)}</td>${Array.from({ length: maxQ }, (_, i) => `<td>${t.linescores[i] ?? "-"}</td>`).join("")}<td style="font-weight:900;">${g.state === "pre" ? "-" : t.score}</td></tr>`;
     const hRest = restBadgeInfo(ana.hSt, fb.home_b2b, fb.home_rest_days), aRest = restBadgeInfo(ana.aSt, fb.away_b2b, fb.away_rest_days);
-    const stateLabel = g.state === "in" ? `<span class="sb-state live">${esc(g.shortDetail || `Q${g.period}`)}</span>` : (g.state === "post" ? `<span class="sb-state">已結束</span>` : `<span class="sb-state">未開打</span>`);
+    const stateLabel = g.state === "in" ? `<span class="sb-state live">● ${esc(g.shortDetail || `Q${g.period}`)}</span>` : (g.state === "post" ? `<span class="sb-state">已結束</span>` : `<span class="sb-state">${esc(g.twTime)} 開賽</span>`);
+    const hc = teamColor(g.home.abbr), ac = teamColor(g.away.abbr);
+    const topBgStyle = state.settings.theme === "dark"
+      ? `background:linear-gradient(108deg, ${hc}30 0%, rgba(15,23,42,.82) 34%, rgba(15,23,42,.82) 66%, ${ac}30 100%);`
+      : "";
     const topScoreCard = `
-      <div class="detail-top">
+      <div class="detail-top" style="${topBgStyle}">
+        <div class="accent-l" style="background:${hc};box-shadow:0 0 12px ${hc};"></div>
+        <div class="accent-r" style="background:${ac};box-shadow:0 0 12px ${ac};"></div>
         <div class="sb-grid">
-          <div><div class="sb-team-name"><span class="gc-role h">主</span> ${esc(g.home.zh)}</div><div class="sb-team-sub">${ana.hSt ? `${ana.hSt.rec} (主${ana.hSt.homeRec})` : esc(g.home.recTotal)} ${hRest ? `· ${hRest.text}` : ""}</div><div class="sb-score-big">${g.state === "pre" ? "0" : g.home.score}</div></div>
-          <div class="sb-mid">${stateLabel}<div class="sb-clock">${g.state === "in" ? esc(g.displayClock) : esc(g.twTime)}</div><div style="font-size:11px;color:var(--muted);margin-top:3px;">${g.state === "pre" ? "尚未開打" : `總分 ${g.home.score + g.away.score}`}</div></div>
-          <div><div class="sb-team-name">${esc(g.away.zh)} <span class="gc-role a">客</span></div><div class="sb-team-sub">${ana.aSt ? `${ana.aSt.rec} (客${ana.aSt.roadRec})` : esc(g.away.recTotal)} ${aRest ? `· ${aRest.text}` : ""}</div><div class="sb-score-big">${g.state === "pre" ? "0" : g.away.score}</div></div>
+          <div class="sb-team-box">
+            ${teamLogoHtml(g.home.abbr, "team-logo-lg")}
+            <div class="sb-team-name"><span class="gc-role h">主</span> ${esc(g.home.zh)}</div>
+            <div class="sb-team-sub">${ana.hSt ? `${ana.hSt.rec} (主${ana.hSt.homeRec})` : esc(g.home.recTotal)} ${hRest ? `· ${hRest.text}` : ""}</div>
+            <div class="sb-score-big">${g.state === "pre" ? "-" : g.home.score}</div>
+          </div>
+          <div class="sb-mid">
+            ${stateLabel}
+            <div class="sb-clock">${g.state === "in" ? esc(g.displayClock) : (g.state === "pre" ? "尚未開打" : `總分 ${g.home.score + g.away.score}`)}</div>
+            ${g.state === "in" ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;">總分 ${g.home.score + g.away.score}</div>` : ""}
+          </div>
+          <div class="sb-team-box">
+            ${teamLogoHtml(g.away.abbr, "team-logo-lg")}
+            <div class="sb-team-name">${esc(g.away.zh)} <span class="gc-role a">客</span></div>
+            <div class="sb-team-sub">${ana.aSt ? `${ana.aSt.rec} (客${ana.aSt.roadRec})` : esc(g.away.recTotal)} ${aRest ? `· ${aRest.text}` : ""}</div>
+            <div class="sb-score-big">${g.state === "pre" ? "-" : g.away.score}</div>
+          </div>
         </div>
         <table class="q-table"><thead><tr><th>隊伍</th>${qHead}<th>總</th></tr></thead><tbody>${qRow(g.home)}${qRow(g.away)}</tbody></table>
       </div>`;
@@ -1675,6 +1812,14 @@
     const ruleTxt = li.activeSpreadParsed.valid ? creditRuleHint(li.activeFavSide === "home" ? g.home.zh : g.away.zh, li.activeFavSide === "home" ? g.away.zh : g.home.zh, li.activeSpreadParsed, false) : "";
     const baseTag = li.activeSource === "manual" ? "以手動盤計算" : `以 ${shortProvider(li.market.provider)} 換算盤計算`;
 
+    const absEdge = ana.edge !== null ? Math.abs(ana.edge) : 0;
+    const edgePct = clamp(Math.round((absEdge / 4.8) * 100), 6, 100);
+    const edgeBarHtml = ana.edge !== null ? `
+      <div class="edge-meter">
+        <div class="edge-track"><div class="edge-fill ${ana.rating}" style="width:${edgePct}%;"></div></div>
+        <div class="edge-val ${ana.rating}">+${absEdge.toFixed(1)} 分</div>
+      </div>` : "";
+
     let shadowHtml = "";
     if (btRec && btRec.shadowModels) {
       const sm = btRec.shadowModels;
@@ -1685,7 +1830,7 @@
           <div class="shadow-grid">
             <div class="shadow-cell"><div class="k">原始</div><div class="v">${fmtM(sm.rawMargin)}</div></div>
             <div class="shadow-cell"><div class="k">純SRS</div><div class="v">${fmtM(sm.srsMargin)}</div></div>
-            <div class="shadow-cell" style="border-color:rgba(56,189,248,.45);"><div class="k">主用(三分)</div><div class="v" style="color:var(--blue-text);">${fmtM(sm.srs3ptMargin)}</div></div>
+            <div class="shadow-cell main"><div class="k">主用(三分)</div><div class="v">${fmtM(sm.srs3ptMargin)}</div></div>
             <div class="shadow-cell"><div class="k">+疲勞</div><div class="v">${fmtM(sm.withFatigueMargin)}</div></div>
             <div class="shadow-cell"><div class="k">+ATS</div><div class="v">${fmtM(sm.withAtsMargin)}</div></div>
           </div>
@@ -1695,15 +1840,21 @@
 
     return `
       <div class="pick-hero ${ana.rating}">
-        <div class="ph-top"><div class="ph-rating">${esc(ana.ratingZh)} <span class="badge b-purple" style="vertical-align:middle;">v4</span></div><span class="badge ${li.activeSource === "manual" ? "b-amber" : "b-blue"}">${esc(baseTag)}</span></div>
-        <div class="ph-dir">建議方向：${esc(ana.pickText)}</div>
-        <div class="ph-meta">
-          水位：<b>${fmtHk(ana.pickSpreadHk)}</b>${ana.pickSpreadHkRaw !== null && li.activeSource === "market" ? `（原盤 ${fmtHk(ana.pickSpreadHkRaw)}）` : ""}<br>
+        <div class="ph-top">
+          <div class="ph-rating">${esc(ana.ratingZh)} <span class="badge ${ana.rating==="playable"?"b-green":"b-purple"}">v4</span></div>
+          <span class="badge ${li.activeSource === "manual" ? "b-amber" : "b-blue"}">${esc(baseTag)}</span>
+        </div>
+        <div class="ph-dir-row">
+          <div class="ph-dir">建議方向：<span class="hl">${esc(ana.pickText)}</span></div>
+          <div class="odds-pill">水位 ${fmtHk(ana.pickSpreadHk)}${ana.pickSpreadHkRaw !== null && li.activeSource === "market" ? ` (原${fmtHk(ana.pickSpreadHkRaw)})` : ""}</div>
+        </div>
+        <div class="ph-meta num">
           模型預估主隊分差：<b>${ana.modelMargin >= 0 ? "+" : ""}${ana.modelMargin.toFixed(1)}</b> 分
           ${ana.edge !== null ? ` ｜ 相對空間：<b>${ana.edge >= 0 ? "+" : ""}${ana.edge.toFixed(1)}</b> 分` : ""}
-          <br>${esc(ana.summaryText)}
         </div>
-        ${ruleTxt ? `<div class="muted-note" style="color:var(--text);opacity:.85;">實際過盤規則：${esc(ruleTxt)}</div>` : ""}
+        ${edgeBarHtml}
+        <div class="ph-meta" style="margin-top:4px;">${esc(ana.summaryText)}</div>
+        ${ruleTxt ? `<div class="rule-box">實際過盤規則：${esc(ruleTxt)}</div>` : ""}
         ${ana.warnings.map(w => `<div class="warn-item">⚠ ${esc(w)}</div>`).join("")}
         <div class="btn-row"><button class="btn amber" id="btnLockSnap">${isManualLocked ? "更新本機手動鎖定" : "🔒 手動鎖定進回測"}</button><button class="btn light" id="btnEditOdds2">填手動盤口</button></div>
       </div>
@@ -1712,12 +1863,17 @@
         <div class="card-hd"><span>詳細推論明細</span></div>
         <table class="factor-table">
           <thead><tr><th>因子</th><th>數據對照</th><th style="text-align:right;">主隊影響</th></tr></thead>
-          <tbody>${ana.factors.map(f => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(f.label)}</td><td>${esc(f.valText)}<div style="font-size:11px;color:var(--muted);">${esc(f.note)}</div></td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${Number(f.impact).toFixed(2)}` : Number(f.impact).toFixed(2))}</td></tr>`).join("")}</tbody>
+          <tbody>${ana.factors.map(f => {
+            const noteHtml = /樣本收集|累積中/.test(f.note || "")
+              ? `<span class="badge b-amber" style="margin-top:4px;">${esc(f.note)}</span>`
+              : `<div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(f.note)}</div>`;
+            return `<tr><td style="font-weight:800;white-space:nowrap;">${esc(f.label)}</td><td><span class="num" style="font-weight:700;">${esc(f.valText)}</span>${noteHtml}</td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${Number(f.impact).toFixed(2)}` : Number(f.impact).toFixed(2))}</td></tr>`;
+          }).join("")}</tbody>
         </table>
       </div>
       <div class="card">
         <div class="card-hd"><span>大小分輔助參考</span></div>
-        <div style="font-size:13px;">盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（大 ${fmtHk(li.overHk)} / 小 ${fmtHk(li.underHk)}）<br>模型預估總分：<b>${ana.totalPred !== null ? ana.totalPred.toFixed(1) : "--"}</b> 分<br>方向參考：<b>${esc(ana.totalHint)}</b></div>
+        <div style="font-size:13px;line-height:1.6;" class="num">盤口：<b>${li.activeTotalParsed.valid ? esc(li.activeTotalParsed.display) : "--"}</b>（大 ${fmtHk(li.overHk)} / 小 ${fmtHk(li.underHk)}）<br>模型預估總分：<b>${ana.totalPred !== null ? ana.totalPred.toFixed(1) : "--"}</b> 分<br>方向參考：<b>${esc(ana.totalHint)}</b></div>
       </div>`;
   }
 
@@ -1861,10 +2017,10 @@
     }
 
     app.innerHTML = `
-      <div class="card" style="padding:9px 12px;">
+      <div class="card" style="padding:11px 14px;">
         <div class="toggle-line"><span><b>本機自動鎖定</b>（平時建議關閉，以雲端為主）</span><input type="checkbox" id="chkAutoLock" ${state.settings.autoLock ? "checked" : ""} /></div>
         <div class="bt-status-line ${state.btLoadError ? "err" : ""}">雲端狀態：${esc(state.btLoadStatus)}</div>
-        <div class="muted-note" style="margin-top:4px;">目前合併：<b>雲端 ${cloudCount} 筆</b> · <b>本機 ${localCount} 筆</b>。相同場次優先採用雲端（手動鎖定會覆蓋）。</div>
+        <div class="muted-note" style="margin-top:5px;">目前合併：<b>雲端 ${cloudCount} 筆</b> · <b>本機 ${localCount} 筆</b>。相同場次優先採用雲端（手動鎖定會覆蓋）。</div>
       </div>
       <div class="kpi-grid">
         <div class="kpi-box"><div class="kpi-lbl">已結算 / 總數</div><div class="kpi-val">${settled.length} / ${list.length}</div></div>
@@ -1882,12 +2038,12 @@
         const srcLabel = r.sourceType === "cloud" ? "雲端" : (r.sourceType === "local_manual" ? "本機手動" : "本機自動");
         const srcCls = r.sourceType === "cloud" ? "b-blue" : (r.sourceType === "local_manual" ? "b-amber" : "b-slate");
         const verTag = r.modelVer === "v4_lean_quant" ? "v4" : (r.modelVer === "v2_novig" ? "v2" : "v1");
-        const verBadge = `<span class="badge ${verTag==="v4"?"b-blue":(verTag==="v2"?"b-purple":"b-slate")}">${verTag}</span>`;
+        const verBadge = `<span class="badge ${verTag==="v4"?"b-green":(verTag==="v2"?"b-purple":"b-slate")}">${verTag}</span>`;
         return `
           <div class="bt-item" data-btid="${esc(r.gameId)}">
             <div class="bt-hd"><div><b>${esc(r.homeZh)}(主) vs ${esc(r.awayZh)}(客)</b> <span style="font-size:11px;color:var(--muted);">${esc(r.dateKey)}</span></div><span class="badge ${r.settled ? resCls : "b-blue"}">${r.settled ? `${esc(r.resultLabel)} (${Number(r.profit)>=0?"+":""}${Number(r.profit).toFixed(2)}u)` : "待結算"}</span></div>
             <div class="bt-sub"><span class="badge ${srcCls}">${srcLabel}</span> ${verBadge} <span class="badge ${ratCls}">${esc(r.ratingZh)}</span> <b>${esc(r.pickText)}</b> · 水位 ${fmtHk(r.spreadHk)}${r.spreadHkDefaulted ? "(預設)" : ""} · ${esc(r.lineSource)}${r.settled ? `｜比分 <b>${r.homeScore}:${r.awayScore}</b>` : ""}</div>
-            <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${(r.tags || []).map(t => `<span class="badge b-slate">${esc(t)}</span>`).join("")}</div>
+            <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;">${(r.tags || []).map(t => `<span class="badge b-slate">${esc(t)}</span>`).join("")}</div>
             ${exp ? `<div class="bt-exp">
               <div><b>來源：</b>${srcLabel} ｜ <b>最新鎖定：</b>${esc(r.lockedAt)}${r.firstLockedAt && r.firstLockedAt !== r.lockedAt ? ` ｜ <b>首次鎖定：</b>${esc(r.firstLockedAt)}` : ""}</div>
               ${r.clvFromFirst !== undefined && r.clvFromFirst !== null ? `<div><b>CLV（首見→收盤）：</b>${Number(r.clvFromFirst)>=0?"+":""}${Number(r.clvFromFirst).toFixed(2)} 分${r.clvFromT60 != null ? ` ｜ <b>T-60 CLV：</b>${Number(r.clvFromT60)>=0?"+":""}${Number(r.clvFromT60).toFixed(2)} 分` : ""}</div>` : ""}
@@ -1897,7 +2053,7 @@
               <div style="margin-top:4px;"><b>當時推論：</b>${esc(r.summaryText)}</div>
               ${(r.factors || []).map(x => `<div style="margin-top:3px;">· ${esc(x.label)}：${esc(x.valText)}（${x.impact>0?"+":""}${x.impact}）</div>`).join("")}
               ${(r.warnings || []).map(w => `<div style="margin-top:3px;color:var(--amber-text);">⚠ ${esc(w)}</div>`).join("")}
-            </div>` : `<div style="font-size:11px;color:var(--muted);margin-top:4px;">點此展開當時「為什麼這樣推」明細 ▾</div>`}
+            </div>` : `<div style="font-size:11px;color:var(--muted);margin-top:5px;">點此展開當時「為什麼這樣推」明細 ▾</div>`}
           </div>`;
       }).join("")}
       <div class="card" style="display:flex;gap:8px;align-items:center;justify-content:space-between;"><span style="font-size:12px;color:var(--muted);">ROI：<b>${roi}</b></span><button class="mini-btn" style="color:var(--red-text);border-color:rgba(239,68,68,.4);" id="btnClearLocalBt">清除本機紀錄</button></div>`;
