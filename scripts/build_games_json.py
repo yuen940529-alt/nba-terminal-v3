@@ -268,7 +268,9 @@ def send_telegram(text):
         )
         return resp.ok
     except Exception as exc:
-        print(f"[TG 錯誤] {exc}")
+        safe_err = re.sub(r"(/bot)[^/\s'\"]+", r"\1***", str(exc))
+        safe_err = safe_err.replace(TG_TOKEN, "***") if TG_TOKEN else safe_err
+        print(f"[TG 錯誤] {safe_err}")
         return False
 
 
@@ -1181,7 +1183,10 @@ def maybe_fetch_odds_api(st, now_ts, now_tw, has_any_pregame, has_soon_pregame):
             f"&markets={markets}&bookmakers={bookmakers}&oddsFormat=american"
         )
         resp = requests.get(url, timeout=15)
-        resp.raise_for_status()
+        if not resp.ok:
+            safe_msg = f"HTTP_{resp.status_code}"
+            print(f"[Odds API 失敗] {safe_msg}")
+            return False, safe_msg
         rem_hdr = resp.headers.get("x-requests-remaining")
         used_hdr = resp.headers.get("x-requests-used")
         if rem_hdr is not None:
@@ -1197,8 +1202,10 @@ def maybe_fetch_odds_api(st, now_ts, now_tw, has_any_pregame, has_soon_pregame):
             st["odds_cache"] = {it.get("id", ""): it for it in items if it.get("id")}
         return True, "fetched"
     except Exception as exc:
-        print(f"[Odds API 失敗] {exc}")
-        return False, str(exc)[:100]
+        safe_err = re.sub(r"(apiKey=)[^&\s'\"]+", r"\1***", str(exc), flags=re.IGNORECASE)
+        safe_err = safe_err.replace(ODDS_API_KEY, "***") if ODDS_API_KEY else safe_err
+        print(f"[Odds API 失敗] {safe_err}")
+        return False, safe_err[:100]
 
 
 def compute_team_basic(team_id, team_abbr, target_et_key, today_home_abbr, team_sched_cache, srs_teams):
