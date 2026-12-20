@@ -1067,11 +1067,58 @@
     return { home: [], away: [] };
   }
 
-  // ===== 前端量化分析引擎（與雲端 v4 並存顯示） =====
+  // ===== 前端量化分析引擎（優先採用雲端 v4 結論，開打後自動凍結） =====
   function analyzeGame(g) {
+    const lineInfoPre = mergeGameOdds(g);
+    const cloudBt = getAllBacktestRecords().find(r => String(r.gameId) === String(g.id) && r.sourceType === "cloud");
+    if (cloudBt && cloudBt.rating && (lineInfoPre.activeSource !== "manual" || g.state === "in" || g.state === "post")) {
+      const hSt = computeTeamStats(g.home.id, g.etDateKey);
+      const aSt = computeTeamStats(g.away.id, g.etDateKey);
+      const inj = getInjuriesForGame(g);
+      const isFrozen = (g.state === "in" || g.state === "post");
+      let totalPred = null, totalEdge = null, totalHint = "--";
+      if (hSt && aSt) {
+        const sTot = ((hSt.avgPf + aSt.avgPa) / 2) + ((aSt.avgPf + hSt.avgPa) / 2);
+        const lTot = ((hSt.l10Pf + aSt.l10Pa) / 2) + ((aSt.l10Pf + hSt.l10Pa) / 2);
+        totalPred = Number((sTot * 0.65 + lTot * 0.35).toFixed(1));
+        const evalTot = lineInfoPre.activeTotalParsed.valid ? lineInfoPre.activeTotalParsed.eff : null;
+        if (evalTot !== null) {
+          totalEdge = Number((totalPred - evalTot).toFixed(1));
+          if (Math.abs(totalEdge) < 3.0) totalHint = "貼盤（大小分不建議硬追）";
+          else totalHint = totalEdge > 0 ? `偏大分（空間 +${totalEdge.toFixed(1)}）` : `偏小分（空間 ${totalEdge.toFixed(1)}）`;
+        }
+      }
+      return {
+        modelVer: cloudBt.modelVer || MODEL_VER,
+        rating: cloudBt.rating,
+        ratingZh: cloudBt.ratingZh || (cloudBt.rating === "playable" ? "可碰" : (cloudBt.rating === "wait" ? "觀望" : "不可碰")),
+        sideKey: cloudBt.sideKey || null,
+        sideType: cloudBt.sideType || "",
+        pickTeam: cloudBt.pickIsHome ? g.home : g.away,
+        pickIsHome: Boolean(cloudBt.pickIsHome),
+        isFavPick: Boolean(cloudBt.isFavPick),
+        pickText: cloudBt.pickText || "雲端紀錄",
+        pickSpreadHk: parseNum(cloudBt.spreadHk) ?? CREDIT_SPREAD_HK,
+        pickSpreadHkRaw: null,
+        pickSpreadHkDefaulted: Boolean(cloudBt.spreadHkDefaulted),
+        evalIsNoVig: true,
+        evalHomeEff: parseNum(cloudBt.spreadEffHome),
+        modelMargin: parseNum(cloudBt.modelMargin) ?? 0,
+        edge: parseNum(cloudBt.edge),
+        marketEffHome: parseNum(cloudBt.spreadEffHome),
+        totalPred, totalEdge, totalHint,
+        factors: Array.isArray(cloudBt.factors) ? cloudBt.factors : [],
+        tags: Array.isArray(cloudBt.tags) ? cloudBt.tags : [],
+        warnings: Array.isArray(cloudBt.warnings) ? cloudBt.warnings : [],
+        waitReasons: [],
+        summaryText: `${isFrozen ? "【已凍結賽前結論】" : ""}${cloudBt.summaryText || ""}`,
+        lineInfo: lineInfoPre, inj, hSt, aSt
+      };
+    }
+
     const hSt = computeTeamStats(g.home.id, g.etDateKey);
     const aSt = computeTeamStats(g.away.id, g.etDateKey);
-    const lineInfo = mergeGameOdds(g);
+    const lineInfo = lineInfoPre;
     const inj = getInjuriesForGame(g);
     const factors = [], warnings = [], tags = [];
 
@@ -1372,9 +1419,9 @@
     const games = state.gamesByDate[state.selectedDate] || [];
     const hasLive = (state.view === "detail" && state.activeGameId) ? findGameById(state.activeGameId)?.state === "in" : games.some(g => g.state === "in");
     state.timer = setTimeout(async () => {
-      if (state.view === "detail" && state.activeGameId) await Promise.all([loadFallbackJson(), fetchGamesForDate(state.selectedDate), fetchGameSummary(state.activeGameId)]);
+      if (state.view === "detail" && state.activeGameId) await Promise.all([loadFallbackJson(), loadRemoteBacktest(), fetchGamesForDate(state.selectedDate), fetchGameSummary(state.activeGameId)]);
       else if (state.view === "backtest") await Promise.allSettled([loadRemoteBacktest(), fetchGamesForDate(state.selectedDate)]);
-      else await Promise.allSettled([loadFallbackJson(), fetchGamesForDate(state.selectedDate)]);
+      else await Promise.allSettled([loadFallbackJson(), loadRemoteBacktest(), fetchGamesForDate(state.selectedDate)]);
       render(); scheduleRefresh();
     }, hasLive ? 20000 : 60000);
   }
@@ -1382,8 +1429,8 @@
     if (document.hidden) clearTimeout(state.timer);
     else Promise.allSettled([
       loadFallbackJson(),
+      loadRemoteBacktest(),
       fetchGamesForDate(state.selectedDate),
-      state.view === "backtest" ? loadRemoteBacktest() : Promise.resolve(),
       state.view === "detail" && state.activeGameId ? fetchGameSummary(state.activeGameId) : Promise.resolve()
     ]).then(() => { render(); scheduleRefresh(); });
   });
@@ -1481,7 +1528,6 @@
           ? `歐美差 ${Math.abs(li.market.sharpDiff).toFixed(1)}`
           : (nv.valid ? `原水 ${fmtHk(li.market.homeHk)}/${fmtHk(li.market.awayHk)}` : "");
 
-        // v4 標籤條（Steam、異常偏差、主力GTD、疲勞、盤舊）
         const v4Badges = [];
         if (fb.steam_signal) v4Badges.push(`<span class="badge b-blue">⚡ Steam訊號</span>`);
         if (fb.pin_age_min !== null && fb.pin_age_min !== undefined && fb.pin_age_min >= 30 && g.state === "pre") v4Badges.push(`<span class="badge b-amber">盤舊 ${Math.round(fb.pin_age_min)}分</span>`);
@@ -1514,7 +1560,7 @@
             ${(diffShow !== null && Math.abs(diffShow) >= 0.25) ? `<div class="bk-diff">⚠ 手動盤與 ${esc(provName)} ${diffLabel} <b>${Math.abs(diffShow).toFixed(2)} 分</b>（${esc(diffFav)}）</div>` : ""}
           </div>`;
       }).join("");
-      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:6px 2px;">※ 已完整保留即時比分、單節分數、球員傷兵與技術統計，並整合雲端 v4（SRS / 三分回歸 / 異常偏差與 Steam 警示）。</div>`;
+      app.innerHTML = chipHtml + tableHdr + `<div class="bk-list">${rowsHtml}</div>` + `<div class="muted-note" style="padding:6px 2px;">※ 主列表已與雲端 v4 結論同步並於開打後凍結賽前評級；完整保留即時比分、單節分數、球員傷兵與技術統計。</div>`;
     }
     app.querySelectorAll(".chip").forEach(c => { c.onclick = () => { state.listFilter = c.dataset.f; render(); }; });
     app.querySelectorAll(".bk-edit-btn").forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); openManualModal(btn.dataset.edit); }; });
@@ -1663,10 +1709,10 @@
       </div>
       ${shadowHtml}
       <div class="card">
-        <div class="card-hd"><span>詳細推論明細（前端即時試算）</span></div>
+        <div class="card-hd"><span>詳細推論明細</span></div>
         <table class="factor-table">
           <thead><tr><th>因子</th><th>數據對照</th><th style="text-align:right;">主隊影響</th></tr></thead>
-          <tbody>${ana.factors.map(f => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(f.label)}</td><td>${esc(f.valText)}<div style="font-size:11px;color:var(--muted);">${esc(f.note)}</div></td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${f.impact.toFixed(2)}` : f.impact.toFixed(2))}</td></tr>`).join("")}</tbody>
+          <tbody>${ana.factors.map(f => `<tr><td style="font-weight:700;white-space:nowrap;">${esc(f.label)}</td><td>${esc(f.valText)}<div style="font-size:11px;color:var(--muted);">${esc(f.note)}</div></td><td class="imp ${f.impact > 0 ? "pos" : (f.impact < 0 ? "neg" : "neu")}">${f.impact === 0 ? "—": (f.impact > 0 ? `+${Number(f.impact).toFixed(2)}` : Number(f.impact).toFixed(2))}</td></tr>`).join("")}</tbody>
         </table>
       </div>
       <div class="card">
@@ -1780,7 +1826,6 @@
     const avgClv = clvArr.length ? (clvArr.reduce((a,b) => a+b, 0) / clvArr.length) : null;
     const tagsAvail = ["B2B","大幅變盤","跨盤落差","深盤","傷兵GTD","Steam訊號","異常偏差"];
 
-    // v4 分桶統計表
     let bucketCardHtml = "";
     const bs = state.remoteBucketSummary;
     if (bs) {
