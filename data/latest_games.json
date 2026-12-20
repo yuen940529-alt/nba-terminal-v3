@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 09:33:12",
+  "updated_at_tw": "2026-12-20 10:13:33",
   "api_credits_remaining": 18591,
   "health": {
     "status": "ok",
@@ -8,37 +8,37 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2026-12-20 09:33:12",
     "api_credits_remaining": 18591,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 15,
-      "w": 9,
+      "n": 16,
+      "w": 10,
       "l": 6,
       "p": 0,
-      "winRate": 0.6,
-      "profitCredit": 2.43,
-      "roiCredit": 0.162,
-      "profitReal": 2.43,
-      "roiReal": 0.162,
-      "avgClvFirst": null
+      "winRate": 0.625,
+      "profitCredit": 3.38,
+      "roiCredit": 0.2112,
+      "profitReal": 3.38,
+      "roiReal": 0.2112,
+      "avgClvFirst": 0.332
     },
     "byRating": {
       "playable": {
-        "n": 1,
-        "w": 1,
+        "n": 2,
+        "w": 2,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 0.95,
+        "profitCredit": 1.9,
         "roiCredit": 0.95,
-        "profitReal": 0.95,
+        "profitReal": 1.9,
         "roiReal": 0.95,
-        "avgClvFirst": null
+        "avgClvFirst": 0.332
       },
       "wait": {
         "n": 9,
@@ -103,16 +103,16 @@
         "avgClvFirst": null
       },
       "3.5-4.8": {
-        "n": 1,
-        "w": 1,
+        "n": 2,
+        "w": 2,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 0.95,
+        "profitCredit": 1.9,
         "roiCredit": 0.95,
-        "profitReal": 0.95,
+        "profitReal": 1.9,
         "roiReal": 0.95,
-        "avgClvFirst": null
+        "avgClvFirst": 0.332
       },
       ">4.8": {
         "n": 5,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.26,
-        "roiCredit": -0.0325,
-        "profitReal": -0.26,
-        "roiReal": -0.0325,
-        "avgClvFirst": null
+        "winRate": 0.5556,
+        "profitCredit": 0.69,
+        "roiCredit": 0.0767,
+        "profitReal": 0.69,
+        "roiReal": 0.0767,
+        "avgClvFirst": 0.332
       },
       "mid_deep": {
         "n": 5,
@@ -203,15 +203,15 @@
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 0,
-        "w": 0,
+        "n": 1,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "winRate": null,
-        "profitCredit": 0.0,
-        "roiCredit": null,
-        "profitReal": 0.0,
-        "roiReal": null,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
@@ -227,15 +227,15 @@
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 0,
-        "w": 0,
+        "n": 1,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "winRate": null,
-        "profitCredit": 0.0,
-        "roiCredit": null,
-        "profitReal": 0.0,
-        "roiReal": null,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
         "avgClvFirst": null
       }
     }
@@ -246,11 +246,11 @@
       "league": "NBA",
       "tw_date_key": "2026-12-20",
       "tw_time": "07:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "黃蜂",
       "away_zh": "拓荒者",
       "home_score": 108.0,
-      "away_score": 111.0,
+      "away_score": 119.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 4.0,
@@ -314,7 +314,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 09:33:12"
+      "updated_at_tw": "2026-12-20 10:13:33"
     },
     {
       "id": "401910146",
@@ -324,8 +324,8 @@
       "state": "in",
       "home_zh": "老鷹",
       "away_zh": "魔術",
-      "home_score": 65.0,
-      "away_score": 56.0,
+      "home_score": 88.0,
+      "away_score": 84.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -3.5,
@@ -390,7 +390,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 09:33:12"
+      "updated_at_tw": "2026-12-20 10:13:33"
     },
     {
       "id": "401910147",
@@ -400,8 +400,8 @@
       "state": "in",
       "home_zh": "獨行俠",
       "away_zh": "公牛",
-      "home_score": 31.0,
-      "away_score": 15.0,
+      "home_score": 60.0,
+      "away_score": 45.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -5.5,
@@ -469,30 +469,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 09:33:12"
+      "updated_at_tw": "2026-12-20 10:13:33"
     },
     {
       "id": "401910148",
       "league": "NBA",
       "tw_date_key": "2026-12-20",
       "tw_time": "10:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "金塊",
       "away_zh": "湖人",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 5.0,
+      "away_score": 6.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": -7.0,
       "open_home_spread": -2.5,
-      "total": 232.5,
-      "home_spread_odds": 1.0,
-      "away_spread_odds": 0.91,
-      "us_avg_spread": -7.17,
-      "sharp_diff": 0.17,
-      "ml_home_prob": 0.6914,
-      "ml_implied_spread": -5.45,
-      "pin_age_min": 0.3,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 三分回歸修正(+1.0)、較首見基準移動 1.0 分，但觸發「推薦側B2B、獨贏背離1.5、推薦側4天3戰、推薦側連客3」 → 偏向 湖人 受讓（+7+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 受讓（+7+75）",
@@ -550,7 +550,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-20 09:33:12"
+      "updated_at_tw": "2026-12-20 10:13:33"
     }
   ]
 }

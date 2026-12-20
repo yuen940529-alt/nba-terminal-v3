@@ -1,31 +1,31 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 09:33:12",
+  "updated_at_tw": "2026-12-20 10:13:33",
   "bucket_summary": {
     "overall": {
-      "n": 15,
-      "w": 9,
+      "n": 16,
+      "w": 10,
       "l": 6,
       "p": 0,
-      "winRate": 0.6,
-      "profitCredit": 2.43,
-      "roiCredit": 0.162,
-      "profitReal": 2.43,
-      "roiReal": 0.162,
-      "avgClvFirst": null
+      "winRate": 0.625,
+      "profitCredit": 3.38,
+      "roiCredit": 0.2112,
+      "profitReal": 3.38,
+      "roiReal": 0.2112,
+      "avgClvFirst": 0.332
     },
     "byRating": {
       "playable": {
-        "n": 1,
-        "w": 1,
+        "n": 2,
+        "w": 2,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 0.95,
+        "profitCredit": 1.9,
         "roiCredit": 0.95,
-        "profitReal": 0.95,
+        "profitReal": 1.9,
         "roiReal": 0.95,
-        "avgClvFirst": null
+        "avgClvFirst": 0.332
       },
       "wait": {
         "n": 9,
@@ -90,16 +90,16 @@
         "avgClvFirst": null
       },
       "3.5-4.8": {
-        "n": 1,
-        "w": 1,
+        "n": 2,
+        "w": 2,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 0.95,
+        "profitCredit": 1.9,
         "roiCredit": 0.95,
-        "profitReal": 0.95,
+        "profitReal": 1.9,
         "roiReal": 0.95,
-        "avgClvFirst": null
+        "avgClvFirst": 0.332
       },
       ">4.8": {
         "n": 5,
@@ -116,16 +116,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.26,
-        "roiCredit": -0.0325,
-        "profitReal": -0.26,
-        "roiReal": -0.0325,
-        "avgClvFirst": null
+        "winRate": 0.5556,
+        "profitCredit": 0.69,
+        "roiCredit": 0.0767,
+        "profitReal": 0.69,
+        "roiReal": 0.0767,
+        "avgClvFirst": 0.332
       },
       "mid_deep": {
         "n": 5,
@@ -190,15 +190,15 @@
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 0,
-        "w": 0,
+        "n": 1,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "winRate": null,
-        "profitCredit": 0.0,
-        "roiCredit": null,
-        "profitReal": 0.0,
-        "roiReal": null,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
@@ -214,15 +214,15 @@
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 0,
-        "w": 0,
+        "n": 1,
+        "w": 1,
         "l": 0,
         "p": 0,
-        "winRate": null,
-        "profitCredit": 0.0,
-        "roiCredit": null,
-        "profitReal": 0.0,
-        "roiReal": null,
+        "winRate": 1.0,
+        "profitCredit": 0.95,
+        "roiCredit": 0.95,
+        "profitReal": 0.95,
+        "roiReal": 0.95,
         "avgClvFirst": null
       }
     }
@@ -763,13 +763,13 @@
       "firstLockedAt": "12/19 12:09",
       "firstPickText": "拓荒者 讓分（5-50）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 108,
+      "awayScore": 119,
+      "resultCode": "W",
+      "resultLabel": "全贏",
+      "profit": 0.95,
+      "profitRealHk": 0.95
     },
     {
       "modelVer": "v2_novig",
