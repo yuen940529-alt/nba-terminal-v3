@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-20 07:55:29",
+  "updated_at_tw": "2026-12-20 08:41:49",
   "bucket_summary": {
     "overall": {
       "n": 15,
@@ -247,7 +247,7 @@
       "clvHome": 1.19,
       "clvForPick": -1.19,
       "clvFromFirst": -1.19,
-      "clvFromT60": null,
+      "clvFromT60": -0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1797706045.7,
@@ -261,10 +261,21 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
+        "t60": {
+          "ts": 1797727309.5,
+          "tsTw": "12/20 08:41",
+          "effHome": -6.852,
+          "spreadRaw": -7.0,
+          "spreadStr": "7+25",
+          "homeHk": 0.97,
+          "awayHk": 0.93,
+          "vigPct": 2.6,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
         "closing": {
-          "ts": 1797724529.2,
-          "tsTw": "12/20 07:55",
+          "ts": 1797727309.5,
+          "tsTw": "12/20 08:41",
           "effHome": -6.852,
           "spreadRaw": -7.0,
           "spreadStr": "7+25",
@@ -288,20 +299,16 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "湖人 受讓（+7+25）",
-      "modelMargin": 2.02,
-      "edge": -4.83,
-      "edgeBucket": ">4.8",
+      "modelMargin": 3.71,
+      "edge": -3.14,
+      "edgeBucket": "2.2-3.5",
       "tags": [
-        "B2B",
-        "主力GTD",
-        "異常偏差"
+        "B2B"
       ],
       "warnings": [
         "推薦側B2B",
-        "主力GTD(1)",
         "推薦側4天3戰",
-        "推薦側連客3",
-        "異常偏差(先查新聞)"
+        "推薦側連客3"
       ],
       "fatigueFlags": [
         "湖人4天3戰",
@@ -312,14 +319,14 @@
       "shadowModels": {
         "rawMargin": -3.34,
         "srsMargin": -0.93,
-        "srs3ptMargin": 2.02,
-        "withFatigueMargin": 3.87,
-        "withAtsMargin": 2.02
+        "srs3ptMargin": 3.71,
+        "withFatigueMargin": 5.56,
+        "withAtsMargin": 3.71
       },
       "atsShadowAdv": 0.0,
-      "injNewCount": 2,
+      "injNewCount": 4,
       "injLongTermCount": 1,
-      "coreGtdCount": 1,
+      "coreGtdCount": 0,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -335,9 +342,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "金塊-1.16 / 湖人-3.08",
-          "impact": 1.92,
-          "note": "Trevon Brazile(輪替-1.2|近5場) / Luka Doncic(主力-3.1|近3場)"
+          "valText": "金塊-1.16 / 湖人-4.77",
+          "impact": 3.61,
+          "note": "Trevon Brazile(輪替-1.2|近5場) / Adou Thiero(輪替-0.5|近5場) / Matisse Thybulle(主力-1.1|近5場) / Luka Doncic(主力-3.1|近3場)"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -346,8 +353,8 @@
           "note": "僅影子記帳 主1場/客1場"
         }
       ],
-      "summaryText": "因為 三分回歸修正(+1.0)、較首見基準移動 1.2 分，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/20 07:55",
+      "summaryText": "因為 湖人:Adou Thiero(Out)、湖人:Matisse Thybulle(Out) 新列缺陣、三分回歸修正(+1.0)、較首見基準移動 1.2 分，但觸發「推薦側B2B、推薦側4天3戰、推薦側連客3」 → 偏向 湖人 受讓（+7+25），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/20 08:41",
       "firstLockedAt": "12/19 12:51",
       "firstPickText": "湖人 受讓（+4+75）",
       "manualLock": false,
@@ -370,15 +377,15 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
       "spreadStr": "6+75",
-      "spreadEffHome": -5.574,
+      "spreadEffHome": -5.648,
       "firstSpread": "6-25",
       "firstEffHome": -6.168,
       "closingSpread": "6+75",
-      "closingEffHome": -5.574,
-      "clvHome": -0.594,
-      "clvForPick": -0.594,
-      "clvFromFirst": -0.594,
-      "clvFromT60": 0.0,
+      "closingEffHome": -5.648,
+      "clvHome": -0.52,
+      "clvForPick": -0.52,
+      "clvFromFirst": -0.52,
+      "clvFromT60": 0.074,
       "pinSnapshots": {
         "first": {
           "ts": 1797706045.7,
@@ -405,23 +412,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797724529.2,
-          "tsTw": "12/20 07:55",
-          "effHome": -5.574,
+          "ts": 1797727309.5,
+          "tsTw": "12/20 08:41",
+          "effHome": -5.648,
           "spreadRaw": -5.5,
           "spreadStr": "6+75",
-          "homeHk": 0.94,
-          "awayHk": 0.96,
+          "homeHk": 0.93,
+          "awayHk": 0.97,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "6+75",
-      "fairEffHome": -5.574,
+      "fairEffHome": -5.648,
       "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.94,
+      "realJuiceHk": 0.93,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -430,15 +437,13 @@
       "isFavPick": true,
       "pickIsHome": true,
       "pickText": "獨行俠 讓分（6+75）",
-      "modelMargin": 9.32,
-      "edge": 3.75,
+      "modelMargin": 10.11,
+      "edge": 4.46,
       "edgeBucket": "3.5-4.8",
       "tags": [
-        "B2B",
-        "主力GTD"
+        "B2B"
       ],
       "warnings": [
-        "主力GTD(1)",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -451,14 +456,14 @@
       "shadowModels": {
         "rawMargin": 8.31,
         "srsMargin": 9.23,
-        "srs3ptMargin": 9.32,
-        "withFatigueMargin": 9.32,
-        "withAtsMargin": 9.32
+        "srs3ptMargin": 10.11,
+        "withFatigueMargin": 10.11,
+        "withAtsMargin": 10.11
       },
       "atsShadowAdv": 0.0,
-      "injNewCount": 3,
+      "injNewCount": 4,
       "injLongTermCount": 4,
-      "coreGtdCount": 1,
+      "coreGtdCount": 0,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -474,9 +479,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "獨行俠-3.45 / 公牛-1.34",
-          "impact": -2.11,
-          "note": "Kyrie Irving(主力-1.6|近3場) / P.J. Washington(主力-1.8|近3場) / Jalen Smith(主力-1.3|近5場)"
+          "valText": "獨行俠-3.45 / 公牛-2.13",
+          "impact": -1.32,
+          "note": "Kyrie Irving(主力-1.6|近3場) / P.J. Washington(主力-1.8|近3場) / Noa Essengue(輪替-0.8|近4場) / Jalen Smith(主力-1.3|近5場)"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -485,8 +490,8 @@
           "note": "僅影子記帳 主1場/客1場"
         }
       ],
-      "summaryText": "因為 公牛:Jalen Smith(Out)、公牛:Caleb Wilson(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 獨行俠 讓分（6+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/20 07:55",
+      "summaryText": "因為 公牛:Noa Essengue(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「推薦側4天3戰」 → 偏向 獨行俠 讓分（6+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/20 08:41",
       "firstLockedAt": "12/19 12:09",
       "firstPickText": "獨行俠 讓分（6-75）",
       "manualLock": false,
