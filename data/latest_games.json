@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-21 11:15:30",
+  "updated_at_tw": "2026-12-21 12:21:44",
   "api_credits_remaining": 18495,
   "health": {
     "status": "ok",
@@ -16,16 +16,16 @@
   },
   "bucket_summary": {
     "overall": {
-      "n": 26,
-      "w": 17,
-      "l": 9,
+      "n": 28,
+      "w": 18,
+      "l": 10,
       "p": 0,
-      "winRate": 0.6538,
-      "profitCredit": 7.03,
-      "roiCredit": 0.2704,
-      "profitReal": 6.96,
-      "roiReal": 0.2677,
-      "avgClvFirst": -0.272
+      "winRate": 0.6429,
+      "profitCredit": 6.98,
+      "roiCredit": 0.2493,
+      "profitReal": 6.87,
+      "roiReal": 0.2454,
+      "avgClvFirst": -0.509
     },
     "byRating": {
       "playable": {
@@ -41,16 +41,16 @@
         "avgClvFirst": -0.334
       },
       "wait": {
-        "n": 15,
-        "w": 10,
-        "l": 5,
+        "n": 17,
+        "w": 11,
+        "l": 6,
         "p": 0,
-        "winRate": 0.6667,
-        "profitCredit": 4.38,
-        "roiCredit": 0.292,
-        "profitReal": 4.32,
-        "roiReal": 0.288,
-        "avgClvFirst": -0.517
+        "winRate": 0.6471,
+        "profitCredit": 4.33,
+        "roiCredit": 0.2547,
+        "profitReal": 4.23,
+        "roiReal": 0.2488,
+        "avgClvFirst": -0.841
       },
       "avoid": {
         "n": 8,
@@ -91,16 +91,16 @@
         "avgClvFirst": -1.194
       },
       "2.2-3.5": {
-        "n": 3,
+        "n": 4,
         "w": 2,
-        "l": 1,
+        "l": 2,
         "p": 0,
-        "winRate": 0.6667,
-        "profitCredit": 0.9,
-        "roiCredit": 0.3,
-        "profitReal": 0.88,
-        "roiReal": 0.2933,
-        "avgClvFirst": -0.533
+        "winRate": 0.5,
+        "profitCredit": -0.1,
+        "roiCredit": -0.025,
+        "profitReal": -0.12,
+        "roiReal": -0.03,
+        "avgClvFirst": -1.043
       },
       "3.5-4.8": {
         "n": 3,
@@ -115,16 +115,16 @@
         "avgClvFirst": -0.094
       },
       ">4.8": {
-        "n": 6,
-        "w": 4,
+        "n": 7,
+        "w": 5,
         "l": 2,
         "p": 0,
-        "winRate": 0.6667,
-        "profitCredit": 1.68,
-        "roiCredit": 0.28,
-        "profitReal": 1.68,
-        "roiReal": 0.28,
-        "avgClvFirst": 0.409
+        "winRate": 0.7143,
+        "profitCredit": 2.63,
+        "roiCredit": 0.3757,
+        "profitReal": 2.59,
+        "roiReal": 0.37,
+        "avgClvFirst": -0.324
       }
     },
     "bySpreadBucket": {
@@ -141,16 +141,16 @@
         "avgClvFirst": 0.076
       },
       "mid_deep": {
-        "n": 7,
-        "w": 6,
-        "l": 1,
+        "n": 9,
+        "w": 7,
+        "l": 2,
         "p": 0,
-        "winRate": 0.8571,
-        "profitCredit": 4.64,
-        "roiCredit": 0.6629,
-        "profitReal": 4.64,
-        "roiReal": 0.6629,
-        "avgClvFirst": -1.194
+        "winRate": 0.7778,
+        "profitCredit": 4.59,
+        "roiCredit": 0.51,
+        "profitReal": 4.55,
+        "roiReal": 0.5056,
+        "avgClvFirst": -1.505
       },
       "deep_fav": {
         "n": 3,
@@ -179,63 +179,63 @@
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 3,
-        "w": 3,
-        "l": 0,
+        "n": 5,
+        "w": 4,
+        "l": 1,
         "p": 0,
-        "winRate": 1.0,
-        "profitCredit": 2.85,
-        "roiCredit": 0.95,
-        "profitReal": 2.85,
-        "roiReal": 0.95,
+        "winRate": 0.8,
+        "profitCredit": 2.8,
+        "roiCredit": 0.56,
+        "profitReal": 2.8,
+        "roiReal": 0.56,
         "avgClvFirst": null
       },
       "srsMargin": {
-        "n": 4,
-        "w": 4,
-        "l": 0,
+        "n": 6,
+        "w": 5,
+        "l": 1,
         "p": 0,
-        "winRate": 1.0,
-        "profitCredit": 3.8,
-        "roiCredit": 0.95,
-        "profitReal": 3.8,
-        "roiReal": 0.95,
+        "winRate": 0.8333,
+        "profitCredit": 3.75,
+        "roiCredit": 0.625,
+        "profitReal": 3.75,
+        "roiReal": 0.625,
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 5,
+        "n": 6,
         "w": 4,
-        "l": 1,
+        "l": 2,
         "p": 0,
-        "winRate": 0.8,
-        "profitCredit": 2.8,
-        "roiCredit": 0.56,
-        "profitReal": 2.8,
-        "roiReal": 0.56,
+        "winRate": 0.6667,
+        "profitCredit": 1.8,
+        "roiCredit": 0.3,
+        "profitReal": 1.8,
+        "roiReal": 0.3,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
-        "n": 2,
+        "n": 3,
         "w": 2,
-        "l": 0,
+        "l": 1,
         "p": 0,
-        "winRate": 1.0,
-        "profitCredit": 1.9,
-        "roiCredit": 0.95,
-        "profitReal": 1.9,
-        "roiReal": 0.95,
+        "winRate": 0.6667,
+        "profitCredit": 0.9,
+        "roiCredit": 0.3,
+        "profitReal": 0.9,
+        "roiReal": 0.3,
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 5,
+        "n": 6,
         "w": 4,
-        "l": 1,
+        "l": 2,
         "p": 0,
-        "winRate": 0.8,
-        "profitCredit": 2.8,
-        "roiCredit": 0.56,
-        "profitReal": 2.8,
-        "roiReal": 0.56,
+        "winRate": 0.6667,
+        "profitCredit": 1.8,
+        "roiCredit": 0.3,
+        "profitReal": 1.8,
+        "roiReal": 0.3,
         "avgClvFirst": null
       }
     }
@@ -312,7 +312,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910150",
@@ -386,7 +386,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910151",
@@ -464,7 +464,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910152",
@@ -540,7 +540,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910153",
@@ -617,7 +617,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910154",
@@ -696,7 +696,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910155",
@@ -775,18 +775,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910156",
       "league": "NBA",
       "tw_date_key": "2026-12-21",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "塞爾提克",
       "away_zh": "活塞",
-      "home_score": 106.0,
-      "away_score": 101.0,
+      "home_score": 118.0,
+      "away_score": 115.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -8.5,
@@ -850,18 +850,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910157",
       "league": "NBA",
       "tw_date_key": "2026-12-21",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "公鹿",
       "away_zh": "勇士",
-      "home_score": 91.0,
-      "away_score": 99.0,
+      "home_score": 101.0,
+      "away_score": 116.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 8.0,
@@ -927,7 +927,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     },
     {
       "id": "401910158",
@@ -937,8 +937,8 @@
       "state": "in",
       "home_zh": "快艇",
       "away_zh": "溜馬",
-      "home_score": 7.0,
-      "away_score": 8.0,
+      "home_score": 67.0,
+      "away_score": 67.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 4.5,
@@ -1005,7 +1005,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-21 11:15:30"
+      "updated_at_tw": "2026-12-21 12:21:44"
     }
   ]
 }
