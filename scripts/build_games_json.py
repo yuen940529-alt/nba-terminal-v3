@@ -467,7 +467,7 @@ def load_backtest_log():
 
 
 def build_team_ats_stats(bt_map):
-    """計算各隊近期 ATS 淨勝盤分與深盤履約統計（v4 僅供影子紀錄與分桶驗證，不直接硬加進主模型）"""
+    """計算各隊近期 ATS 淨勝盤分與深盤履約統計（v4 僅供影子紀錄、明細觀察與分桶驗證，不直接硬加進主模型）"""
     team_games = {}
     settled = [
         r for r in bt_map.values()
@@ -550,7 +550,14 @@ def build_bucket_summary(bt_map):
     by_edge = {k: [] for k in ("<1.5", "1.5-2.2", "2.2-3.5", "3.5-4.8", ">4.8")}
     by_spread = {k: [] for k in ("normal", "mid_deep", "deep_fav", "deep_dog")}
 
-    shadow_keys = ("rawMargin", "srsMargin", "srs3ptMargin", "withFatigueMargin", "withAtsMargin")
+    shadow_keys = (
+        "rawMargin",
+        "srsMargin",
+        "srs3ptMargin",
+        "withDualHcaMargin",
+        "withFatigueMargin",
+        "withAtsMargin",
+    )
     shadow_rows = {k: [] for k in shadow_keys}
 
     for r in settled:
@@ -584,7 +591,7 @@ def build_bucket_summary(bt_map):
             sk = "deep_fav" if r.get("isFavPick") else "deep_dog"
         by_spread[sk].append(r)
 
-        # 影子模型回測（比較 |影子預期差 + 盤口| >= 2.2 時的假設戰績）
+        # 影子模型回測（比較 |影子預期差 + 盤口| 落在 2.2~4.8 時的假設戰績）
         sm = r.get("shadowModels") or {}
         h_sc, a_sc = r.get("homeScore"), r.get("awayScore")
         if eff_h is not None and h_sc is not None and a_sc is not None:
@@ -1584,7 +1591,7 @@ def _clean_inj_display(entry):
     return re.sub(r"#\d+", "", entry)
 
 
-def build_causal_verdict(g, prev, spread, pin_move, nv, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff, eff_note, steam):
+def build_causal_verdict(g, prev, spread, pin_move, nv, edge, rating_zh, pick_text, risk_flags, inj_out, sharp_diff, eff_note, steam, starter_notes=None):
     causes = []
     prev_out = set((prev or {}).get("inj_out_flat") or [])
     curr_out_flat = (
@@ -1594,6 +1601,8 @@ def build_causal_verdict(g, prev, spread, pin_move, nv, edge, rating_zh, pick_te
     newly_out = [x for x in curr_out_flat if x not in prev_out]
     if newly_out:
         causes.append(f"{'、'.join(newly_out[:2])} 新列缺陣")
+    if starter_notes:
+        causes.append("、".join(starter_notes[:2]))
     if eff_note:
         causes.append(eff_note)
     if sharp_diff is not None and abs(sharp_diff) >= 0.5:
@@ -1630,6 +1639,8 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
     raw_margin = 0.0
     srs_base = 0.0
     dyn_hca = HOME_COURT_BASE
+    dual_hca = HOME_COURT_BASE
+    dual_hca_delta = 0.0
     rest_b2b_adv = 0.0
     extra_fatigue_shadow = 0.0
     three_pt_adv = 0.0
@@ -1652,11 +1663,24 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
 
         raw_margin = round(raw_strength + HOME_COURT_BASE + raw_form + rest_b2b_adv, 2)
 
-        # 動態主場（小樣本大幅縮水回 2.4，上限 1.6~3.4）
+        # 動態主場（主用維持僅看主隊、小樣本縮水回 2.4、上限 1.6~3.4）
         if h_st["home_n"] >= 5 and h_st["road_n"] >= 5:
             raw_hca = (h_st["home_margin"] - h_st["road_margin"]) / 2.0
             w_h = min(0.30, min(h_st["home_n"], h_st["road_n"]) / 25.0)
             dyn_hca = round(clamp(HOME_COURT_BASE * (1.0 - w_h) + raw_hca * w_h, 1.6, 3.4), 2)
+
+        # 雙邊動態主場（影子欄位驗證用，同時納入客隊的主客場落差）
+        dual_hca = dyn_hca
+        h_min_n = min(h_st["home_n"], h_st["road_n"])
+        a_min_n = min(a_st["home_n"], a_st["road_n"])
+        h_raw_hca = ((h_st["home_margin"] - h_st["road_margin"]) / 2.0) if h_min_n >= 5 else HOME_COURT_BASE
+        a_raw_hca = ((a_st["home_margin"] - a_st["road_margin"]) / 2.0) if a_min_n >= 5 else HOME_COURT_BASE
+        valid_ns = [x for x in (h_min_n, a_min_n) if x >= 5]
+        if valid_ns:
+            avg_raw_hca = (h_raw_hca + a_raw_hca) / 2.0
+            w_dual = min(0.30, min(valid_ns) / 25.0)
+            dual_hca = round(clamp(HOME_COURT_BASE * (1.0 - w_dual) + avg_raw_hca * w_dual, 1.2, 3.8), 2)
+            dual_hca_delta = round(dual_hca - dyn_hca, 2)
 
         # SRS 主核心（若暫缺則退回原始強度）
         if h_st.get("srs") is not None and a_st.get("srs") is not None:
@@ -1702,6 +1726,16 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
     h_ats_adj = (h_ats.get("avg_ats_margin", 0.0) * min(1.0, h_ats_n / 10.0)) if h_ats_n >= 5 else 0.0
     a_ats_adj = (a_ats.get("avg_ats_margin", 0.0) * min(1.0, a_ats_n / 10.0)) if a_ats_n >= 5 else 0.0
     ats_shadow_adv = round(clamp((h_ats_adj - a_ats_adj) * 0.18, -1.2, 1.2), 2)
+    deep_ats_stats = {
+        "home_deep_fav_n": h_ats.get("deep_fav_n", 0),
+        "home_deep_fav_rate": h_ats.get("deep_fav_rate"),
+        "home_deep_dog_n": h_ats.get("deep_dog_n", 0),
+        "home_deep_dog_rate": h_ats.get("deep_dog_rate"),
+        "away_deep_fav_n": a_ats.get("deep_fav_n", 0),
+        "away_deep_fav_rate": a_ats.get("deep_fav_rate"),
+        "away_deep_dog_n": a_ats.get("deep_dog_n", 0),
+        "away_deep_dog_rate": a_ats.get("deep_dog_rate"),
+    }
 
     # 3. 抗噪傷兵加權 + 單一主力 GTD 偵測
     h_inj_w, h_inj_notes, h_new_n, h_lt_n = compute_injury_weight(inj_out["home"], h_recent_active)
@@ -1712,6 +1746,35 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
     a_core_gtd = detect_core_gtd(inj_gtd["away"], a_recent_active)
     core_gtd_all = [f"{g['home']['zh']}:{n}" for n in h_core_gtd] + [f"{g['away']['zh']}:{n}" for n in a_core_gtd]
 
+    # 4. 先發名單追蹤與臨時換人偵測
+    starters_obj = starters or {"home": [], "away": []}
+    h_starters = sorted({s.strip() for s in (starters_obj.get("home") or []) if s and s.strip()})
+    a_starters = sorted({s.strip() for s in (starters_obj.get("away") or []) if s and s.strip()})
+    prev_is_pre = bool(prev and prev.get("is_pregame"))
+    prev_h_st = sorted({s.strip() for s in ((prev or {}).get("starters_home") or []) if s and s.strip()})
+    prev_a_st = sorted({s.strip() for s in ((prev or {}).get("starters_away") or []) if s and s.strip()})
+    starter_notes = []
+    starter_swapped = False
+    if prev_is_pre:
+        if not prev_h_st and h_starters:
+            starter_notes.append(f"{g['home']['zh']}先發已公布")
+        elif prev_h_st and h_starters and set(prev_h_st) != set(h_starters):
+            added_h = [x for x in h_starters if x not in prev_h_st]
+            rem_h = [x for x in prev_h_st if x not in h_starters]
+            starter_notes.append(f"{g['home']['zh']}先發異動({'/'.join(added_h[:2]) or '調整'}替{'/'.join(rem_h[:2]) or '原'})")
+            starter_swapped = True
+        if not prev_a_st and a_starters:
+            starter_notes.append(f"{g['away']['zh']}先發已公布")
+        elif prev_a_st and a_starters and set(prev_a_st) != set(a_starters):
+            added_a = [x for x in a_starters if x not in prev_a_st]
+            rem_a = [x for x in prev_a_st if x not in a_starters]
+            starter_notes.append(f"{g['away']['zh']}先發異動({'/'.join(added_a[:2]) or '調整'}替{'/'.join(rem_a[:2]) or '原'})")
+            starter_swapped = True
+    if starter_swapped:
+        tags.append("先發異動")
+    elif h_starters and a_starters:
+        tags.append("先發已出")
+
     # 主推薦模型分差（精實版：SRS + 動態主場 + 三分回歸 + B2B + 突發傷兵）
     srs_only_margin = round(srs_base + dyn_hca + rest_b2b_adv, 2) if (h_st and a_st) else 0.0
     model_margin = round(srs_base + dyn_hca + three_pt_adv + rest_b2b_adv + inj_adv, 2) if (h_st and a_st) else 0.0
@@ -1719,6 +1782,7 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
         "rawMargin": raw_margin,
         "srsMargin": srs_only_margin,
         "srs3ptMargin": model_margin,
+        "withDualHcaMargin": round(model_margin + dual_hca_delta, 2),
         "withFatigueMargin": round(model_margin + extra_fatigue_shadow, 2),
         "withAtsMargin": round(model_margin + ats_shadow_adv, 2),
     }
@@ -1844,7 +1908,7 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
 
     verdict = build_causal_verdict(
         g, prev, spread, pin_move, nv, edge, rating_zh, pick_text,
-        risk_flags, inj_out, sharp_diff, eff_note, steam,
+        risk_flags, inj_out, sharp_diff, eff_note, steam, starter_notes=starter_notes,
     )
     fair_txt = (
         f"{g['home']['zh'] if nv['fair_fav']=='home' else g['away']['zh']} 讓 {nv['fair_mag_str']}"
@@ -1855,18 +1919,63 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
         [f"{g['home']['zh']}:{_clean_inj_display(x)}" for x in inj_out["home"]]
         + [f"{g['away']['zh']}:{_clean_inj_display(x)}" for x in inj_out["away"]]
     )
+
+    if h_st and a_st and h_st.get("sos") is not None:
+        srs_note = f"主SOS {h_st.get('sos', 0):+.1f} / 客SOS {a_st.get('sos', 0):+.1f}｜雙邊主場{dual_hca:.1f}"
+    elif h_st and a_st:
+        srs_note = f"使用基礎淨勝分｜雙邊主場{dual_hca:.1f}"
+    else:
+        srs_note = "使用基礎淨勝分"
+
+    three_pt_note = (
+        f"主投{h_eff['my_3pt_pct']*100:.1f}%(被投{h_eff['opp_3pt_pct']*100:.1f}%) / "
+        f"客投{a_eff['my_3pt_pct']*100:.1f}%(被投{a_eff['opp_3pt_pct']*100:.1f}%)"
+        if (h_eff and a_eff) else "樣本收集累積中"
+    )
+
+    if h_eff and a_eff:
+        pace_val_txt = f"節奏 主{h_eff['pace']:.1f}/客{a_eff['pace']:.1f}"
+        pace_note_txt = f"淨效率 主{h_eff['net_rtg']:+.1f}/客{a_eff['net_rtg']:+.1f}（近{h_eff['games']}/{a_eff['games']}場・未加權）"
+    elif h_eff or a_eff:
+        h_p = f"{h_eff['pace']:.1f}" if h_eff else "--"
+        a_p = f"{a_eff['pace']:.1f}" if a_eff else "--"
+        h_n = f"{h_eff['net_rtg']:+.1f}" if h_eff else "--"
+        a_n = f"{a_eff['net_rtg']:+.1f}" if a_eff else "--"
+        pace_val_txt = f"節奏 主{h_p}/客{a_p}"
+        pace_note_txt = f"淨效率 主{h_n}/客{a_n}（需各隊滿3場近期數據）"
+    else:
+        pace_val_txt = "樣本收集累積中"
+        pace_note_txt = "僅輔助觀察（需各隊滿3場近期數據）"
+
+    ats_note_parts = [f"僅影子記帳 主{h_ats_n}場/客{a_ats_n}場"]
+    if eval_home is not None and abs(eval_home) >= 7.5:
+        if eval_home < 0:
+            h_df_n, h_df_r = h_ats.get("deep_fav_n", 0), h_ats.get("deep_fav_rate")
+            a_dd_n, a_dd_r = a_ats.get("deep_dog_n", 0), a_ats.get("deep_dog_rate")
+            if h_df_n > 0 and h_df_r is not None:
+                ats_note_parts.append(f"主深讓{h_df_r*100:.0f}%({h_df_n}場)")
+            if a_dd_n > 0 and a_dd_r is not None:
+                ats_note_parts.append(f"客深受{a_dd_r*100:.0f}%({a_dd_n}場)")
+        else:
+            a_df_n, a_df_r = a_ats.get("deep_fav_n", 0), a_ats.get("deep_fav_rate")
+            h_dd_n, h_dd_r = h_ats.get("deep_dog_n", 0), h_ats.get("deep_dog_rate")
+            if a_df_n > 0 and a_df_r is not None:
+                ats_note_parts.append(f"客深讓{a_df_r*100:.0f}%({a_df_n}場)")
+            if h_dd_n > 0 and h_dd_r is not None:
+                ats_note_parts.append(f"主深受{h_dd_r*100:.0f}%({h_dd_n}場)")
+
     factors = [
         {
             "label": "SRS對戰與主場",
             "valText": f"{srs_base:+.1f} + 主場{dyn_hca:.1f}",
             "impact": round(srs_base + dyn_hca, 2),
-            "note": f"主SOS {h_st.get('sos', 0):+.1f} / 客SOS {a_st.get('sos', 0):+.1f}" if (h_st and a_st and h_st.get("sos") is not None) else "使用基礎淨勝分",
+            "note": srs_note,
         },
         {
             "label": "三分回歸校正",
             "valText": f"{three_pt_adv:+.2f}",
             "impact": three_pt_adv,
-            "note": (f"近戰三分 主{h_eff['my_3pt_pct']*100:.1f}%/客{a_eff['my_3pt_pct']*100:.1f}%" if (h_eff and a_eff) else "樣本收集累積中"),
+            "note": three_pt_note,
         },
         {
             "label": "突發傷兵加權",
@@ -1875,13 +1984,21 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
             "note": (" / ".join((h_inj_notes + a_inj_notes)[:4]) or f"長期缺陣略過 {h_lt_n + a_lt_n} 人"),
         },
         {
+            "label": "近戰節奏與效率(未加權)",
+            "valText": pace_val_txt,
+            "impact": 0.0,
+            "note": pace_note_txt,
+        },
+        {
             "label": "ATS觀察(未加權)",
             "valText": f"{g['home']['zh']}({h_ats.get('avg_ats_margin', 0):+.1f}) / {g['away']['zh']}({a_ats.get('avg_ats_margin', 0):+.1f})",
             "impact": ats_shadow_adv,
-            "note": f"僅影子記帳 主{h_ats_n}場/客{a_ats_n}場",
+            "note": "｜".join(ats_note_parts),
         },
     ]
-    sig_str = f"{spread}|{round(model_margin,1)}|{rating}|{pick_text}|{','.join(inj_out_flat)}|{','.join(core_gtd_all)}"
+
+    recent_eff = {"home": h_eff, "away": a_eff}
+    sig_str = f"{spread}|{round(model_margin,1)}|{rating}|{pick_text}|{','.join(inj_out_flat)}|{','.join(core_gtd_all)}|{','.join(h_starters)}|{','.join(a_starters)}"
     return {
         "sig": sig_str,
         "saved_ts": round(time.time(), 1),
@@ -1914,6 +2031,11 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
         "inj_new_count": h_new_n + a_new_n,
         "inj_lt_count": h_lt_n + a_lt_n,
         "core_gtd_count": len(core_gtd_all),
+        "starters_home": h_starters,
+        "starters_away": a_starters,
+        "recent_eff": recent_eff,
+        "dual_hca": dual_hca,
+        "deep_ats_stats": deep_ats_stats,
         "steam_signal": steam,
         "pin_snapshots": {
             "first": pin_tl.get("first"),
@@ -1927,6 +2049,7 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
 
 
 def _freeze_from_backtest(old_bt):
+    st_obj = old_bt.get("starters") or {}
     return {
         "sig": f"frozen|{old_bt.get('spreadEffHome')}|{old_bt.get('pickText')}",
         "saved_ts": round(time.time(), 1),
@@ -1956,6 +2079,11 @@ def _freeze_from_backtest(old_bt):
         "tolerance_mode": "開打已凍結賽前判讀",
         "verdict": old_bt.get("summaryText") or "賽前判讀已凍結。",
         "inj_out_flat": [],
+        "starters_home": st_obj.get("home") or [],
+        "starters_away": st_obj.get("away") or [],
+        "recent_eff": old_bt.get("recentEff") or {},
+        "dual_hca": old_bt.get("dualHca"),
+        "deep_ats_stats": {},
         "steam_signal": bool(old_bt.get("steamSignal")),
         "pin_snapshots": old_bt.get("pinSnapshots") or {},
         "shadow_models": old_bt.get("shadowModels") or {},
@@ -2039,7 +2167,9 @@ def run_cycle(st):
                     "pick_home": False, "pick_text": "無賽前快照", "real_juice_hk": CREDIT_SPREAD_HK,
                     "tags": ["滾球略過"], "risk_flags": ["無賽前快照"], "fatigue_flags": [],
                     "tolerance_mode": "無賽前基準不計入回測", "verdict": "開打後才首次抓到，無賽前基準盤，略過不計入回測。",
-                    "inj_out_flat": [], "steam_signal": False, "pin_snapshots": {}, "shadow_models": {}, "factors": [],
+                    "inj_out_flat": [], "starters_home": [], "starters_away": [],
+                    "recent_eff": {}, "dual_hca": None, "deep_ats_stats": {},
+                    "steam_signal": False, "pin_snapshots": {}, "shadow_models": {}, "factors": [],
                 }
                 changed = False
         else:
@@ -2137,6 +2267,12 @@ def run_cycle(st):
                     "steamSignal": bool(curr.get("steam_signal")),
                     "shadowModels": curr.get("shadow_models") or {},
                     "atsShadowAdv": curr.get("ats_shadow_adv"),
+                    "dualHca": curr.get("dual_hca"),
+                    "starters": {
+                        "home": curr.get("starters_home") or [],
+                        "away": curr.get("starters_away") or [],
+                    },
+                    "recentEff": curr.get("recent_eff") or {},
                     "injNewCount": curr.get("inj_new_count", 0),
                     "injLongTermCount": curr.get("inj_lt_count", 0),
                     "coreGtdCount": curr.get("core_gtd_count", 0),
@@ -2205,6 +2341,13 @@ def run_cycle(st):
             "risk_flags": curr.get("risk_flags") or [],
             "tags": curr.get("tags") or [],
             "fatigue_flags": curr.get("fatigue_flags") or [],
+            "starters": {
+                "home": curr.get("starters_home") or [],
+                "away": curr.get("starters_away") or [],
+            },
+            "recent_eff": curr.get("recent_eff") or {},
+            "dual_hca": curr.get("dual_hca"),
+            "deep_ats_stats": curr.get("deep_ats_stats") or {},
             "steam_signal": bool(curr.get("steam_signal")),
             "pin_snapshots": curr.get("pin_snapshots") or {},
             "updated_at_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S"),
