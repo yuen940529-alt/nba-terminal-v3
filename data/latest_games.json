@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 07:28:40",
-  "api_credits_remaining": 18357,
+  "updated_at_tw": "2026-12-23 07:59:22",
+  "api_credits_remaining": 18354,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-23 07:28:40",
-    "api_credits_remaining": 18357,
+    "last_odds_ok_tw": "2026-12-23 07:59:22",
+    "api_credits_remaining": 18354,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -308,10 +308,10 @@
       "away_spread_odds": 0.94,
       "us_avg_spread": 1.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.4736,
-      "ml_implied_spread": 0.71,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 偵測短期資金急拉(Steam)、較首見基準移動 2.7 分，但觸發「逆向變盤2.7」 → 偏向 巫師 受讓（+2+75），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.4714,
+      "ml_implied_spread": 0.77,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 較首見基準移動 2.7 分，但觸發「逆向變盤2.7」 → 偏向 巫師 受讓（+2+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "巫師 受讓（+2+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -319,8 +319,7 @@
         "逆向變盤2.7"
       ],
       "tags": [
-        "大幅變盤",
-        "Steam訊號"
+        "大幅變盤"
       ],
       "fatigue_flags": [],
       "starters": {
@@ -356,7 +355,7 @@
         "away_deep_dog_n": 1,
         "away_deep_dog_rate": 1.0
       },
-      "steam_signal": true,
+      "steam_signal": false,
       "pin_snapshots": {
         "first": {
           "ts": 1797921409.0,
@@ -383,8 +382,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
           "effHome": 1.574,
           "spreadRaw": 1.5,
           "spreadStr": "2+75",
@@ -395,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 07:28:40"
+      "updated_at_tw": "2026-12-23 07:59:22"
     },
     {
       "id": "401910170",
@@ -412,16 +411,16 @@
       "home_spread": -1.0,
       "open_home_spread": 2.5,
       "total": 218.0,
-      "home_spread_odds": 0.99,
-      "away_spread_odds": 0.92,
+      "home_spread_odds": 1.0,
+      "away_spread_odds": 0.91,
       "us_avg_spread": -1.17,
       "sharp_diff": 0.17,
-      "ml_home_prob": 0.5024,
-      "ml_implied_spread": -0.06,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 雷霆:Jaylin Williams(Out) 新列缺陣、較首見基準移動 1.7 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+50），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.5,
+      "ml_implied_spread": -0.0,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 較首見基準移動 1.8 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "活塞 受讓（+1+50）",
+      "auto_pick_text": "活塞 受讓（+1+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)"
@@ -478,21 +477,32 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
-          "effHome": -0.742,
+        "t60": {
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": -0.668,
           "spreadRaw": -1.0,
-          "spreadStr": "1+50",
-          "homeHk": 0.99,
-          "awayHk": 0.92,
-          "vigPct": 2.3,
+          "spreadStr": "1+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": -0.668,
+          "spreadRaw": -1.0,
+          "spreadStr": "1+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 07:28:40"
+      "updated_at_tw": "2026-12-23 07:59:22"
     },
     {
       "id": "401910171",
@@ -506,26 +516,25 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": 2.5,
+      "home_spread": 3.0,
       "open_home_spread": -3.5,
       "total": 221.5,
-      "home_spread_odds": 1.03,
-      "away_spread_odds": 0.88,
+      "home_spread_odds": 0.98,
+      "away_spread_odds": 0.93,
       "us_avg_spread": 3.17,
-      "sharp_diff": -0.67,
-      "ml_home_prob": 0.4193,
-      "ml_implied_spread": 2.2,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 Pinnacle 較美盤偏主 0.7 分、較首見基準移動 6.5 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "sharp_diff": -0.17,
+      "ml_home_prob": 0.4135,
+      "ml_implied_spread": 2.36,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 較首見基準移動 6.6 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "勇士 受讓（+3平）",
+      "auto_pick_text": "勇士 受讓（+3-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)"
       ],
       "tags": [
         "劇烈跳盤6+",
-        "美盤較甜",
         "主力GTD"
       ],
       "fatigue_flags": [
@@ -580,19 +589,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
-          "effHome": 3.053,
-          "spreadRaw": 2.5,
-          "spreadStr": "3平",
-          "homeHk": 1.03,
-          "awayHk": 0.88,
-          "vigPct": 2.5,
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": 3.184,
+          "spreadRaw": 3.0,
+          "spreadStr": "3-25",
+          "homeHk": 0.98,
+          "awayHk": 0.93,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 07:28:40"
+      "updated_at_tw": "2026-12-23 07:59:22"
     }
   ]
 }

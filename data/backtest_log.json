@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 07:28:40",
+  "updated_at_tw": "2026-12-23 07:59:22",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -286,15 +286,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "3平",
-      "spreadEffHome": 3.053,
+      "spreadStr": "3-25",
+      "spreadEffHome": 3.184,
       "firstSpread": "3-75",
       "firstEffHome": -3.426,
-      "closingSpread": "3平",
-      "closingEffHome": 3.053,
-      "clvHome": -6.479,
-      "clvForPick": -6.479,
-      "clvFromFirst": -6.479,
+      "closingSpread": "3-25",
+      "closingEffHome": 3.184,
+      "clvHome": -6.61,
+      "clvForPick": -6.61,
+      "clvFromFirst": -6.61,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,23 +311,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
-          "effHome": 3.053,
-          "spreadRaw": 2.5,
-          "spreadStr": "3平",
-          "homeHk": 1.03,
-          "awayHk": 0.88,
-          "vigPct": 2.5,
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": 3.184,
+          "spreadRaw": 3.0,
+          "spreadStr": "3-25",
+          "homeHk": 0.98,
+          "awayHk": 0.93,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3平",
-      "fairEffHome": 3.053,
-      "vigPct": 2.5,
+      "fairSpreadDisplay": "3-25",
+      "fairEffHome": 3.184,
+      "vigPct": 2.3,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.03,
+      "realJuiceHk": 0.98,
       "spreadHkDefaulted": false,
       "rating": "avoid",
       "ratingZh": "不可碰",
@@ -335,13 +335,12 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "勇士 受讓（+3平）",
+      "pickText": "勇士 受讓（+3-25）",
       "modelMargin": -1.71,
-      "edge": 1.34,
+      "edge": 1.47,
       "edgeBucket": "<1.5",
       "tags": [
         "劇烈跳盤6+",
-        "美盤較甜",
         "主力GTD"
       ],
       "warnings": [
@@ -421,8 +420,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏主 0.7 分、較首見基準移動 6.5 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 07:28",
+      "summaryText": "因為 較首見基準移動 6.6 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/23 07:59",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -444,16 +443,16 @@
       "homeZh": "雷霆",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "1+50",
-      "spreadEffHome": -0.742,
+      "spreadStr": "1+75",
+      "spreadEffHome": -0.668,
       "firstSpread": "2-75",
       "firstEffHome": -2.426,
-      "closingSpread": "1+50",
-      "closingEffHome": -0.742,
-      "clvHome": -1.684,
-      "clvForPick": 1.684,
-      "clvFromFirst": 1.684,
-      "clvFromT60": null,
+      "closingSpread": "1+75",
+      "closingEffHome": -0.668,
+      "clvHome": -1.758,
+      "clvForPick": 1.758,
+      "clvFromFirst": 1.758,
+      "clvFromT60": -0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1797925992.0,
@@ -467,25 +466,36 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
-          "effHome": -0.742,
+        "t60": {
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": -0.668,
           "spreadRaw": -1.0,
-          "spreadStr": "1+50",
-          "homeHk": 0.99,
-          "awayHk": 0.92,
-          "vigPct": 2.3,
+          "spreadStr": "1+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
+          "effHome": -0.668,
+          "spreadRaw": -1.0,
+          "spreadStr": "1+75",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "1+50",
-      "fairEffHome": -0.742,
-      "vigPct": 2.3,
+      "fairSpreadDisplay": "1+75",
+      "fairEffHome": -0.668,
+      "vigPct": 2.4,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.92,
+      "realJuiceHk": 0.91,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -493,9 +503,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "活塞 受讓（+1+50）",
+      "pickText": "活塞 受讓（+1+75）",
       "modelMargin": -2.2,
-      "edge": -2.94,
+      "edge": -2.87,
       "edgeBucket": "2.2-3.5",
       "tags": [
         "大幅變盤",
@@ -576,8 +586,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 雷霆:Jaylin Williams(Out) 新列缺陣、較首見基準移動 1.7 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+50），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/23 07:28",
+      "summaryText": "因為 較首見基準移動 1.8 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/23 07:59",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -635,8 +645,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797982120.4,
-          "tsTw": "12/23 07:28",
+          "ts": 1797983962.1,
+          "tsTw": "12/23 07:59",
           "effHome": 1.574,
           "spreadRaw": 1.5,
           "spreadStr": "2+75",
@@ -664,14 +674,13 @@
       "edge": 3.28,
       "edgeBucket": "2.2-3.5",
       "tags": [
-        "大幅變盤",
-        "Steam訊號"
+        "大幅變盤"
       ],
       "warnings": [
         "逆向變盤2.7"
       ],
       "fatigueFlags": [],
-      "steamSignal": true,
+      "steamSignal": false,
       "shadowModels": {
         "rawMargin": -2.71,
         "srsMargin": -2.13,
@@ -742,8 +751,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 偵測短期資金急拉(Steam)、較首見基準移動 2.7 分，但觸發「逆向變盤2.7」 → 偏向 巫師 受讓（+2+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/23 07:28",
+      "summaryText": "因為 較首見基準移動 2.7 分，但觸發「逆向變盤2.7」 → 偏向 巫師 受讓（+2+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/23 07:59",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,
