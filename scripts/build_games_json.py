@@ -553,7 +553,10 @@ def build_bucket_summary(bt_map):
     shadow_keys = (
         "rawMargin",
         "srsMargin",
+        "srsNo3ptMargin",
+        "srsHalf3ptMargin",
         "srs3ptMargin",
+        "v3StyleMargin",
         "withDualHcaMargin",
         "withFatigueMargin",
         "withAtsMargin",
@@ -1777,11 +1780,19 @@ def evaluate_game(g, h_st, a_st, h_eff, a_eff, h_recent_active, a_recent_active,
 
     # 主推薦模型分差（精實版：SRS + 動態主場 + 三分回歸 + B2B + 突發傷兵）
     srs_only_margin = round(srs_base + dyn_hca + rest_b2b_adv, 2) if (h_st and a_st) else 0.0
+    srs_no_3pt_margin = round(srs_base + dyn_hca + rest_b2b_adv + inj_adv, 2) if (h_st and a_st) else 0.0
+    half_three_pt_adv = round(clamp(three_pt_adv * 0.5, -1.0, 1.0), 2)
+    srs_half_3pt_margin = round(srs_no_3pt_margin + half_three_pt_adv, 2) if (h_st and a_st) else 0.0
     model_margin = round(srs_base + dyn_hca + three_pt_adv + rest_b2b_adv + inj_adv, 2) if (h_st and a_st) else 0.0
+    v3_inj_adv = round(clamp((len(inj_out["away"]) - len(inj_out["home"])) * 0.40, -1.6, 1.6), 2)
+    v3_style_margin = round(raw_margin + v3_inj_adv, 2) if (h_st and a_st) else 0.0
     shadow_models = {
         "rawMargin": raw_margin,
         "srsMargin": srs_only_margin,
+        "srsNo3ptMargin": srs_no_3pt_margin,
+        "srsHalf3ptMargin": srs_half_3pt_margin,
         "srs3ptMargin": model_margin,
+        "v3StyleMargin": v3_style_margin,
         "withDualHcaMargin": round(model_margin + dual_hca_delta, 2),
         "withFatigueMargin": round(model_margin + extra_fatigue_shadow, 2),
         "withAtsMargin": round(model_margin + ats_shadow_adv, 2),
