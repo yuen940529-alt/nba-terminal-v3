@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 16:22:56",
-  "api_credits_remaining": 18411,
+  "updated_at_tw": "2026-12-22 16:40:58",
+  "api_credits_remaining": 18408,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-22 16:22:56",
-    "api_credits_remaining": 18411,
+    "last_odds_ok_tw": "2026-12-22 16:40:58",
+    "api_credits_remaining": 18408,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -310,8 +310,8 @@
       "sharp_diff": 0.5,
       "ml_home_prob": 0.5125,
       "ml_implied_spread": -0.34,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 巫師:Tristan Vukcevic(Out)、巫師:Justin Champagnie(Out) 新列缺陣、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "pin_age_min": 0.0,
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "暴龍 受讓（+1+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -372,8 +372,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797927776.9,
-          "tsTw": "12/22 16:22",
+          "ts": 1797928858.5,
+          "tsTw": "12/22 16:40",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -384,7 +384,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:22:56"
+      "updated_at_tw": "2026-12-22 16:40:58"
     },
     {
       "id": "401910170",
@@ -401,15 +401,15 @@
       "home_spread": -2.5,
       "open_home_spread": 2.5,
       "total": 218.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
+      "home_spread_odds": 0.96,
+      "away_spread_odds": 0.92,
       "us_avg_spread": -2.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.5564,
-      "ml_implied_spread": -1.53,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 2-75，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 活塞 受讓（+2-75），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
+      "ml_home_prob": 0.5525,
+      "ml_implied_spread": -1.42,
+      "pin_age_min": 0.0,
+      "auto_verdict": "因為 對照去水等效 2-75，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
       "auto_pick_text": "活塞 受讓（+2-75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
@@ -450,19 +450,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797927776.9,
-          "tsTw": "12/22 16:22",
-          "effHome": -2.426,
+          "ts": 1797928858.5,
+          "tsTw": "12/22 16:40",
+          "effHome": -2.351,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
+          "homeHk": 0.96,
+          "awayHk": 0.92,
           "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:22:56"
+      "updated_at_tw": "2026-12-22 16:40:58"
     },
     {
       "id": "401910171",
@@ -485,7 +485,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5919,
       "ml_implied_spread": -2.51,
-      "pin_age_min": 0.2,
+      "pin_age_min": 0.0,
       "auto_verdict": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "獨行俠 受讓（+3-75）",
@@ -530,8 +530,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797927776.9,
-          "tsTw": "12/22 16:22",
+          "ts": 1797928858.5,
+          "tsTw": "12/22 16:40",
           "effHome": -3.426,
           "spreadRaw": -3.5,
           "spreadStr": "3-75",
@@ -542,7 +542,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:22:56"
+      "updated_at_tw": "2026-12-22 16:40:58"
     }
   ]
 }
