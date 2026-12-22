@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 15:53:12",
+  "updated_at_tw": "2026-12-22 16:22:56",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -3.426,
           "spreadRaw": -3.5,
           "spreadStr": "3-75",
@@ -402,7 +402,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
-      "lockedAt": "12/22 15:53",
+      "lockedAt": "12/22 16:22",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -449,8 +449,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -2.426,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -538,7 +538,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 2-75，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 活塞 受讓（+2-75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/22 15:53",
+      "lockedAt": "12/22 16:22",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -585,8 +585,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -603,32 +603,35 @@
       "spreadHk": 0.95,
       "realJuiceHk": 0.93,
       "spreadHkDefaulted": false,
-      "rating": "playable",
-      "ratingZh": "可碰",
+      "rating": "avoid",
+      "ratingZh": "不可碰",
       "sideKey": "away_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "暴龍 受讓（+1+25）",
-      "modelMargin": -2.26,
-      "edge": -3.19,
-      "edgeBucket": "2.2-3.5",
+      "modelMargin": -0.02,
+      "edge": -0.95,
+      "edgeBucket": "<1.5",
       "tags": [
-        "美盤較甜"
+        "美盤較甜",
+        "主力GTD"
       ],
-      "warnings": [],
+      "warnings": [
+        "主力GTD(1)"
+      ],
       "fatigueFlags": [],
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": -2.71,
         "srsMargin": -2.26,
-        "srsNo3ptMargin": -2.26,
-        "srsHalf3ptMargin": -2.26,
-        "srs3ptMargin": -2.26,
+        "srsNo3ptMargin": -0.02,
+        "srsHalf3ptMargin": -0.02,
+        "srs3ptMargin": -0.02,
         "v3StyleMargin": -2.71,
-        "withDualHcaMargin": -1.9,
-        "withFatigueMargin": -2.26,
-        "withAtsMargin": -2.26
+        "withDualHcaMargin": 0.34,
+        "withFatigueMargin": -0.02,
+        "withAtsMargin": -0.02
       },
       "atsShadowAdv": 0.0,
       "dualHca": 2.22,
@@ -637,12 +640,26 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 98.2,
+          "net_rtg": -8.56,
+          "my_3pt_pct": 0.347,
+          "opp_3pt_pct": 0.413,
+          "three_pt_adj": 2.5
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.1,
+          "net_rtg": -5.1,
+          "my_3pt_pct": 0.287,
+          "opp_3pt_pct": 0.366,
+          "three_pt_adj": 2.5
+        }
       },
-      "injNewCount": 0,
-      "injLongTermCount": 0,
-      "coreGtdCount": 0,
+      "injNewCount": 1,
+      "injLongTermCount": 5,
+      "coreGtdCount": 1,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -654,19 +671,19 @@
           "label": "三分回歸校正",
           "valText": "+0.00",
           "impact": 0.0,
-          "note": "樣本收集累積中"
+          "note": "主投34.7%(被投41.3%) / 客投28.7%(被投36.6%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "巫師-0.00 / 暴龍-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "巫師-0.00 / 暴龍-2.24",
+          "impact": 2.24,
+          "note": "Scottie Barnes(主力-2.2|近3場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主98.2/客98.1",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主-8.6/客-5.1（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -675,8 +692,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後空間 -3.2 分且護欄全過 → 建議留意【暴龍 受讓（+1+25）】。",
-      "lockedAt": "12/22 15:53",
+      "summaryText": "因為 巫師:Tristan Vukcevic(Out)、巫師:Justin Champagnie(Out) 新列缺陣、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/22 16:22",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,

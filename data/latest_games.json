@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 15:53:12",
-  "api_credits_remaining": 18414,
+  "updated_at_tw": "2026-12-22 16:22:56",
+  "api_credits_remaining": 18411,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-22 15:53:12",
-    "api_credits_remaining": 18414,
+    "last_odds_ok_tw": "2026-12-22 16:22:56",
+    "api_credits_remaining": 18411,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -310,14 +310,17 @@
       "sharp_diff": 0.5,
       "ml_home_prob": 0.5125,
       "ml_implied_spread": -0.34,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後空間 -3.2 分且護欄全過 → 建議留意【暴龍 受讓（+1+25）】。",
-      "auto_rating_zh": "可碰",
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 巫師:Tristan Vukcevic(Out)、巫師:Justin Champagnie(Out) 新列缺陣、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
       "auto_pick_text": "暴龍 受讓（+1+25）",
-      "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
-      "risk_flags": [],
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "主力GTD(1)"
+      ],
       "tags": [
-        "美盤較甜"
+        "美盤較甜",
+        "主力GTD"
       ],
       "fatigue_flags": [],
       "starters": {
@@ -325,8 +328,22 @@
         "away": []
       },
       "recent_eff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 98.2,
+          "net_rtg": -8.56,
+          "my_3pt_pct": 0.347,
+          "opp_3pt_pct": 0.413,
+          "three_pt_adj": 2.5
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.1,
+          "net_rtg": -5.1,
+          "my_3pt_pct": 0.287,
+          "opp_3pt_pct": 0.366,
+          "three_pt_adj": 2.5
+        }
       },
       "dual_hca": 2.22,
       "deep_ats_stats": {
@@ -355,8 +372,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -367,7 +384,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 15:53:12"
+      "updated_at_tw": "2026-12-22 16:22:56"
     },
     {
       "id": "401910170",
@@ -390,7 +407,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5564,
       "ml_implied_spread": -1.53,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 對照去水等效 2-75，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 活塞 受讓（+2-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "活塞 受讓（+2-75）",
@@ -433,8 +450,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -2.426,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -445,7 +462,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 15:53:12"
+      "updated_at_tw": "2026-12-22 16:22:56"
     },
     {
       "id": "401910171",
@@ -468,7 +485,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5919,
       "ml_implied_spread": -2.51,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "獨行俠 受讓（+3-75）",
@@ -513,8 +530,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -3.426,
           "spreadRaw": -3.5,
           "spreadStr": "3-75",
@@ -525,7 +542,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 15:53:12"
+      "updated_at_tw": "2026-12-22 16:22:56"
     }
   ]
 }

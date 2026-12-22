@@ -3360,8 +3360,8 @@
       ]
     },
     "401910169": {
-      "sig": "-1.0|-2.3|playable|暴龍 受讓（+1+25）||||",
-      "saved_ts": 1797925992.5,
+      "sig": "-1.0|-0.0|avoid|暴龍 受讓（+1+25）|巫師:Tristan Vukcevic(Out),巫師:Justin Champagnie(Out),巫師:Jamir Watkins(Out),暴龍:Trayce Jackson-Davis(Out),暴龍:Scottie Barnes(Out),暴龍:Kawhi Leonard(Out)|暴龍:Jakob Poeltl||",
+      "saved_ts": 1797927777.7,
       "is_pregame": true,
       "spread": -1.0,
       "eval_home": -0.926,
@@ -3376,11 +3376,11 @@
       "open_spread": 1.5,
       "move_diff": 0.18,
       "fair_txt": "巫師 讓 1+25",
-      "model_margin": -2.26,
-      "edge": -3.19,
-      "edge_bucket": "2.2-3.5",
-      "rating": "playable",
-      "rating_zh": "可碰",
+      "model_margin": -0.02,
+      "edge": -0.95,
+      "edge_bucket": "<1.5",
+      "rating": "avoid",
+      "rating_zh": "不可碰",
       "side_key": "away_dog",
       "side_type": "受讓",
       "is_fav": false,
@@ -3388,21 +3388,45 @@
       "pick_text": "暴龍 受讓（+1+25）",
       "real_juice_hk": 0.93,
       "tags": [
-        "美盤較甜"
+        "美盤較甜",
+        "主力GTD"
       ],
-      "risk_flags": [],
+      "risk_flags": [
+        "主力GTD(1)"
+      ],
       "fatigue_flags": [],
-      "tolerance_mode": "甜蜜區 2.2~4.8 且無護欄警報",
-      "verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後空間 -3.2 分且護欄全過 → 建議留意【暴龍 受讓（+1+25）】。",
-      "inj_out_flat": [],
-      "inj_new_count": 0,
-      "inj_lt_count": 0,
-      "core_gtd_count": 0,
+      "tolerance_mode": "觸發護欄・降級觀望",
+      "verdict": "因為 巫師:Tristan Vukcevic(Out)、巫師:Justin Champagnie(Out) 新列缺陣、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "inj_out_flat": [
+        "巫師:Tristan Vukcevic(Out)",
+        "巫師:Justin Champagnie(Out)",
+        "巫師:Jamir Watkins(Out)",
+        "暴龍:Trayce Jackson-Davis(Out)",
+        "暴龍:Scottie Barnes(Out)",
+        "暴龍:Kawhi Leonard(Out)"
+      ],
+      "inj_new_count": 1,
+      "inj_lt_count": 5,
+      "core_gtd_count": 1,
       "starters_home": [],
       "starters_away": [],
       "recent_eff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 98.2,
+          "net_rtg": -8.56,
+          "my_3pt_pct": 0.347,
+          "opp_3pt_pct": 0.413,
+          "three_pt_adj": 2.5
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.1,
+          "net_rtg": -5.1,
+          "my_3pt_pct": 0.287,
+          "opp_3pt_pct": 0.366,
+          "three_pt_adj": 2.5
+        }
       },
       "dual_hca": 2.22,
       "deep_ats_stats": {
@@ -3431,8 +3455,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -3446,13 +3470,13 @@
       "shadow_models": {
         "rawMargin": -2.71,
         "srsMargin": -2.26,
-        "srsNo3ptMargin": -2.26,
-        "srsHalf3ptMargin": -2.26,
-        "srs3ptMargin": -2.26,
+        "srsNo3ptMargin": -0.02,
+        "srsHalf3ptMargin": -0.02,
+        "srs3ptMargin": -0.02,
         "v3StyleMargin": -2.71,
-        "withDualHcaMargin": -1.9,
-        "withFatigueMargin": -2.26,
-        "withAtsMargin": -2.26
+        "withDualHcaMargin": 0.34,
+        "withFatigueMargin": -0.02,
+        "withAtsMargin": -0.02
       },
       "ats_shadow_adv": 0.0,
       "factors": [
@@ -3466,19 +3490,19 @@
           "label": "三分回歸校正",
           "valText": "+0.00",
           "impact": 0.0,
-          "note": "樣本收集累積中"
+          "note": "主投34.7%(被投41.3%) / 客投28.7%(被投36.6%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "巫師-0.00 / 暴龍-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "巫師-0.00 / 暴龍-2.24",
+          "impact": 2.24,
+          "note": "Scottie Barnes(主力-2.2|近3場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主98.2/客98.1",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主-8.6/客-5.1（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -3490,7 +3514,7 @@
     },
     "401910170": {
       "sig": "-2.5|0.9|wait|活塞 受讓（+2-75）||||",
-      "saved_ts": 1797925992.6,
+      "saved_ts": 1797927777.8,
       "is_pregame": true,
       "spread": -2.5,
       "eval_home": -2.426,
@@ -3558,8 +3582,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -2.426,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -3617,7 +3641,7 @@
     },
     "401910171": {
       "sig": "-3.5|1.0|playable|獨行俠 受讓（+3-75）||||",
-      "saved_ts": 1797925992.7,
+      "saved_ts": 1797927777.9,
       "is_pregame": true,
       "spread": -3.5,
       "eval_home": -3.426,
@@ -3687,8 +3711,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797925992.0,
-          "tsTw": "12/22 15:53",
+          "ts": 1797927776.9,
+          "tsTw": "12/22 16:22",
           "effHome": -3.426,
           "spreadRaw": -3.5,
           "spreadStr": "3-75",
@@ -5813,8 +5837,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1797925992.0,
-        "tsTw": "12/22 15:53",
+        "ts": 1797927776.9,
+        "tsTw": "12/22 16:22",
         "effHome": -0.926,
         "spreadRaw": -1.0,
         "spreadStr": "1+25",
@@ -5831,6 +5855,10 @@
         ],
         [
           1797925992.0,
+          -0.926
+        ],
+        [
+          1797927776.9,
           -0.926
         ]
       ]
@@ -5850,8 +5878,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1797925992.0,
-        "tsTw": "12/22 15:53",
+        "ts": 1797927776.9,
+        "tsTw": "12/22 16:22",
         "effHome": -2.426,
         "spreadRaw": -2.5,
         "spreadStr": "2-75",
@@ -5868,6 +5896,10 @@
         ],
         [
           1797925992.0,
+          -2.426
+        ],
+        [
+          1797927776.9,
           -2.426
         ]
       ]
@@ -5887,8 +5919,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1797925992.0,
-        "tsTw": "12/22 15:53",
+        "ts": 1797927776.9,
+        "tsTw": "12/22 16:22",
         "effHome": -3.426,
         "spreadRaw": -3.5,
         "spreadStr": "3-75",
@@ -5905,6 +5937,10 @@
         ],
         [
           1797925992.0,
+          -3.426
+        ],
+        [
+          1797927776.9,
           -3.426
         ]
       ]
@@ -7775,6 +7811,26 @@
       "opp_3pm": 12.0,
       "opp_3pa": 34.0,
       "cached_ts": 1797852880.3
+    },
+    "401910149:27": {
+      "poss": 99.18,
+      "my_pts": 102.0,
+      "opp_pts": 105.0,
+      "my_3pm": 13.0,
+      "my_3pa": 33.0,
+      "opp_3pm": 19.0,
+      "opp_3pa": 38.0,
+      "cached_ts": 1797927776.9
+    },
+    "401910150:28": {
+      "poss": 100.18,
+      "my_pts": 108.0,
+      "opp_pts": 106.0,
+      "my_3pm": 11.0,
+      "my_3pa": 41.0,
+      "opp_3pm": 15.0,
+      "opp_3pa": 38.0,
+      "cached_ts": 1797927776.9
     }
   },
   "last_alerts": {
@@ -7824,8 +7880,8 @@
     "done_401910166": 1797910788.1062653,
     "done_401910167": 1797917749.5597587
   },
-  "last_odds_fetch": 1797925992.034454,
-  "last_odds_ok_tw": "2026-12-22 15:53:12",
+  "last_odds_fetch": 1797927776.947044,
+  "last_odds_ok_tw": "2026-12-22 16:22:56",
   "odds_cache": {
     "d21907eacb8c50d2d52ce084bc76c9e6": {
       "id": "d21907eacb8c50d2d52ce084bc76c9e6",
@@ -7838,11 +7894,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-22T07:52:55Z",
+          "last_update": "2026-12-22T08:21:39Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7856,7 +7912,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7872,7 +7928,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -7891,11 +7947,11 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7909,7 +7965,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7925,7 +7981,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -7944,11 +8000,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7962,7 +8018,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -7978,7 +8034,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -7997,11 +8053,11 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-22T07:52:30Z",
+          "last_update": "2026-12-22T08:22:38Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -8015,7 +8071,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -8031,7 +8087,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8060,11 +8116,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8078,7 +8134,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8094,7 +8150,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8113,11 +8169,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-22T07:52:55Z",
+          "last_update": "2026-12-22T08:21:39Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8131,7 +8187,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8147,7 +8203,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8166,11 +8222,11 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-22T07:52:30Z",
+          "last_update": "2026-12-22T08:22:38Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8184,7 +8240,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8200,7 +8256,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8219,11 +8275,11 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8237,7 +8293,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
@@ -8253,7 +8309,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8282,11 +8338,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8300,7 +8356,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8316,7 +8372,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8335,11 +8391,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-22T07:52:55Z",
+          "last_update": "2026-12-22T08:21:39Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8353,7 +8409,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8369,7 +8425,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:55Z",
+              "last_update": "2026-12-22T08:21:39Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8388,15 +8444,15 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-22T07:52:30Z",
+          "last_update": "2026-12-22T08:22:38Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
-                  "price": 125
+                  "price": 130
                 },
                 {
                   "name": "Golden State Warriors",
@@ -8406,7 +8462,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8422,7 +8478,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:30Z",
+              "last_update": "2026-12-22T08:22:38Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8441,11 +8497,11 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8459,7 +8515,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Dallas Mavericks",
@@ -8475,7 +8531,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8504,11 +8560,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -8522,7 +8578,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -8538,7 +8594,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8567,11 +8623,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -8585,7 +8641,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -8601,7 +8657,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8630,11 +8686,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Los Angeles Lakers",
@@ -8648,7 +8704,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Los Angeles Lakers",
@@ -8664,7 +8720,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8693,11 +8749,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Minnesota Timberwolves",
@@ -8711,7 +8767,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Minnesota Timberwolves",
@@ -8727,7 +8783,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8756,11 +8812,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-22T07:52:57Z",
+          "last_update": "2026-12-22T08:22:44Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Denver Nuggets",
@@ -8774,7 +8830,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Denver Nuggets",
@@ -8790,7 +8846,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-22T07:52:57Z",
+              "last_update": "2026-12-22T08:22:44Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -8812,5 +8868,5 @@
   "last_gh_push": 0.0,
   "last_bt_push": 0.0,
   "last_state_push": 0.0,
-  "api_credits_remaining": 18414
+  "api_credits_remaining": 18411
 }
