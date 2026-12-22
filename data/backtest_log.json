@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 16:40:58",
+  "updated_at_tw": "2026-12-22 17:37:10",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -286,15 +286,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "3-75",
-      "spreadEffHome": -3.426,
+      "spreadStr": "3.5",
+      "spreadEffHome": -3.5,
       "firstSpread": "3-75",
       "firstEffHome": -3.426,
-      "closingSpread": "3-75",
-      "closingEffHome": -3.426,
-      "clvHome": 0.0,
-      "clvForPick": -0.0,
-      "clvFromFirst": -0.0,
+      "closingSpread": "3.5",
+      "closingEffHome": -3.5,
+      "clvHome": 0.074,
+      "clvForPick": -0.074,
+      "clvFromFirst": -0.074,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,23 +311,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
-          "effHome": -3.426,
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
+          "effHome": -3.5,
           "spreadRaw": -3.5,
-          "spreadStr": "3-75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
+          "spreadStr": "3.5",
+          "homeHk": 0.94,
+          "awayHk": 0.94,
           "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3-75",
-      "fairEffHome": -3.426,
+      "fairSpreadDisplay": "3.5",
+      "fairEffHome": -3.5,
       "vigPct": 3.1,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.94,
       "spreadHkDefaulted": false,
       "rating": "playable",
       "ratingZh": "可碰",
@@ -335,9 +335,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "獨行俠 受讓（+3-75）",
+      "pickText": "獨行俠 受讓（+3.5）",
       "modelMargin": 1.04,
-      "edge": -2.39,
+      "edge": -2.46,
       "edgeBucket": "2.2-3.5",
       "tags": [],
       "warnings": [],
@@ -401,8 +401,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
-      "lockedAt": "12/22 16:40",
+      "summaryText": "因為 對照去水等效 3.5，重算後空間 -2.5 分且護欄全過 → 建議留意【獨行俠 受讓（+3.5）】。",
+      "lockedAt": "12/22 17:37",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -449,8 +449,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
           "effHome": -2.351,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -467,16 +467,16 @@
       "spreadHk": 0.95,
       "realJuiceHk": 0.92,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "playable",
+      "ratingZh": "可碰",
       "sideKey": "away_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "活塞 受讓（+2-75）",
-      "modelMargin": 0.9,
-      "edge": -1.45,
-      "edgeBucket": "<1.5",
+      "modelMargin": -1.3,
+      "edge": -3.65,
+      "edgeBucket": "3.5-4.8",
       "tags": [],
       "warnings": [],
       "fatigueFlags": [],
@@ -484,13 +484,13 @@
       "shadowModels": {
         "rawMargin": 0.78,
         "srsMargin": 0.9,
-        "srsNo3ptMargin": 0.9,
-        "srsHalf3ptMargin": 0.9,
-        "srs3ptMargin": 0.9,
-        "v3StyleMargin": 0.78,
-        "withDualHcaMargin": 0.19,
-        "withFatigueMargin": 0.9,
-        "withAtsMargin": 0.9
+        "srsNo3ptMargin": -1.48,
+        "srsHalf3ptMargin": -1.39,
+        "srs3ptMargin": -1.3,
+        "v3StyleMargin": 0.38,
+        "withDualHcaMargin": -2.01,
+        "withFatigueMargin": -1.3,
+        "withAtsMargin": -1.3
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.84,
@@ -499,11 +499,25 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 97.3,
+          "net_rtg": 6.99,
+          "my_3pt_pct": 0.351,
+          "opp_3pt_pct": 0.364,
+          "three_pt_adj": 0.56
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.0,
+          "net_rtg": -4.49,
+          "my_3pt_pct": 0.42,
+          "opp_3pt_pct": 0.411,
+          "three_pt_adj": 0.38
+        }
       },
-      "injNewCount": 0,
-      "injLongTermCount": 0,
+      "injNewCount": 3,
+      "injLongTermCount": 4,
       "coreGtdCount": 0,
       "factors": [
         {
@@ -514,21 +528,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+0.00",
-          "impact": 0.0,
-          "note": "樣本收集累積中"
+          "valText": "+0.18",
+          "impact": 0.18,
+          "note": "主投35.1%(被投36.4%) / 客投42.0%(被投41.1%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "雷霆-0.00 / 活塞-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "雷霆-2.90 / 活塞-0.52",
+          "impact": -2.38,
+          "note": "Alex Caruso(主力-1.1|近3場) / Ajay Mitchell(主力-1.8|近4場) / Jalen Duren(主力-0.5|近1場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主97.3/客98.0",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主+7.0/客-4.5（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -537,8 +551,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 對照去水等效 2-75，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/22 16:40",
+      "summaryText": "因為 雷霆:Alex Caruso(Out)、雷霆:Ajay Mitchell(Out) 新列缺陣，重算後空間 -3.6 分且護欄全過 → 建議留意【活塞 受讓（+2-75）】。",
+      "lockedAt": "12/22 17:37",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -585,8 +599,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -693,7 +707,7 @@
         }
       ],
       "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/22 16:40",
+      "lockedAt": "12/22 17:37",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,

@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 16:40:58",
-  "api_credits_remaining": 18408,
+  "updated_at_tw": "2026-12-22 17:37:10",
+  "api_credits_remaining": 18405,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-22 16:40:58",
-    "api_credits_remaining": 18408,
+    "last_odds_ok_tw": "2026-12-22 17:37:10",
+    "api_credits_remaining": 18405,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -310,7 +310,7 @@
       "sharp_diff": 0.5,
       "ml_home_prob": 0.5125,
       "ml_implied_spread": -0.34,
-      "pin_age_min": 0.0,
+      "pin_age_min": 0.1,
       "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "暴龍 受讓（+1+25）",
@@ -372,8 +372,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -384,7 +384,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:40:58"
+      "updated_at_tw": "2026-12-22 17:37:10"
     },
     {
       "id": "401910170",
@@ -407,9 +407,9 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5525,
       "ml_implied_spread": -1.42,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 對照去水等效 2-75，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 雷霆:Alex Caruso(Out)、雷霆:Ajay Mitchell(Out) 新列缺陣，重算後空間 -3.6 分且護欄全過 → 建議留意【活塞 受讓（+2-75）】。",
+      "auto_rating_zh": "可碰",
       "auto_pick_text": "活塞 受讓（+2-75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
@@ -420,8 +420,22 @@
         "away": []
       },
       "recent_eff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 97.3,
+          "net_rtg": 6.99,
+          "my_3pt_pct": 0.351,
+          "opp_3pt_pct": 0.364,
+          "three_pt_adj": 0.56
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.0,
+          "net_rtg": -4.49,
+          "my_3pt_pct": 0.42,
+          "opp_3pt_pct": 0.411,
+          "three_pt_adj": 0.38
+        }
       },
       "dual_hca": 1.84,
       "deep_ats_stats": {
@@ -450,8 +464,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
           "effHome": -2.351,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -462,7 +476,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:40:58"
+      "updated_at_tw": "2026-12-22 17:37:10"
     },
     {
       "id": "401910171",
@@ -479,16 +493,16 @@
       "home_spread": -3.5,
       "open_home_spread": -3.5,
       "total": 227.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
+      "home_spread_odds": 0.94,
+      "away_spread_odds": 0.94,
       "us_avg_spread": -3.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.5919,
-      "ml_implied_spread": -2.51,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
+      "ml_home_prob": 0.5935,
+      "ml_implied_spread": -2.56,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 對照去水等效 3.5，重算後空間 -2.5 分且護欄全過 → 建議留意【獨行俠 受讓（+3.5）】。",
       "auto_rating_zh": "可碰",
-      "auto_pick_text": "獨行俠 受讓（+3-75）",
+      "auto_pick_text": "獨行俠 受讓（+3.5）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [],
@@ -530,19 +544,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797928858.5,
-          "tsTw": "12/22 16:40",
-          "effHome": -3.426,
+          "ts": 1797932230.7,
+          "tsTw": "12/22 17:37",
+          "effHome": -3.5,
           "spreadRaw": -3.5,
-          "spreadStr": "3-75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
+          "spreadStr": "3.5",
+          "homeHk": 0.94,
+          "awayHk": 0.94,
           "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 16:40:58"
+      "updated_at_tw": "2026-12-22 17:37:10"
     }
   ]
 }
