@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 17:37:10",
+  "updated_at_tw": "2026-12-22 18:34:05",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -286,15 +286,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "3.5",
-      "spreadEffHome": -3.5,
+      "spreadStr": "3-75",
+      "spreadEffHome": -3.315,
       "firstSpread": "3-75",
       "firstEffHome": -3.426,
-      "closingSpread": "3.5",
-      "closingEffHome": -3.5,
-      "clvHome": 0.074,
-      "clvForPick": -0.074,
-      "clvFromFirst": -0.074,
+      "closingSpread": "3-75",
+      "closingEffHome": -3.315,
+      "clvHome": -0.111,
+      "clvForPick": 0.111,
+      "clvFromFirst": 0.111,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,23 +311,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797932230.7,
-          "tsTw": "12/22 17:37",
-          "effHome": -3.5,
+          "ts": 1797935645.8,
+          "tsTw": "12/22 18:34",
+          "effHome": -3.315,
           "spreadRaw": -3.5,
-          "spreadStr": "3.5",
-          "homeHk": 0.94,
-          "awayHk": 0.94,
-          "vigPct": 3.1,
+          "spreadStr": "3-75",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3.5",
-      "fairEffHome": -3.5,
-      "vigPct": 3.1,
+      "fairSpreadDisplay": "3-75",
+      "fairEffHome": -3.315,
+      "vigPct": 2.8,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.94,
+      "realJuiceHk": 0.92,
       "spreadHkDefaulted": false,
       "rating": "playable",
       "ratingZh": "可碰",
@@ -335,9 +335,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "獨行俠 受讓（+3.5）",
-      "modelMargin": 1.04,
-      "edge": -2.46,
+      "pickText": "獨行俠 受讓（+3-75）",
+      "modelMargin": 0.96,
+      "edge": -2.35,
       "edgeBucket": "2.2-3.5",
       "tags": [],
       "warnings": [],
@@ -347,14 +347,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 2.16,
-        "srsMargin": 1.04,
-        "srsNo3ptMargin": 1.04,
-        "srsHalf3ptMargin": 1.04,
-        "srs3ptMargin": 1.04,
+        "srsMargin": 0.96,
+        "srsNo3ptMargin": 0.96,
+        "srsHalf3ptMargin": 0.96,
+        "srs3ptMargin": 0.96,
         "v3StyleMargin": 2.16,
-        "withDualHcaMargin": 1.38,
-        "withFatigueMargin": 0.59,
-        "withAtsMargin": 1.04
+        "withDualHcaMargin": 1.3,
+        "withFatigueMargin": 0.51,
+        "withAtsMargin": 0.96
       },
       "atsShadowAdv": 0.0,
       "dualHca": 3.74,
@@ -372,9 +372,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "-2.1 + 主場3.4",
-          "impact": 1.29,
-          "note": "主SOS +0.3 / 客SOS +0.7｜雙邊主場3.7"
+          "valText": "-2.2 + 主場3.4",
+          "impact": 1.21,
+          "note": "主SOS +0.2 / 客SOS +0.7｜雙邊主場3.7"
         },
         {
           "label": "三分回歸校正",
@@ -401,8 +401,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 對照去水等效 3.5，重算後空間 -2.5 分且護欄全過 → 建議留意【獨行俠 受讓（+3.5）】。",
-      "lockedAt": "12/22 17:37",
+      "summaryText": "因為 對照去水等效 3-75，重算後空間 -2.4 分且護欄全過 → 建議留意【獨行俠 受讓（+3-75）】。",
+      "lockedAt": "12/22 18:34",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -424,15 +424,15 @@
       "homeZh": "雷霆",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "2-75",
-      "spreadEffHome": -2.351,
+      "spreadStr": "2-25",
+      "spreadEffHome": -2.092,
       "firstSpread": "2-75",
       "firstEffHome": -2.426,
-      "closingSpread": "2-75",
-      "closingEffHome": -2.351,
-      "clvHome": -0.075,
-      "clvForPick": 0.075,
-      "clvFromFirst": 0.075,
+      "closingSpread": "2-25",
+      "closingEffHome": -2.092,
+      "clvHome": -0.334,
+      "clvForPick": 0.334,
+      "clvFromFirst": 0.334,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -449,23 +449,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797932230.7,
-          "tsTw": "12/22 17:37",
-          "effHome": -2.351,
+          "ts": 1797935645.8,
+          "tsTw": "12/22 18:34",
+          "effHome": -2.092,
           "spreadRaw": -2.5,
-          "spreadStr": "2-75",
-          "homeHk": 0.96,
-          "awayHk": 0.92,
-          "vigPct": 3.1,
+          "spreadStr": "2-25",
+          "homeHk": 1.0,
+          "awayHk": 0.89,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "2-75",
-      "fairEffHome": -2.351,
-      "vigPct": 3.1,
+      "fairSpreadDisplay": "2-25",
+      "fairEffHome": -2.092,
+      "vigPct": 2.9,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.92,
+      "realJuiceHk": 0.89,
       "spreadHkDefaulted": false,
       "rating": "playable",
       "ratingZh": "可碰",
@@ -473,9 +473,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "活塞 受讓（+2-75）",
-      "modelMargin": -1.3,
-      "edge": -3.65,
+      "pickText": "活塞 受讓（+2-25）",
+      "modelMargin": -1.49,
+      "edge": -3.58,
       "edgeBucket": "3.5-4.8",
       "tags": [],
       "warnings": [],
@@ -483,14 +483,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 0.78,
-        "srsMargin": 0.9,
-        "srsNo3ptMargin": -1.48,
-        "srsHalf3ptMargin": -1.39,
-        "srs3ptMargin": -1.3,
+        "srsMargin": 0.71,
+        "srsNo3ptMargin": -1.67,
+        "srsHalf3ptMargin": -1.58,
+        "srs3ptMargin": -1.49,
         "v3StyleMargin": 0.38,
-        "withDualHcaMargin": -2.01,
-        "withFatigueMargin": -1.3,
-        "withAtsMargin": -1.3
+        "withDualHcaMargin": -2.2,
+        "withFatigueMargin": -1.49,
+        "withAtsMargin": -1.49
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.84,
@@ -522,9 +522,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "-1.6 + 主場2.5",
-          "impact": 0.9,
-          "note": "主SOS -0.8 / 客SOS -0.1｜雙邊主場1.8"
+          "valText": "-1.8 + 主場2.5",
+          "impact": 0.71,
+          "note": "主SOS -0.8 / 客SOS +0.0｜雙邊主場1.8"
         },
         {
           "label": "三分回歸校正",
@@ -551,8 +551,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 雷霆:Alex Caruso(Out)、雷霆:Ajay Mitchell(Out) 新列缺陣，重算後空間 -3.6 分且護欄全過 → 建議留意【活塞 受讓（+2-75）】。",
-      "lockedAt": "12/22 17:37",
+      "summaryText": "因為 對照去水等效 2-25，重算後空間 -3.6 分且護欄全過 → 建議留意【活塞 受讓（+2-25）】。",
+      "lockedAt": "12/22 18:34",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -599,8 +599,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797932230.7,
-          "tsTw": "12/22 17:37",
+          "ts": 1797935645.8,
+          "tsTw": "12/22 18:34",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -624,8 +624,8 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "暴龍 受讓（+1+25）",
-      "modelMargin": -0.02,
-      "edge": -0.95,
+      "modelMargin": 0.11,
+      "edge": -0.82,
       "edgeBucket": "<1.5",
       "tags": [
         "美盤較甜",
@@ -638,14 +638,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": -2.71,
-        "srsMargin": -2.26,
-        "srsNo3ptMargin": -0.02,
-        "srsHalf3ptMargin": -0.02,
-        "srs3ptMargin": -0.02,
+        "srsMargin": -2.13,
+        "srsNo3ptMargin": 0.11,
+        "srsHalf3ptMargin": 0.11,
+        "srs3ptMargin": 0.11,
         "v3StyleMargin": -2.71,
-        "withDualHcaMargin": 0.34,
-        "withFatigueMargin": -0.02,
-        "withAtsMargin": -0.02
+        "withDualHcaMargin": 0.47,
+        "withFatigueMargin": 0.11,
+        "withAtsMargin": 0.11
       },
       "atsShadowAdv": 0.0,
       "dualHca": 2.22,
@@ -677,9 +677,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "-4.1 + 主場1.9",
-          "impact": -2.26,
-          "note": "主SOS +0.2 / 客SOS +0.1｜雙邊主場2.2"
+          "valText": "-4.0 + 主場1.9",
+          "impact": -2.13,
+          "note": "主SOS +0.4 / 客SOS +0.2｜雙邊主場2.2"
         },
         {
           "label": "三分回歸校正",
@@ -706,8 +706,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/22 17:37",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/22 18:34",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,
