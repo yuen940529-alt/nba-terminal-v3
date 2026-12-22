@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 22:34:38",
+  "updated_at_tw": "2026-12-22 23:23:37",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -286,15 +286,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "3-50",
-      "spreadEffHome": -3.242,
+      "spreadStr": "3+25",
+      "spreadEffHome": -2.87,
       "firstSpread": "3-75",
       "firstEffHome": -3.426,
-      "closingSpread": "3-50",
-      "closingEffHome": -3.242,
-      "clvHome": -0.184,
-      "clvForPick": 0.184,
-      "clvFromFirst": 0.184,
+      "closingSpread": "3+25",
+      "closingEffHome": -2.87,
+      "clvHome": -0.556,
+      "clvForPick": 0.556,
+      "clvFromFirst": 0.556,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,23 +311,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797950078.3,
-          "tsTw": "12/22 22:34",
-          "effHome": -3.242,
-          "spreadRaw": -3.5,
-          "spreadStr": "3-50",
-          "homeHk": 0.99,
-          "awayHk": 0.92,
-          "vigPct": 2.3,
+          "ts": 1797953017.2,
+          "tsTw": "12/22 23:23",
+          "effHome": -2.87,
+          "spreadRaw": -2.5,
+          "spreadStr": "3+25",
+          "homeHk": 0.9,
+          "awayHk": 1.0,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3-50",
-      "fairEffHome": -3.242,
-      "vigPct": 2.3,
+      "fairSpreadDisplay": "3+25",
+      "fairEffHome": -2.87,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.92,
+      "realJuiceHk": 1.0,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -335,15 +335,16 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "獨行俠 受讓（+3-50）",
+      "pickText": "獨行俠 受讓（+3+25）",
       "modelMargin": 1.35,
-      "edge": -1.89,
+      "edge": -1.52,
       "edgeBucket": "1.5-2.2",
       "tags": [
+        "美盤較甜",
         "主力GTD"
       ],
       "warnings": [
-        "主力GTD(1)"
+        "主力GTD(2)"
       ],
       "fatigueFlags": [
         "勇士跨時區"
@@ -355,7 +356,7 @@
         "srsNo3ptMargin": 0.92,
         "srsHalf3ptMargin": 1.13,
         "srs3ptMargin": 1.35,
-        "v3StyleMargin": 2.96,
+        "v3StyleMargin": 3.36,
         "withDualHcaMargin": 1.69,
         "withFatigueMargin": 0.9,
         "withAtsMargin": 1.35
@@ -385,8 +386,8 @@
         }
       },
       "injNewCount": 2,
-      "injLongTermCount": 4,
-      "coreGtdCount": 1,
+      "injLongTermCount": 3,
+      "coreGtdCount": 2,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -419,8 +420,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 對照去水等效 3-50，但觸發「主力GTD(1)」 → 偏向 獨行俠 受讓（+3-50），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/22 22:34",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.7 分，但觸發「主力GTD(2)」 → 偏向 獨行俠 受讓（+3+25），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/22 23:23",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -467,8 +468,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797950078.3,
-          "tsTw": "12/22 22:34",
+          "ts": 1797953017.2,
+          "tsTw": "12/22 23:23",
           "effHome": -1.684,
           "spreadRaw": -1.5,
           "spreadStr": "2+75",
@@ -570,7 +571,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 2+75，重算後空間 -3.2 分且護欄全過 → 建議留意【活塞 受讓（+2+75）】。",
-      "lockedAt": "12/22 22:34",
+      "lockedAt": "12/22 23:23",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -592,15 +593,15 @@
       "homeZh": "巫師",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "1-25",
-      "spreadEffHome": -1.148,
+      "spreadStr": "1.5",
+      "spreadEffHome": -1.553,
       "firstSpread": "1-25",
       "firstEffHome": -1.111,
-      "closingSpread": "1-25",
-      "closingEffHome": -1.148,
-      "clvHome": 0.037,
-      "clvForPick": -0.037,
-      "clvFromFirst": -0.037,
+      "closingSpread": "1.5",
+      "closingEffHome": -1.553,
+      "clvHome": 0.442,
+      "clvForPick": -0.442,
+      "clvFromFirst": -0.442,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -617,23 +618,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797950078.3,
-          "tsTw": "12/22 22:34",
-          "effHome": -1.148,
+          "ts": 1797953017.2,
+          "tsTw": "12/22 23:23",
+          "effHome": -1.553,
           "spreadRaw": -1.0,
-          "spreadStr": "1-25",
-          "homeHk": 0.93,
-          "awayHk": 0.97,
-          "vigPct": 2.6,
+          "spreadStr": "1.5",
+          "homeHk": 0.88,
+          "awayHk": 1.03,
+          "vigPct": 2.5,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "1-25",
-      "fairEffHome": -1.148,
-      "vigPct": 2.6,
+      "fairSpreadDisplay": "1.5",
+      "fairEffHome": -1.553,
+      "vigPct": 2.5,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.97,
+      "realJuiceHk": 1.03,
       "spreadHkDefaulted": false,
       "rating": "avoid",
       "ratingZh": "不可碰",
@@ -641,9 +642,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "暴龍 受讓（+1-25）",
+      "pickText": "暴龍 受讓（+1.5）",
       "modelMargin": 0.11,
-      "edge": -1.04,
+      "edge": -1.44,
       "edgeBucket": "<1.5",
       "tags": [
         "美盤較甜",
@@ -724,8 +725,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/22 22:34",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/22 23:23",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,
