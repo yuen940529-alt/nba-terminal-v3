@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 10:07:05",
-  "api_credits_remaining": 18426,
+  "updated_at_tw": "2026-12-22 10:56:49",
+  "api_credits_remaining": 18423,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,23 +9,23 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-22 10:07:05",
-    "api_credits_remaining": 18426,
+    "last_odds_ok_tw": "2026-12-22 10:56:49",
+    "api_credits_remaining": 18423,
     "pin_available_cnt": 2,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 29,
-      "w": 18,
-      "l": 11,
+      "n": 32,
+      "w": 20,
+      "l": 12,
       "p": 0,
-      "winRate": 0.6207,
-      "profitCredit": 5.98,
-      "roiCredit": 0.2062,
-      "profitReal": 5.87,
-      "roiReal": 0.2024,
-      "avgClvFirst": -0.528
+      "winRate": 0.625,
+      "profitCredit": 6.88,
+      "roiCredit": 0.215,
+      "profitReal": 6.72,
+      "roiReal": 0.21,
+      "avgClvFirst": -0.462
     },
     "byRating": {
       "playable": {
@@ -53,30 +53,30 @@
         "avgClvFirst": -0.834
       },
       "avoid": {
-        "n": 8,
-        "w": 4,
-        "l": 4,
+        "n": 11,
+        "w": 6,
+        "l": 5,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.23,
-        "roiReal": -0.0288,
-        "avgClvFirst": 0.259
+        "winRate": 0.5455,
+        "profitCredit": 0.7,
+        "roiCredit": 0.0636,
+        "profitReal": 0.62,
+        "roiReal": 0.0564,
+        "avgClvFirst": 0.053
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 8,
-        "w": 4,
-        "l": 4,
+        "n": 11,
+        "w": 6,
+        "l": 5,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.23,
-        "roiReal": -0.0288,
-        "avgClvFirst": 0.259
+        "winRate": 0.5455,
+        "profitCredit": 0.7,
+        "roiCredit": 0.0636,
+        "profitReal": 0.62,
+        "roiReal": 0.0564,
+        "avgClvFirst": 0.053
       },
       "1.5-2.2": {
         "n": 6,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 16,
-        "w": 8,
+        "n": 18,
+        "w": 10,
         "l": 8,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.46,
-        "roiCredit": -0.0288,
-        "profitReal": -0.5,
-        "roiReal": -0.0312,
-        "avgClvFirst": -0.031
+        "winRate": 0.5556,
+        "profitCredit": 1.44,
+        "roiCredit": 0.08,
+        "profitReal": 1.35,
+        "roiReal": 0.075,
+        "avgClvFirst": 0.036
       },
       "mid_deep": {
         "n": 9,
@@ -165,16 +165,16 @@
         "avgClvFirst": -0.131
       },
       "deep_dog": {
-        "n": 1,
+        "n": 2,
         "w": 1,
-        "l": 0,
+        "l": 1,
         "p": 0,
-        "winRate": 1.0,
-        "profitCredit": 0.95,
-        "roiCredit": 0.95,
-        "profitReal": 0.95,
-        "roiReal": 0.95,
-        "avgClvFirst": -1.0
+        "winRate": 0.5,
+        "profitCredit": -0.05,
+        "roiCredit": -0.025,
+        "profitReal": -0.05,
+        "roiReal": -0.025,
+        "avgClvFirst": -1.035
       }
     },
     "shadowCompare": {
@@ -258,11 +258,11 @@
       "league": "NBA",
       "tw_date_key": "2026-12-22",
       "tw_time": "08:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "黃蜂",
       "away_zh": "76人",
-      "home_score": 87.0,
-      "away_score": 80.0,
+      "home_score": 107.0,
+      "away_score": 96.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 1.5,
@@ -359,18 +359,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910160",
       "league": "NBA",
       "tw_date_key": "2026-12-22",
       "tw_time": "08:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "騎士",
       "away_zh": "尼克",
-      "home_score": 93.0,
-      "away_score": 82.0,
+      "home_score": 107.0,
+      "away_score": 100.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.0,
@@ -472,18 +472,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910161",
       "league": "NBA",
       "tw_date_key": "2026-12-22",
       "tw_time": "08:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "魔術",
       "away_zh": "國王",
-      "home_score": 113.0,
-      "away_score": 79.0,
+      "home_score": 136.0,
+      "away_score": 103.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -11.5,
@@ -589,7 +589,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910162",
@@ -599,8 +599,8 @@
       "state": "in",
       "home_zh": "籃網",
       "away_zh": "拓荒者",
-      "home_score": 71.0,
-      "away_score": 51.0,
+      "home_score": 110.0,
+      "away_score": 91.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 9.5,
@@ -706,7 +706,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910163",
@@ -716,8 +716,8 @@
       "state": "in",
       "home_zh": "熱火",
       "away_zh": "公牛",
-      "home_score": 76.0,
-      "away_score": 71.0,
+      "home_score": 115.0,
+      "away_score": 114.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -7.5,
@@ -821,7 +821,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910164",
@@ -831,8 +831,8 @@
       "state": "in",
       "home_zh": "灰狼",
       "away_zh": "太陽",
-      "home_score": 54.0,
-      "away_score": 61.0,
+      "home_score": 85.0,
+      "away_score": 89.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -8.5,
@@ -918,7 +918,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910165",
@@ -928,8 +928,8 @@
       "state": "in",
       "home_zh": "鵜鶘",
       "away_zh": "灰熊",
-      "home_score": 40.0,
-      "away_score": 52.0,
+      "home_score": 62.0,
+      "away_score": 81.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 3.5,
@@ -1017,7 +1017,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910166",
@@ -1027,8 +1027,8 @@
       "state": "in",
       "home_zh": "馬刺",
       "away_zh": "公鹿",
-      "home_score": 50.0,
-      "away_score": 47.0,
+      "home_score": 90.0,
+      "away_score": 87.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -12.5,
@@ -1121,7 +1121,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910167",
@@ -1137,27 +1137,25 @@
       "has_pinnacle": true,
       "home_spread": -10.0,
       "open_home_spread": -10.5,
-      "total": 231.5,
+      "total": 230.5,
       "home_spread_odds": 0.93,
       "away_spread_odds": 0.97,
-      "us_avg_spread": -9.83,
-      "sharp_diff": -0.17,
-      "ml_home_prob": 0.7724,
-      "ml_implied_spread": -8.26,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.7、主力GTD(1)、推薦側4天3戰、深盤防垃圾時間」 → 偏向 湖人 讓分（10-25），建議先觀望或查臨場新聞。",
+      "us_avg_spread": -10.17,
+      "sharp_diff": 0.17,
+      "ml_home_prob": 0.7729,
+      "ml_implied_spread": -8.28,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 溜馬:T.J. McConnell(Out)、溜馬:Ben Sheppard(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「獨贏背離1.7、推薦側4天3戰、深盤防垃圾時間」 → 偏向 湖人 讓分（10-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 讓分（10-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "獨贏背離1.7",
-        "主力GTD(1)",
         "推薦側4天3戰",
         "深盤防垃圾時間"
       ],
       "tags": [
         "B2B",
-        "主力GTD",
         "深盤"
       ],
       "fatigue_flags": [
@@ -1225,8 +1223,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797905225.9,
-          "tsTw": "12/22 10:07",
+          "ts": 1797908209.8,
+          "tsTw": "12/22 10:56",
           "effHome": -10.148,
           "spreadRaw": -10.0,
           "spreadStr": "10-25",
@@ -1237,7 +1235,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     },
     {
       "id": "401910168",
@@ -1258,9 +1256,9 @@
       "away_spread_odds": 1.04,
       "us_avg_spread": 10.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.221,
-      "ml_implied_spread": 8.51,
-      "pin_age_min": 0.1,
+      "ml_home_prob": 0.2205,
+      "ml_implied_spread": 8.53,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 三分回歸修正(+1.6)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 1.6 分，但觸發「推薦側B2B、逆向變盤1.6、獨贏背離2.5、歐美分歧0.5、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 快艇 受讓（+10-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "快艇 受讓（+10-75）",
@@ -1343,8 +1341,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797905225.9,
-          "tsTw": "12/22 10:07",
+          "ts": 1797908209.8,
+          "tsTw": "12/22 10:56",
           "effHome": 10.412,
           "spreadRaw": 11.0,
           "spreadStr": "10-75",
@@ -1355,7 +1353,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 10:07:05"
+      "updated_at_tw": "2026-12-22 10:56:49"
     }
   ]
 }
