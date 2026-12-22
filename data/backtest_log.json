@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 06:59:13",
+  "updated_at_tw": "2026-12-23 07:28:40",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797980354.0,
-          "tsTw": "12/23 06:59",
+          "ts": 1797982120.4,
+          "tsTw": "12/23 07:28",
           "effHome": 3.053,
           "spreadRaw": 2.5,
           "spreadStr": "3平",
@@ -422,7 +422,7 @@
         }
       ],
       "summaryText": "因為 Pinnacle 較美盤偏主 0.7 分、較首見基準移動 6.5 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 06:59",
+      "lockedAt": "12/23 07:28",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -444,15 +444,15 @@
       "homeZh": "雷霆",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "1-75",
-      "spreadEffHome": -1.316,
+      "spreadStr": "1+50",
+      "spreadEffHome": -0.742,
       "firstSpread": "2-75",
       "firstEffHome": -2.426,
-      "closingSpread": "1-75",
-      "closingEffHome": -1.316,
-      "clvHome": -1.11,
-      "clvForPick": 1.11,
-      "clvFromFirst": 1.11,
+      "closingSpread": "1+50",
+      "closingEffHome": -0.742,
+      "clvHome": -1.684,
+      "clvForPick": 1.684,
+      "clvFromFirst": 1.684,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -469,23 +469,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797980354.0,
-          "tsTw": "12/23 06:59",
-          "effHome": -1.316,
-          "spreadRaw": -1.5,
-          "spreadStr": "1-75",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
+          "ts": 1797982120.4,
+          "tsTw": "12/23 07:28",
+          "effHome": -0.742,
+          "spreadRaw": -1.0,
+          "spreadStr": "1+50",
+          "homeHk": 0.99,
+          "awayHk": 0.92,
           "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "1-75",
-      "fairEffHome": -1.316,
+      "fairSpreadDisplay": "1+50",
+      "fairEffHome": -0.742,
       "vigPct": 2.3,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.92,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -493,11 +493,12 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "活塞 受讓（+1-75）",
-      "modelMargin": -1.49,
-      "edge": -2.81,
+      "pickText": "活塞 受讓（+1+50）",
+      "modelMargin": -2.2,
+      "edge": -2.94,
       "edgeBucket": "2.2-3.5",
       "tags": [
+        "大幅變盤",
         "主力GTD"
       ],
       "warnings": [
@@ -508,13 +509,13 @@
       "shadowModels": {
         "rawMargin": 0.78,
         "srsMargin": 0.71,
-        "srsNo3ptMargin": -1.67,
-        "srsHalf3ptMargin": -1.58,
-        "srs3ptMargin": -1.49,
-        "v3StyleMargin": 0.38,
-        "withDualHcaMargin": -2.2,
-        "withFatigueMargin": -1.49,
-        "withAtsMargin": -1.49
+        "srsNo3ptMargin": -2.38,
+        "srsHalf3ptMargin": -2.29,
+        "srs3ptMargin": -2.2,
+        "v3StyleMargin": -0.02,
+        "withDualHcaMargin": -2.91,
+        "withFatigueMargin": -2.2,
+        "withAtsMargin": -2.2
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.84,
@@ -540,7 +541,7 @@
           "three_pt_adj": 0.38
         }
       },
-      "injNewCount": 3,
+      "injNewCount": 4,
       "injLongTermCount": 4,
       "coreGtdCount": 1,
       "factors": [
@@ -558,9 +559,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "雷霆-2.90 / 活塞-0.52",
-          "impact": -2.38,
-          "note": "Alex Caruso(主力-1.1|近3場) / Ajay Mitchell(主力-1.8|近4場) / Jalen Duren(主力-0.5|近1場)"
+          "valText": "雷霆-3.61 / 活塞-0.52",
+          "impact": -3.09,
+          "note": "Jaylin Williams(輪替-0.7|近3場) / Alex Caruso(主力-1.1|近3場) / Ajay Mitchell(主力-1.8|近4場) / Jalen Duren(主力-0.5|近1場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -575,8 +576,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 較首見基準移動 1.1 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1-75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/23 06:59",
+      "summaryText": "因為 雷霆:Jaylin Williams(Out) 新列缺陣、較首見基準移動 1.7 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+50），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/23 07:28",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
@@ -597,17 +598,17 @@
       "awayZh": "暴龍",
       "homeZh": "巫師",
       "lineSource": "Pinnacle去水基準",
-      "favSide": "home",
-      "spreadStr": "0.5",
-      "spreadEffHome": -0.447,
+      "favSide": "away",
+      "spreadStr": "2+75",
+      "spreadEffHome": 1.574,
       "firstSpread": "1-25",
       "firstEffHome": -1.111,
-      "closingSpread": "0.5",
-      "closingEffHome": -0.447,
-      "clvHome": -0.664,
-      "clvForPick": -0.664,
-      "clvFromFirst": -0.664,
-      "clvFromT60": 0.0,
+      "closingSpread": "2+75",
+      "closingEffHome": 1.574,
+      "clvHome": -2.685,
+      "clvForPick": -2.685,
+      "clvFromFirst": -2.685,
+      "clvFromT60": -2.021,
       "pinSnapshots": {
         "first": {
           "ts": 1797921409.0,
@@ -634,40 +635,43 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797980354.0,
-          "tsTw": "12/23 06:59",
-          "effHome": -0.447,
-          "spreadRaw": -1.0,
-          "spreadStr": "0.5",
-          "homeHk": 1.03,
-          "awayHk": 0.88,
-          "vigPct": 2.5,
+          "ts": 1797982120.4,
+          "tsTw": "12/23 07:28",
+          "effHome": 1.574,
+          "spreadRaw": 1.5,
+          "spreadStr": "2+75",
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "0.5",
-      "fairEffHome": -0.447,
-      "vigPct": 2.5,
+      "fairSpreadDisplay": "2+75",
+      "fairEffHome": 1.574,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.03,
+      "realJuiceHk": 0.96,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
-      "sideKey": "home_fav",
-      "sideType": "讓分",
-      "isFavPick": true,
+      "rating": "wait",
+      "ratingZh": "觀望",
+      "sideKey": "home_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "巫師 讓分（0.5）",
+      "pickText": "巫師 受讓（+2+75）",
       "modelMargin": 1.71,
-      "edge": 1.26,
-      "edgeBucket": "<1.5",
-      "tags": [],
+      "edge": 3.28,
+      "edgeBucket": "2.2-3.5",
+      "tags": [
+        "大幅變盤",
+        "Steam訊號"
+      ],
       "warnings": [
-        "歐美分歧0.5"
+        "逆向變盤2.7"
       ],
       "fatigueFlags": [],
-      "steamSignal": false,
+      "steamSignal": true,
       "shadowModels": {
         "rawMargin": -2.71,
         "srsMargin": -2.13,
@@ -738,8 +742,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 暴龍:Jakob Poeltl(Out) 新列缺陣、Pinnacle 較美盤偏客 0.5 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 06:59",
+      "summaryText": "因為 偵測短期資金急拉(Steam)、較首見基準移動 2.7 分，但觸發「逆向變盤2.7」 → 偏向 巫師 受讓（+2+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/23 07:28",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "暴龍 受讓（+1-25）",
       "manualLock": false,
