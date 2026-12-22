@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 03:37:27",
-  "api_credits_remaining": 18372,
+  "updated_at_tw": "2026-12-23 04:29:08",
+  "api_credits_remaining": 18369,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-23 03:37:27",
-    "api_credits_remaining": 18372,
+    "last_odds_ok_tw": "2026-12-23 04:29:08",
+    "api_credits_remaining": 18369,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -308,9 +308,9 @@
       "away_spread_odds": 0.94,
       "us_avg_spread": -1.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.507,
+      "ml_home_prob": 0.5071,
       "ml_implied_spread": -0.19,
-      "pin_age_min": 0.1,
+      "pin_age_min": 0.3,
       "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "暴龍 受讓（+1+25）",
@@ -372,8 +372,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797968247.8,
-          "tsTw": "12/23 03:37",
+          "ts": 1797971348.0,
+          "tsTw": "12/23 04:29",
           "effHome": -0.926,
           "spreadRaw": -1.0,
           "spreadStr": "1+25",
@@ -384,7 +384,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 03:37:27"
+      "updated_at_tw": "2026-12-23 04:29:08"
     },
     {
       "id": "401910170",
@@ -400,14 +400,14 @@
       "has_pinnacle": true,
       "home_spread": -1.5,
       "open_home_spread": 2.5,
-      "total": 218.5,
-      "home_spread_odds": 0.98,
+      "total": 219.5,
+      "home_spread_odds": 0.97,
       "away_spread_odds": 0.93,
       "us_avg_spread": -1.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.515,
-      "ml_implied_spread": -0.41,
-      "pin_age_min": 0.2,
+      "ml_home_prob": 0.5187,
+      "ml_implied_spread": -0.51,
+      "pin_age_min": 0.3,
       "auto_verdict": "因為 較首見基準移動 1.1 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "活塞 受讓（+1-75）",
@@ -468,19 +468,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797968247.8,
-          "tsTw": "12/23 03:37",
-          "effHome": -1.316,
+          "ts": 1797971348.0,
+          "tsTw": "12/23 04:29",
+          "effHome": -1.352,
           "spreadRaw": -1.5,
           "spreadStr": "1-75",
-          "homeHk": 0.98,
+          "homeHk": 0.97,
           "awayHk": 0.93,
-          "vigPct": 2.3,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 03:37:27"
+      "updated_at_tw": "2026-12-23 04:29:08"
     },
     {
       "id": "401910171",
@@ -494,25 +494,24 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": -3.0,
+      "home_spread": 1.5,
       "open_home_spread": -3.5,
-      "total": 227.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": -3.17,
-      "sharp_diff": 0.17,
-      "ml_home_prob": 0.5701,
-      "ml_implied_spread": -1.91,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 3+25，但觸發「主力GTD(2)」 → 偏向 獨行俠 受讓（+3+25），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "獨行俠 受讓（+3+25）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "主力GTD(2)"
-      ],
+      "total": 223.5,
+      "home_spread_odds": 0.99,
+      "away_spread_odds": 0.92,
+      "us_avg_spread": 1.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.4692,
+      "ml_implied_spread": 0.83,
+      "pin_age_min": 0.3,
+      "auto_verdict": "因為 勇士:Al Horford(Out)、勇士:Draymond Green(Out) 新列缺陣、較首見基準移動 5.2 分，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
+      "auto_pick_text": "獨行俠 讓分（2+50）",
+      "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
+      "risk_flags": [],
       "tags": [
-        "主力GTD"
+        "大幅變盤",
+        "輪替GTD"
       ],
       "fatigue_flags": [
         "勇士跨時區"
@@ -566,19 +565,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797968247.8,
-          "tsTw": "12/23 03:37",
-          "effHome": -2.926,
-          "spreadRaw": -3.0,
-          "spreadStr": "3+25",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
-          "vigPct": 3.1,
+          "ts": 1797971348.0,
+          "tsTw": "12/23 04:29",
+          "effHome": 1.758,
+          "spreadRaw": 1.5,
+          "spreadStr": "2+50",
+          "homeHk": 0.99,
+          "awayHk": 0.92,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 03:37:27"
+      "updated_at_tw": "2026-12-23 04:29:08"
     }
   ]
 }
