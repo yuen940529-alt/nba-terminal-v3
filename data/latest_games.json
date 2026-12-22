@@ -1,16 +1,16 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-22 23:23:37",
-  "api_credits_remaining": 18387,
+  "updated_at_tw": "2026-12-23 00:15:28",
+  "api_credits_remaining": 18384,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
-    "espn_ok": 4,
+    "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-22 23:23:37",
-    "api_credits_remaining": 18387,
+    "last_odds_ok_tw": "2026-12-23 00:15:28",
+    "api_credits_remaining": 18384,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -304,16 +304,16 @@
       "home_spread": -1.0,
       "open_home_spread": 1.5,
       "total": 221.5,
-      "home_spread_odds": 0.88,
-      "away_spread_odds": 1.03,
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.95,
       "us_avg_spread": -1.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.5306,
-      "ml_implied_spread": -0.83,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.5127,
+      "ml_implied_spread": -0.34,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "暴龍 受讓（+1.5）",
+      "auto_pick_text": "暴龍 受讓（+1平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)"
@@ -372,19 +372,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797953017.2,
-          "tsTw": "12/22 23:23",
-          "effHome": -1.553,
+          "ts": 1797956128.9,
+          "tsTw": "12/23 00:15",
+          "effHome": -1.0,
           "spreadRaw": -1.0,
-          "spreadStr": "1.5",
-          "homeHk": 0.88,
-          "awayHk": 1.03,
-          "vigPct": 2.5,
+          "spreadStr": "1平",
+          "homeHk": 0.95,
+          "awayHk": 0.95,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 23:23:37"
+      "updated_at_tw": "2026-12-23 00:15:28"
     },
     {
       "id": "401910170",
@@ -407,7 +407,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5284,
       "ml_implied_spread": -0.77,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.1,
       "auto_verdict": "因為 對照去水等效 2+75，重算後空間 -3.2 分且護欄全過 → 建議留意【活塞 受讓（+2+75）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "活塞 受讓（+2+75）",
@@ -464,8 +464,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797953017.2,
-          "tsTw": "12/22 23:23",
+          "ts": 1797956128.9,
+          "tsTw": "12/23 00:15",
           "effHome": -1.684,
           "spreadRaw": -1.5,
           "spreadStr": "2+75",
@@ -476,7 +476,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 23:23:37"
+      "updated_at_tw": "2026-12-23 00:15:28"
     },
     {
       "id": "401910171",
@@ -494,14 +494,14 @@
       "open_home_spread": -3.5,
       "total": 227.5,
       "home_spread_odds": 0.9,
-      "away_spread_odds": 1.0,
+      "away_spread_odds": 0.99,
       "us_avg_spread": -3.17,
       "sharp_diff": 0.67,
-      "ml_home_prob": 0.5668,
-      "ml_implied_spread": -1.82,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.7 分，但觸發「主力GTD(2)」 → 偏向 獨行俠 受讓（+3+25），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
+      "ml_home_prob": 0.5646,
+      "ml_implied_spread": -1.76,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.7 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
       "auto_pick_text": "獨行俠 受讓（+3+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
@@ -563,19 +563,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797953017.2,
-          "tsTw": "12/22 23:23",
-          "effHome": -2.87,
+          "ts": 1797956128.9,
+          "tsTw": "12/23 00:15",
+          "effHome": -2.833,
           "spreadRaw": -2.5,
           "spreadStr": "3+25",
           "homeHk": 0.9,
-          "awayHk": 1.0,
-          "vigPct": 2.6,
+          "awayHk": 0.99,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-22 23:23:37"
+      "updated_at_tw": "2026-12-23 00:15:28"
     }
   ]
 }
