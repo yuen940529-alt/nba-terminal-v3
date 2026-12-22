@@ -204,8 +204,7 @@
   :root[data-theme="light"] .rule-box{background:#f8fafc;color:#475569;}
 
   /* Shadow Model Grid */
-  .shadow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;}
-  @media (max-width:420px){.shadow-grid{grid-template-columns:repeat(3,1fr);}}
+  .shadow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
   .shadow-cell{position:relative;background:var(--box-bg);border:1px solid var(--border);border-radius:12px;padding:8px 4px;text-align:center;font-variant-numeric:tabular-nums;}
   .shadow-cell .k{font-size:10px;color:var(--muted);font-weight:600;}.shadow-cell .v{font-size:14px;font-weight:900;margin-top:3px;}
   .shadow-cell.main{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.52);box-shadow:0 0 14px rgba(16,185,129,.16);}
@@ -1830,7 +1829,11 @@
           <div class="shadow-grid">
             <div class="shadow-cell"><div class="k">原始</div><div class="v">${fmtM(sm.rawMargin)}</div></div>
             <div class="shadow-cell"><div class="k">純SRS</div><div class="v">${fmtM(sm.srsMargin)}</div></div>
+            <div class="shadow-cell"><div class="k">無三分</div><div class="v">${fmtM(sm.srsNo3ptMargin)}</div></div>
+            <div class="shadow-cell"><div class="k">半三分</div><div class="v">${fmtM(sm.srsHalf3ptMargin)}</div></div>
             <div class="shadow-cell main"><div class="k">主用(三分)</div><div class="v">${fmtM(sm.srs3ptMargin)}</div></div>
+            <div class="shadow-cell"><div class="k">類v3</div><div class="v">${fmtM(sm.v3StyleMargin)}</div></div>
+            <div class="shadow-cell"><div class="k">+雙邊主場</div><div class="v">${fmtM(sm.withDualHcaMargin)}</div></div>
             <div class="shadow-cell"><div class="k">+疲勞</div><div class="v">${fmtM(sm.withFatigueMargin)}</div></div>
             <div class="shadow-cell"><div class="k">+ATS</div><div class="v">${fmtM(sm.withAtsMargin)}</div></div>
           </div>
@@ -1997,7 +2000,17 @@
         labels = [["normal","一般盤"],["mid_deep","中深盤"],["deep_fav","讓深盤"],["deep_dog","受讓深盤"]];
       } else {
         mapObj = bs.shadowCompare || {};
-        labels = [["rawMargin","原始"],["srsMargin","純SRS"],["srs3ptMargin","主用(三分)"],["withFatigueMargin","+疲勞"],["withAtsMargin","+ATS"]];
+        labels = [
+          ["srs3ptMargin","主用(三分)"],
+          ["srsHalf3ptMargin","半三分"],
+          ["srsNo3ptMargin","無三分"],
+          ["v3StyleMargin","類v3"],
+          ["srsMargin","純SRS"],
+          ["rawMargin","原始"],
+          ["withDualHcaMargin","+雙邊主場"],
+          ["withFatigueMargin","+疲勞"],
+          ["withAtsMargin","+ATS"]
+        ];
       }
       const rows = labels.map(([k, lbl]) => {
         const r = mapObj[k]; if (!r) return "";
