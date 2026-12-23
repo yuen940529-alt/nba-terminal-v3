@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 08:45:39",
+  "updated_at_tw": "2026-12-23 09:50:36",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797986739.2,
-          "tsTw": "12/23 08:45",
+          "ts": 1797990636.8,
+          "tsTw": "12/23 09:50",
           "effHome": 3.184,
           "spreadRaw": 3.0,
           "spreadStr": "3-25",
@@ -336,17 +336,15 @@
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "勇士 受讓（+3-25）",
-      "modelMargin": -1.71,
-      "edge": 1.47,
+      "modelMargin": -2.73,
+      "edge": 0.45,
       "edgeBucket": "<1.5",
       "tags": [
         "劇烈跳盤6+",
         "美盤較甜",
-        "主力GTD"
+        "輪替GTD"
       ],
-      "warnings": [
-        "主力GTD(1)"
-      ],
+      "warnings": [],
       "fatigueFlags": [
         "勇士跨時區"
       ],
@@ -354,13 +352,13 @@
       "shadowModels": {
         "rawMargin": 2.16,
         "srsMargin": 0.96,
-        "srsNo3ptMargin": -2.14,
-        "srsHalf3ptMargin": -1.93,
-        "srs3ptMargin": -1.71,
-        "v3StyleMargin": 2.56,
-        "withDualHcaMargin": -1.37,
-        "withFatigueMargin": -2.16,
-        "withAtsMargin": -1.71
+        "srsNo3ptMargin": -3.16,
+        "srsHalf3ptMargin": -2.95,
+        "srs3ptMargin": -2.73,
+        "v3StyleMargin": 2.16,
+        "withDualHcaMargin": -2.39,
+        "withFatigueMargin": -3.18,
+        "withAtsMargin": -2.73
       },
       "atsShadowAdv": 0.0,
       "dualHca": 3.74,
@@ -386,9 +384,9 @@
           "three_pt_adj": 0.47
         }
       },
-      "injNewCount": 4,
+      "injNewCount": 5,
       "injLongTermCount": 3,
-      "coreGtdCount": 1,
+      "coreGtdCount": 0,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -404,9 +402,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "勇士-4.18 / 獨行俠-1.08",
-          "impact": -3.1,
-          "note": "Al Horford(輪替-0.8|近5場) / Draymond Green(主力-0.9|近2場) / Stephen Curry(主力-2.5|近4場) / Kyrie Irving(主力-1.1|近2場)"
+          "valText": "勇士-5.20 / 獨行俠-1.08",
+          "impact": -4.12,
+          "note": "Al Horford(輪替-0.8|近5場) / Draymond Green(主力-0.9|近2場) / Stephen Curry(主力-2.5|近4場) / De'Anthony Melton(輪替-1.1|近2場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -421,8 +419,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.6 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 08:45",
+      "summaryText": "因為 勇士:De'Anthony Melton(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.6 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/23 09:50",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
