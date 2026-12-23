@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 07:59:22",
+  "updated_at_tw": "2026-12-23 08:45:39",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1797983962.1,
-          "tsTw": "12/23 07:59",
+          "ts": 1797986739.2,
+          "tsTw": "12/23 08:45",
           "effHome": 3.184,
           "spreadRaw": 3.0,
           "spreadStr": "3-25",
@@ -341,6 +341,7 @@
       "edgeBucket": "<1.5",
       "tags": [
         "劇烈跳盤6+",
+        "美盤較甜",
         "主力GTD"
       ],
       "warnings": [
@@ -420,8 +421,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 較首見基準移動 6.6 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 07:59",
+      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.6 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/23 08:45",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
@@ -442,17 +443,17 @@
       "awayZh": "活塞",
       "homeZh": "雷霆",
       "lineSource": "Pinnacle去水基準",
-      "favSide": "home",
-      "spreadStr": "1+75",
-      "spreadEffHome": -0.668,
+      "favSide": "away",
+      "spreadStr": "1-25",
+      "spreadEffHome": 1.095,
       "firstSpread": "2-75",
       "firstEffHome": -2.426,
-      "closingSpread": "1+75",
-      "closingEffHome": -0.668,
-      "clvHome": -1.758,
-      "clvForPick": 1.758,
-      "clvFromFirst": 1.758,
-      "clvFromT60": -0.0,
+      "closingSpread": "1-25",
+      "closingEffHome": 1.095,
+      "clvHome": -3.521,
+      "clvForPick": 3.521,
+      "clvFromFirst": 3.521,
+      "clvFromT60": 1.763,
       "pinSnapshots": {
         "first": {
           "ts": 1797925992.0,
@@ -479,36 +480,37 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1797983962.1,
-          "tsTw": "12/23 07:59",
-          "effHome": -0.668,
-          "spreadRaw": -1.0,
-          "spreadStr": "1+75",
-          "homeHk": 1.0,
-          "awayHk": 0.91,
+          "ts": 1797986739.2,
+          "tsTw": "12/23 08:45",
+          "effHome": 1.095,
+          "spreadRaw": 1.5,
+          "spreadStr": "1-25",
+          "homeHk": 0.9,
+          "awayHk": 1.01,
           "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "1+75",
-      "fairEffHome": -0.668,
+      "fairSpreadDisplay": "1-25",
+      "fairEffHome": 1.095,
       "vigPct": 2.4,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.91,
+      "realJuiceHk": 1.01,
       "spreadHkDefaulted": false,
-      "rating": "wait",
-      "ratingZh": "觀望",
-      "sideKey": "away_dog",
-      "sideType": "受讓",
-      "isFavPick": false,
+      "rating": "avoid",
+      "ratingZh": "不可碰",
+      "sideKey": "away_fav",
+      "sideType": "讓分",
+      "isFavPick": true,
       "pickIsHome": false,
-      "pickText": "活塞 受讓（+1+75）",
+      "pickText": "活塞 讓分（1-25）",
       "modelMargin": -2.2,
-      "edge": -2.87,
-      "edgeBucket": "2.2-3.5",
+      "edge": -1.11,
+      "edgeBucket": "<1.5",
       "tags": [
         "大幅變盤",
+        "美盤較甜",
         "主力GTD"
       ],
       "warnings": [
@@ -586,8 +588,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 較首見基準移動 1.8 分，但觸發「主力GTD(1)」 → 偏向 活塞 受讓（+1+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/23 07:59",
+      "summaryText": "因為 Pinnacle 較美盤偏客 1.3 分、較首見基準移動 3.5 分，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/23 08:45",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "活塞 受讓（+2-75）",
       "manualLock": false,
