@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 09:50:36",
-  "api_credits_remaining": 18348,
+  "updated_at_tw": "2026-12-23 10:37:55",
+  "api_credits_remaining": 18345,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-23 09:50:36",
-    "api_credits_remaining": 18348,
+    "last_odds_ok_tw": "2026-12-23 10:37:55",
+    "api_credits_remaining": 18345,
     "pin_available_cnt": 1,
     "srs_teams_cnt": 30
   },
@@ -297,8 +297,8 @@
       "state": "in",
       "home_zh": "巫師",
       "away_zh": "暴龍",
-      "home_score": 66.0,
-      "away_score": 69.0,
+      "home_score": 106.0,
+      "away_score": 100.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 1.5,
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 09:50:36"
+      "updated_at_tw": "2026-12-23 10:37:55"
     },
     {
       "id": "401910170",
@@ -404,8 +404,8 @@
       "state": "in",
       "home_zh": "雷霆",
       "away_zh": "活塞",
-      "home_score": 40.0,
-      "away_score": 40.0,
+      "home_score": 65.0,
+      "away_score": 79.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 1.5,
@@ -503,7 +503,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 09:50:36"
+      "updated_at_tw": "2026-12-23 10:37:55"
     },
     {
       "id": "401910171",
@@ -520,22 +520,21 @@
       "home_spread": 3.0,
       "open_home_spread": -3.5,
       "total": 221.5,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.93,
+      "home_spread_odds": 0.96,
+      "away_spread_odds": 0.94,
       "us_avg_spread": 3.5,
       "sharp_diff": -0.5,
-      "ml_home_prob": 0.4135,
-      "ml_implied_spread": 2.36,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 勇士:De'Anthony Melton(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.6 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
+      "ml_home_prob": 0.4186,
+      "ml_implied_spread": 2.22,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 勇士:Moses Moody(Out)、獨行俠:Dereck Lively II(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.5 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 勇士 受讓（+3-25），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
       "auto_pick_text": "勇士 受讓（+3-25）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [
         "劇烈跳盤6+",
-        "美盤較甜",
-        "輪替GTD"
+        "美盤較甜"
       ],
       "fatigue_flags": [
         "勇士跨時區"
@@ -587,21 +586,32 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1797990636.8,
-          "tsTw": "12/23 09:50",
-          "effHome": 3.184,
+        "t60": {
+          "ts": 1797993475.3,
+          "tsTw": "12/23 10:37",
+          "effHome": 3.074,
           "spreadRaw": 3.0,
           "spreadStr": "3-25",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1797993475.3,
+          "tsTw": "12/23 10:37",
+          "effHome": 3.074,
+          "spreadRaw": 3.0,
+          "spreadStr": "3-25",
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 09:50:36"
+      "updated_at_tw": "2026-12-23 10:37:55"
     }
   ]
 }

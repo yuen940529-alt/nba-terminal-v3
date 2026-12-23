@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 09:50:36",
+  "updated_at_tw": "2026-12-23 10:37:55",
   "bucket_summary": {
     "overall": {
       "n": 39,
@@ -287,15 +287,15 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "3-25",
-      "spreadEffHome": 3.184,
+      "spreadEffHome": 3.074,
       "firstSpread": "3-75",
       "firstEffHome": -3.426,
       "closingSpread": "3-25",
-      "closingEffHome": 3.184,
-      "clvHome": -6.61,
-      "clvForPick": -6.61,
-      "clvFromFirst": -6.61,
-      "clvFromT60": null,
+      "closingEffHome": 3.074,
+      "clvHome": -6.5,
+      "clvForPick": -6.5,
+      "clvFromFirst": -6.5,
+      "clvFromT60": 0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1797925992.0,
@@ -309,40 +309,50 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1797990636.8,
-          "tsTw": "12/23 09:50",
-          "effHome": 3.184,
+        "t60": {
+          "ts": 1797993475.3,
+          "tsTw": "12/23 10:37",
+          "effHome": 3.074,
           "spreadRaw": 3.0,
           "spreadStr": "3-25",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1797993475.3,
+          "tsTw": "12/23 10:37",
+          "effHome": 3.074,
+          "spreadRaw": 3.0,
+          "spreadStr": "3-25",
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "3-25",
-      "fairEffHome": 3.184,
-      "vigPct": 2.3,
+      "fairEffHome": 3.074,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.98,
+      "realJuiceHk": 0.96,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "勇士 受讓（+3-25）",
-      "modelMargin": -2.73,
-      "edge": 0.45,
-      "edgeBucket": "<1.5",
+      "modelMargin": -1.53,
+      "edge": 1.54,
+      "edgeBucket": "1.5-2.2",
       "tags": [
         "劇烈跳盤6+",
-        "美盤較甜",
-        "輪替GTD"
+        "美盤較甜"
       ],
       "warnings": [],
       "fatigueFlags": [
@@ -352,13 +362,13 @@
       "shadowModels": {
         "rawMargin": 2.16,
         "srsMargin": 0.96,
-        "srsNo3ptMargin": -3.16,
-        "srsHalf3ptMargin": -2.95,
-        "srs3ptMargin": -2.73,
+        "srsNo3ptMargin": -1.96,
+        "srsHalf3ptMargin": -1.75,
+        "srs3ptMargin": -1.53,
         "v3StyleMargin": 2.16,
-        "withDualHcaMargin": -2.39,
-        "withFatigueMargin": -3.18,
-        "withAtsMargin": -2.73
+        "withDualHcaMargin": -1.19,
+        "withFatigueMargin": -1.98,
+        "withAtsMargin": -1.53
       },
       "atsShadowAdv": 0.0,
       "dualHca": 3.74,
@@ -384,8 +394,8 @@
           "three_pt_adj": 0.47
         }
       },
-      "injNewCount": 5,
-      "injLongTermCount": 3,
+      "injNewCount": 6,
+      "injLongTermCount": 4,
       "coreGtdCount": 0,
       "factors": [
         {
@@ -402,8 +412,8 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "勇士-5.20 / 獨行俠-1.08",
-          "impact": -4.12,
+          "valText": "勇士-5.20 / 獨行俠-2.28",
+          "impact": -2.92,
           "note": "Al Horford(輪替-0.8|近5場) / Draymond Green(主力-0.9|近2場) / Stephen Curry(主力-2.5|近4場) / De'Anthony Melton(輪替-1.1|近2場)"
         },
         {
@@ -419,8 +429,8 @@
           "note": "僅影子記帳 主2場/客2場"
         }
       ],
-      "summaryText": "因為 勇士:De'Anthony Melton(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.6 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/23 09:50",
+      "summaryText": "因為 勇士:Moses Moody(Out)、獨行俠:Dereck Lively II(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.5 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 勇士 受讓（+3-25），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/23 10:37",
       "firstLockedAt": "12/22 14:36",
       "firstPickText": "獨行俠 受讓（+3-75）",
       "manualLock": false,
