@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-23 11:26:32",
+  "updated_at_tw": "2026-12-23 12:18:23",
   "api_credits_remaining": 18342,
   "health": {
     "status": "ok",
@@ -8,24 +8,24 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2026-12-23 11:26:32",
     "api_credits_remaining": 18342,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 40,
-      "w": 23,
+      "n": 41,
+      "w": 24,
       "l": 17,
       "p": 0,
-      "winRate": 0.575,
-      "profitCredit": 4.73,
-      "roiCredit": 0.1183,
-      "profitReal": 4.5,
-      "roiReal": 0.1125,
-      "avgClvFirst": -0.507
+      "winRate": 0.5854,
+      "profitCredit": 5.68,
+      "roiCredit": 0.1385,
+      "profitReal": 5.51,
+      "roiReal": 0.1344,
+      "avgClvFirst": -0.352
     },
     "byRating": {
       "playable": {
@@ -53,30 +53,30 @@
         "avgClvFirst": -0.755
       },
       "avoid": {
-        "n": 12,
-        "w": 6,
+        "n": 13,
+        "w": 7,
         "l": 6,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.3,
-        "roiCredit": -0.025,
-        "profitReal": -0.38,
-        "roiReal": -0.0317,
-        "avgClvFirst": 0.011
+        "winRate": 0.5385,
+        "profitCredit": 0.65,
+        "roiCredit": 0.05,
+        "profitReal": 0.63,
+        "roiReal": 0.0485,
+        "avgClvFirst": 0.449
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 12,
-        "w": 6,
+        "n": 13,
+        "w": 7,
         "l": 6,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.3,
-        "roiCredit": -0.025,
-        "profitReal": -0.38,
-        "roiReal": -0.0317,
-        "avgClvFirst": 0.011
+        "winRate": 0.5385,
+        "profitCredit": 0.65,
+        "roiCredit": 0.05,
+        "profitReal": 0.63,
+        "roiReal": 0.0485,
+        "avgClvFirst": 0.449
       },
       "1.5-2.2": {
         "n": 8,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 20,
-        "w": 12,
+        "n": 21,
+        "w": 13,
         "l": 8,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 3.34,
-        "roiCredit": 0.167,
-        "profitReal": 3.19,
-        "roiReal": 0.1595,
-        "avgClvFirst": -0.249
+        "winRate": 0.619,
+        "profitCredit": 4.29,
+        "roiCredit": 0.2043,
+        "profitReal": 4.2,
+        "roiReal": 0.2,
+        "avgClvFirst": 0.041
       },
       "mid_deep": {
         "n": 11,
@@ -394,18 +394,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 11:26:32"
+      "updated_at_tw": "2026-12-23 12:18:23"
     },
     {
       "id": "401910170",
       "league": "NBA",
       "tw_date_key": "2026-12-23",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "雷霆",
       "away_zh": "活塞",
-      "home_score": 112.0,
-      "away_score": 122.0,
+      "home_score": 117.0,
+      "away_score": 127.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 1.5,
@@ -503,30 +503,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 11:26:32"
+      "updated_at_tw": "2026-12-23 12:18:23"
     },
     {
       "id": "401910171",
       "league": "NBA",
       "tw_date_key": "2026-12-23",
       "tw_time": "11:30",
-      "state": "pre",
+      "state": "in",
       "home_zh": "勇士",
       "away_zh": "獨行俠",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 32.0,
+      "away_score": 34.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 3.0,
       "open_home_spread": -3.5,
-      "total": 221.5,
-      "home_spread_odds": 0.96,
-      "away_spread_odds": 0.94,
-      "us_avg_spread": 3.5,
-      "sharp_diff": -0.5,
-      "ml_home_prob": 0.4186,
-      "ml_implied_spread": 2.22,
-      "pin_age_min": 0.1,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 Pinnacle 較美盤偏主 0.5 分、較首見基準移動 6.5 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 勇士 受讓（+3-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "勇士 受讓（+3-25）",
@@ -611,7 +611,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-23 11:26:32"
+      "updated_at_tw": "2026-12-23 12:18:23"
     }
   ]
 }
