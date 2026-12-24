@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-24 11:13:41",
+  "updated_at_tw": "2026-12-24 11:59:18",
   "api_credits_remaining": 18270,
   "health": {
     "status": "ok",
@@ -8,24 +8,24 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2026-12-24 11:13:41",
     "api_credits_remaining": 18270,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 49,
-      "w": 27,
-      "l": 22,
+      "n": 53,
+      "w": 30,
+      "l": 23,
       "p": 0,
-      "winRate": 0.551,
-      "profitCredit": 3.53,
-      "roiCredit": 0.072,
-      "profitReal": 3.24,
-      "roiReal": 0.0661,
-      "avgClvFirst": -0.536
+      "winRate": 0.566,
+      "profitCredit": 5.38,
+      "roiCredit": 0.1015,
+      "profitReal": 5.07,
+      "roiReal": 0.0957,
+      "avgClvFirst": -0.383
     },
     "byRating": {
       "playable": {
@@ -41,42 +41,42 @@
         "avgClvFirst": -0.334
       },
       "wait": {
-        "n": 30,
-        "w": 15,
+        "n": 32,
+        "w": 17,
         "l": 15,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.87,
-        "roiCredit": -0.029,
-        "profitReal": -1.06,
-        "roiReal": -0.0353,
-        "avgClvFirst": -1.018
+        "winRate": 0.5312,
+        "profitCredit": 1.03,
+        "roiCredit": 0.0322,
+        "profitReal": 0.87,
+        "roiReal": 0.0272,
+        "avgClvFirst": -0.989
       },
       "avoid": {
-        "n": 16,
-        "w": 9,
-        "l": 7,
+        "n": 18,
+        "w": 10,
+        "l": 8,
         "p": 0,
-        "winRate": 0.5625,
-        "profitCredit": 1.55,
-        "roiCredit": 0.0969,
-        "profitReal": 1.43,
-        "roiReal": 0.0894,
-        "avgClvFirst": 0.348
+        "winRate": 0.5556,
+        "profitCredit": 1.5,
+        "roiCredit": 0.0833,
+        "profitReal": 1.33,
+        "roiReal": 0.0739,
+        "avgClvFirst": 0.681
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 16,
-        "w": 9,
-        "l": 7,
+        "n": 18,
+        "w": 10,
+        "l": 8,
         "p": 0,
-        "winRate": 0.5625,
-        "profitCredit": 1.55,
-        "roiCredit": 0.0969,
-        "profitReal": 1.43,
-        "roiReal": 0.0894,
-        "avgClvFirst": 0.348
+        "winRate": 0.5556,
+        "profitCredit": 1.5,
+        "roiCredit": 0.0833,
+        "profitReal": 1.33,
+        "roiReal": 0.0739,
+        "avgClvFirst": 0.681
       },
       "1.5-2.2": {
         "n": 10,
@@ -103,42 +103,42 @@
         "avgClvFirst": -1.128
       },
       "3.5-4.8": {
-        "n": 7,
-        "w": 5,
+        "n": 8,
+        "w": 6,
         "l": 2,
         "p": 0,
-        "winRate": 0.7143,
-        "profitCredit": 2.75,
-        "roiCredit": 0.3929,
-        "profitReal": 2.7,
-        "roiReal": 0.3857,
-        "avgClvFirst": 0.03
+        "winRate": 0.75,
+        "profitCredit": 3.7,
+        "roiCredit": 0.4625,
+        "profitReal": 3.64,
+        "roiReal": 0.455,
+        "avgClvFirst": -0.035
       },
       ">4.8": {
-        "n": 10,
-        "w": 5,
+        "n": 11,
+        "w": 6,
         "l": 5,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.37,
-        "roiCredit": -0.037,
-        "profitReal": -0.41,
-        "roiReal": -0.041,
-        "avgClvFirst": -1.056
+        "winRate": 0.5455,
+        "profitCredit": 0.58,
+        "roiCredit": 0.0527,
+        "profitReal": 0.58,
+        "roiReal": 0.0527,
+        "avgClvFirst": -1.037
       }
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 25,
-        "w": 15,
+        "n": 27,
+        "w": 17,
         "l": 10,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 4.19,
-        "roiCredit": 0.1676,
-        "profitReal": 4.0,
-        "roiReal": 0.16,
-        "avgClvFirst": -0.294
+        "winRate": 0.6296,
+        "profitCredit": 6.09,
+        "roiCredit": 0.2256,
+        "profitReal": 5.89,
+        "roiReal": 0.2181,
+        "avgClvFirst": -0.118
       },
       "mid_deep": {
         "n": 13,
@@ -153,68 +153,92 @@
         "avgClvFirst": -0.986
       },
       "deep_fav": {
-        "n": 7,
+        "n": 8,
         "w": 3,
-        "l": 4,
+        "l": 5,
         "p": 0,
-        "winRate": 0.4286,
-        "profitCredit": -1.15,
-        "roiCredit": -0.1643,
-        "profitReal": -1.19,
-        "roiReal": -0.17,
-        "avgClvFirst": 0.118
+        "winRate": 0.375,
+        "profitCredit": -2.15,
+        "roiCredit": -0.2687,
+        "profitReal": -2.19,
+        "roiReal": -0.2737,
+        "avgClvFirst": 0.32
       },
       "deep_dog": {
-        "n": 4,
-        "w": 1,
+        "n": 5,
+        "w": 2,
         "l": 3,
         "p": 0,
-        "winRate": 0.25,
-        "profitCredit": -2.05,
-        "roiCredit": -0.5125,
-        "profitReal": -2.05,
-        "roiReal": -0.5125,
-        "avgClvFirst": -1.481
+        "winRate": 0.4,
+        "profitCredit": -1.1,
+        "roiCredit": -0.22,
+        "profitReal": -1.11,
+        "roiReal": -0.222,
+        "avgClvFirst": -1.27
       }
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 7,
-        "w": 5,
+        "n": 8,
+        "w": 6,
         "l": 2,
         "p": 0,
-        "winRate": 0.7143,
-        "profitCredit": 2.75,
-        "roiCredit": 0.3929,
-        "profitReal": 2.75,
-        "roiReal": 0.3929,
+        "winRate": 0.75,
+        "profitCredit": 3.7,
+        "roiCredit": 0.4625,
+        "profitReal": 3.7,
+        "roiReal": 0.4625,
         "avgClvFirst": null
       },
       "srsMargin": {
-        "n": 9,
-        "w": 6,
+        "n": 10,
+        "w": 7,
         "l": 3,
         "p": 0,
-        "winRate": 0.6667,
-        "profitCredit": 2.7,
-        "roiCredit": 0.3,
-        "profitReal": 2.7,
-        "roiReal": 0.3,
+        "winRate": 0.7,
+        "profitCredit": 3.65,
+        "roiCredit": 0.365,
+        "profitReal": 3.65,
+        "roiReal": 0.365,
         "avgClvFirst": null
       },
       "srsNo3ptMargin": {
-        "n": 2,
-        "w": 2,
+        "n": 3,
+        "w": 3,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 1.9,
+        "profitCredit": 2.85,
         "roiCredit": 0.95,
-        "profitReal": 1.9,
+        "profitReal": 2.85,
         "roiReal": 0.95,
         "avgClvFirst": null
       },
       "srsHalf3ptMargin": {
+        "n": 4,
+        "w": 3,
+        "l": 1,
+        "p": 0,
+        "winRate": 0.75,
+        "profitCredit": 1.85,
+        "roiCredit": 0.4625,
+        "profitReal": 1.85,
+        "roiReal": 0.4625,
+        "avgClvFirst": null
+      },
+      "srs3ptMargin": {
+        "n": 13,
+        "w": 8,
+        "l": 5,
+        "p": 0,
+        "winRate": 0.6154,
+        "profitCredit": 2.6,
+        "roiCredit": 0.2,
+        "profitReal": 2.6,
+        "roiReal": 0.2,
+        "avgClvFirst": null
+      },
+      "v3StyleMargin": {
         "n": 3,
         "w": 2,
         "l": 1,
@@ -224,30 +248,6 @@
         "roiCredit": 0.3,
         "profitReal": 0.9,
         "roiReal": 0.3,
-        "avgClvFirst": null
-      },
-      "srs3ptMargin": {
-        "n": 12,
-        "w": 7,
-        "l": 5,
-        "p": 0,
-        "winRate": 0.5833,
-        "profitCredit": 1.65,
-        "roiCredit": 0.1375,
-        "profitReal": 1.65,
-        "roiReal": 0.1375,
-        "avgClvFirst": null
-      },
-      "v3StyleMargin": {
-        "n": 2,
-        "w": 1,
-        "l": 1,
-        "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.05,
-        "roiCredit": -0.025,
-        "profitReal": -0.05,
-        "roiReal": -0.025,
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
@@ -263,27 +263,27 @@
         "avgClvFirst": null
       },
       "withFatigueMargin": {
-        "n": 10,
-        "w": 5,
+        "n": 11,
+        "w": 6,
         "l": 5,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.25,
-        "roiCredit": -0.025,
-        "profitReal": -0.25,
-        "roiReal": -0.025,
+        "winRate": 0.5455,
+        "profitCredit": 0.7,
+        "roiCredit": 0.0636,
+        "profitReal": 0.7,
+        "roiReal": 0.0636,
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 12,
-        "w": 7,
+        "n": 13,
+        "w": 8,
         "l": 5,
         "p": 0,
-        "winRate": 0.5833,
-        "profitCredit": 1.65,
-        "roiCredit": 0.1375,
-        "profitReal": 1.65,
-        "roiReal": 0.1375,
+        "winRate": 0.6154,
+        "profitCredit": 2.6,
+        "roiCredit": 0.2,
+        "profitReal": 2.6,
+        "roiReal": 0.2,
         "avgClvFirst": null
       }
     }
@@ -396,7 +396,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910173",
@@ -507,7 +507,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910174",
@@ -627,18 +627,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910175",
       "league": "NBA",
       "tw_date_key": "2026-12-24",
       "tw_time": "08:30",
-      "state": "in",
+      "state": "post",
       "home_zh": "塞爾提克",
       "away_zh": "拓荒者",
-      "home_score": 105.0,
-      "away_score": 102.0,
+      "home_score": 107.0,
+      "away_score": 104.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -10.5,
@@ -736,7 +736,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910176",
@@ -850,7 +850,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910177",
@@ -963,7 +963,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910178",
@@ -1071,7 +1071,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910179",
@@ -1179,18 +1179,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910180",
       "league": "NBA",
       "tw_date_key": "2026-12-24",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "灰熊",
       "away_zh": "暴龍",
-      "home_score": 123.0,
-      "away_score": 87.0,
+      "home_score": 141.0,
+      "away_score": 104.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -6.5,
@@ -1294,18 +1294,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910181",
       "league": "NBA",
       "tw_date_key": "2026-12-24",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "公鹿",
       "away_zh": "灰狼",
-      "home_score": 87.0,
-      "away_score": 98.0,
+      "home_score": 96.0,
+      "away_score": 104.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 11.5,
@@ -1405,18 +1405,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910182",
       "league": "NBA",
       "tw_date_key": "2026-12-24",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "鵜鶘",
       "away_zh": "雷霆",
-      "home_score": 88.0,
-      "away_score": 94.0,
+      "home_score": 98.0,
+      "away_score": 108.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 2.0,
@@ -1520,7 +1520,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910183",
@@ -1530,8 +1530,8 @@
       "state": "in",
       "home_zh": "太陽",
       "away_zh": "溜馬",
-      "home_score": 49.0,
-      "away_score": 52.0,
+      "home_score": 67.0,
+      "away_score": 92.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.0,
@@ -1634,7 +1634,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910184",
@@ -1644,8 +1644,8 @@
       "state": "in",
       "home_zh": "湖人",
       "away_zh": "金塊",
-      "home_score": 3.0,
-      "away_score": 0,
+      "home_score": 49.0,
+      "away_score": 56.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -3.5,
@@ -1746,7 +1746,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910185",
@@ -1756,8 +1756,8 @@
       "state": "in",
       "home_zh": "國王",
       "away_zh": "獨行俠",
-      "home_score": 2.0,
-      "away_score": 6.0,
+      "home_score": 35.0,
+      "away_score": 39.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 7.0,
@@ -1858,30 +1858,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     },
     {
       "id": "401910186",
       "league": "NBA",
       "tw_date_key": "2026-12-24",
       "tw_time": "11:30",
-      "state": "pre",
+      "state": "in",
       "home_zh": "快艇",
       "away_zh": "勇士",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 23.0,
+      "away_score": 18.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 5.5,
       "open_home_spread": 4.5,
-      "total": 229.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": 5.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.3514,
-      "ml_implied_spread": 4.14,
-      "pin_age_min": 0.0,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 勇士:Jimmy Butler III(Out)、勇士:Kristaps Porzingis(Out) 新列缺陣、三分回歸修正(-1.2)、較首見基準移動 0.9 分，但觸發「推薦側4天3戰」 → 偏向 快艇 受讓（+6+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "快艇 受讓（+6+75）",
@@ -1970,7 +1970,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-24 11:13:41"
+      "updated_at_tw": "2026-12-24 11:59:18"
     }
   ]
 }
