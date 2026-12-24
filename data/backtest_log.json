@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-25 03:32:44",
+  "updated_at_tw": "2026-12-25 04:26:32",
   "bucket_summary": {
     "overall": {
       "n": 57,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": 3.5,
           "spreadRaw": 3.5,
           "spreadStr": "3.5",
@@ -336,8 +336,8 @@
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "勇士 受讓（+3.5）",
-      "modelMargin": 2.86,
-      "edge": 6.36,
+      "modelMargin": 1.73,
+      "edge": 5.23,
       "edgeBucket": ">4.8",
       "tags": [
         "異常偏差"
@@ -354,14 +354,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 1.78,
-        "srsMargin": 2.86,
-        "srsNo3ptMargin": 2.86,
-        "srsHalf3ptMargin": 2.86,
-        "srs3ptMargin": 2.86,
+        "srsMargin": 1.73,
+        "srsNo3ptMargin": 1.73,
+        "srsHalf3ptMargin": 1.73,
+        "srs3ptMargin": 1.73,
         "v3StyleMargin": 1.78,
-        "withDualHcaMargin": 2.06,
-        "withFatigueMargin": 2.21,
-        "withAtsMargin": 2.86
+        "withDualHcaMargin": 0.93,
+        "withFatigueMargin": 1.08,
+        "withAtsMargin": 1.73
       },
       "atsShadowAdv": 0.0,
       "dualHca": 2.6,
@@ -379,9 +379,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "-0.5 + 主場3.4",
-          "impact": 2.86,
-          "note": "主SOS +0.3 / 客SOS -0.0｜雙邊主場2.6"
+          "valText": "-1.7 + 主場3.4",
+          "impact": 1.73,
+          "note": "主SOS +0.1 / 客SOS +0.2｜雙邊主場2.6"
         },
         {
           "label": "三分回歸校正",
@@ -409,7 +409,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 3.5，但觸發「推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3.5），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/25 03:32",
+      "lockedAt": "12/25 04:26",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "勇士 受讓（+3.5）",
       "manualLock": false,
@@ -432,14 +432,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
       "spreadStr": "6+25",
-      "spreadEffHome": -5.908,
+      "spreadEffHome": -5.833,
       "firstSpread": "5-75",
       "firstEffHome": -5.315,
       "closingSpread": "6+25",
-      "closingEffHome": -5.908,
-      "clvHome": 0.593,
-      "clvForPick": -0.593,
-      "clvFromFirst": -0.593,
+      "closingEffHome": -5.833,
+      "clvHome": 0.518,
+      "clvForPick": -0.518,
+      "clvFromFirst": -0.518,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -456,23 +456,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
-          "effHome": -5.908,
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
+          "effHome": -5.833,
           "spreadRaw": -5.5,
           "spreadStr": "6+25",
-          "homeHk": 0.89,
-          "awayHk": 1.0,
+          "homeHk": 0.9,
+          "awayHk": 0.99,
           "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "6+25",
-      "fairEffHome": -5.908,
+      "fairEffHome": -5.833,
       "vigPct": 2.9,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.0,
+      "realJuiceHk": 0.99,
       "spreadHkDefaulted": false,
       "rating": "avoid",
       "ratingZh": "不可碰",
@@ -481,8 +481,8 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "雷霆 受讓（+6+25）",
-      "modelMargin": 5.55,
-      "edge": -0.36,
+      "modelMargin": 5.23,
+      "edge": -0.6,
       "edgeBucket": "<1.5",
       "tags": [],
       "warnings": [
@@ -495,14 +495,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 4.29,
-        "srsMargin": 5.55,
-        "srsNo3ptMargin": 5.55,
-        "srsHalf3ptMargin": 5.55,
-        "srs3ptMargin": 5.55,
+        "srsMargin": 5.23,
+        "srsNo3ptMargin": 5.23,
+        "srsHalf3ptMargin": 5.23,
+        "srs3ptMargin": 5.23,
         "v3StyleMargin": 4.29,
-        "withDualHcaMargin": 5.77,
-        "withFatigueMargin": 6.8,
-        "withAtsMargin": 5.55
+        "withDualHcaMargin": 5.45,
+        "withFatigueMargin": 6.48,
+        "withAtsMargin": 5.23
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.82,
@@ -520,9 +520,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "+4.0 + 主場1.6",
-          "impact": 5.55,
-          "note": "主SOS -0.7 / 客SOS -0.6｜雙邊主場1.8"
+          "valText": "+3.6 + 主場1.6",
+          "impact": 5.23,
+          "note": "主SOS -1.0 / 客SOS -0.7｜雙邊主場1.8"
         },
         {
           "label": "三分回歸校正",
@@ -549,8 +549,8 @@
           "note": "僅影子記帳 主3場/客4場"
         }
       ],
-      "summaryText": "因為 對照去水等效 6+25，重算後僅 0.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 03:32",
+      "summaryText": "因為 對照去水等效 6+25，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/25 04:26",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "灰狼 讓分（5-75）",
       "manualLock": false,
@@ -597,8 +597,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": -3.611,
           "spreadRaw": -3.5,
           "spreadStr": "4+75",
@@ -622,8 +622,8 @@
       "isFavPick": true,
       "pickIsHome": true,
       "pickText": "湖人 讓分（4+75）",
-      "modelMargin": 6.51,
-      "edge": 2.9,
+      "modelMargin": 6.32,
+      "edge": 2.71,
       "edgeBucket": "2.2-3.5",
       "tags": [],
       "warnings": [],
@@ -633,14 +633,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 7.67,
-        "srsMargin": 6.51,
-        "srsNo3ptMargin": 6.51,
-        "srsHalf3ptMargin": 6.51,
-        "srs3ptMargin": 6.51,
+        "srsMargin": 6.32,
+        "srsNo3ptMargin": 6.32,
+        "srsHalf3ptMargin": 6.32,
+        "srs3ptMargin": 6.32,
         "v3StyleMargin": 7.67,
-        "withDualHcaMargin": 6.51,
-        "withFatigueMargin": 6.96,
-        "withAtsMargin": 6.51
+        "withDualHcaMargin": 6.32,
+        "withFatigueMargin": 6.77,
+        "withAtsMargin": 6.32
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.6,
@@ -658,9 +658,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "+4.9 + 主場1.6",
-          "impact": 6.51,
-          "note": "主SOS -1.0 / 客SOS +0.1｜雙邊主場1.6"
+          "valText": "+4.7 + 主場1.6",
+          "impact": 6.32,
+          "note": "主SOS -0.8 / 客SOS +0.5｜雙邊主場1.6"
         },
         {
           "label": "三分回歸校正",
@@ -687,8 +687,8 @@
           "note": "僅影子記帳 主4場/客3場"
         }
       ],
-      "summaryText": "因為 對照去水等效 4+75，重算後空間 +2.9 分且護欄全過 → 建議留意【湖人 讓分（4+75）】。",
-      "lockedAt": "12/25 03:32",
+      "summaryText": "因為 對照去水等效 4+75，重算後空間 +2.7 分且護欄全過 → 建議留意【湖人 讓分（4+75）】。",
+      "lockedAt": "12/25 04:26",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "湖人 讓分（4+25）",
       "manualLock": false,
@@ -735,8 +735,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": -6.517,
           "spreadRaw": -6.0,
           "spreadStr": "6.5",
@@ -753,16 +753,16 @@
       "spreadHk": 0.95,
       "realJuiceHk": 0.88,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_fav",
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
       "pickText": "塞爾提克 讓分（6.5）",
-      "modelMargin": 7.57,
-      "edge": 1.05,
-      "edgeBucket": "<1.5",
+      "modelMargin": 8.25,
+      "edge": 1.73,
+      "edgeBucket": "1.5-2.2",
       "tags": [],
       "warnings": [
         "歐美分歧0.5"
@@ -773,14 +773,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": 9.11,
-        "srsMargin": 7.57,
-        "srsNo3ptMargin": 7.57,
-        "srsHalf3ptMargin": 7.57,
-        "srs3ptMargin": 7.57,
+        "srsMargin": 8.25,
+        "srsNo3ptMargin": 8.25,
+        "srsHalf3ptMargin": 8.25,
+        "srs3ptMargin": 8.25,
         "v3StyleMargin": 9.11,
-        "withDualHcaMargin": 8.07,
-        "withFatigueMargin": 8.07,
-        "withAtsMargin": 7.57
+        "withDualHcaMargin": 8.75,
+        "withFatigueMargin": 8.75,
+        "withAtsMargin": 8.25
       },
       "atsShadowAdv": 0.0,
       "dualHca": 2.48,
@@ -798,9 +798,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "+5.6 + 主場2.0",
-          "impact": 7.57,
-          "note": "主SOS -0.7 / 客SOS -0.9｜雙邊主場2.5"
+          "valText": "+6.3 + 主場2.0",
+          "impact": 8.25,
+          "note": "主SOS -0.6 / 客SOS -0.8｜雙邊主場2.5"
         },
         {
           "label": "三分回歸校正",
@@ -827,8 +827,8 @@
           "note": "僅影子記帳 主3場/客4場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 03:32",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5」 → 偏向 塞爾提克 讓分（6.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/25 04:26",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "塞爾提克 讓分（6.5）",
       "manualLock": false,
@@ -851,14 +851,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "5+25",
-      "spreadEffHome": 4.908,
+      "spreadEffHome": 4.871,
       "firstSpread": "5+50",
       "firstEffHome": 4.759,
       "closingSpread": "5+25",
-      "closingEffHome": 4.908,
-      "clvHome": -0.149,
-      "clvForPick": -0.149,
-      "clvFromFirst": -0.149,
+      "closingEffHome": 4.871,
+      "clvHome": -0.112,
+      "clvForPick": -0.112,
+      "clvFromFirst": -0.112,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -875,23 +875,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
-          "effHome": 4.908,
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
+          "effHome": 4.871,
           "spreadRaw": 4.5,
           "spreadStr": "5+25",
-          "homeHk": 1.0,
+          "homeHk": 0.99,
           "awayHk": 0.89,
-          "vigPct": 2.9,
+          "vigPct": 3.2,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "5+25",
-      "fairEffHome": 4.908,
-      "vigPct": 2.9,
+      "fairEffHome": 4.871,
+      "vigPct": 3.2,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.0,
+      "realJuiceHk": 0.99,
       "spreadHkDefaulted": false,
       "rating": "avoid",
       "ratingZh": "不可碰",
@@ -900,8 +900,8 @@
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "尼克 受讓（+5+25）",
-      "modelMargin": -3.78,
-      "edge": 1.13,
+      "modelMargin": -4.26,
+      "edge": 0.61,
       "edgeBucket": "<1.5",
       "tags": [],
       "warnings": [],
@@ -911,14 +911,14 @@
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": -5.6,
-        "srsMargin": -3.78,
-        "srsNo3ptMargin": -3.78,
-        "srsHalf3ptMargin": -3.78,
-        "srs3ptMargin": -3.78,
+        "srsMargin": -4.26,
+        "srsNo3ptMargin": -4.26,
+        "srsHalf3ptMargin": -4.26,
+        "srs3ptMargin": -4.26,
         "v3StyleMargin": -5.6,
-        "withDualHcaMargin": -3.94,
-        "withFatigueMargin": -3.28,
-        "withAtsMargin": -3.78
+        "withDualHcaMargin": -4.42,
+        "withFatigueMargin": -3.76,
+        "withAtsMargin": -4.26
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.85,
@@ -936,9 +936,9 @@
       "factors": [
         {
           "label": "SRS對戰與主場",
-          "valText": "-5.8 + 主場2.0",
-          "impact": -3.78,
-          "note": "主SOS -0.9 / 客SOS -1.1｜雙邊主場1.9"
+          "valText": "-6.3 + 主場2.0",
+          "impact": -4.26,
+          "note": "主SOS -1.0 / 客SOS -1.1｜雙邊主場1.9"
         },
         {
           "label": "三分回歸校正",
@@ -965,8 +965,8 @@
           "note": "僅影子記帳 主3場/客4場"
         }
       ],
-      "summaryText": "因為 對照去水等效 5+25，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 03:32",
+      "summaryText": "因為 對照去水等效 5+25，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "12/25 04:26",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "尼克 受讓（+5+50）",
       "manualLock": false,

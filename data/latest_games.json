@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-25 03:32:44",
-  "api_credits_remaining": 18255,
+  "updated_at_tw": "2026-12-25 04:26:32",
+  "api_credits_remaining": 18252,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-25 03:32:44",
-    "api_credits_remaining": 18255,
+    "last_odds_ok_tw": "2026-12-25 04:26:32",
+    "api_credits_remaining": 18252,
     "pin_available_cnt": 5,
     "srs_teams_cnt": 30
   },
@@ -304,14 +304,14 @@
       "home_spread": 4.5,
       "open_home_spread": -1.5,
       "total": 214.5,
-      "home_spread_odds": 1.0,
+      "home_spread_odds": 0.99,
       "away_spread_odds": 0.89,
       "us_avg_spread": 4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.3591,
-      "ml_implied_spread": 3.91,
+      "ml_home_prob": 0.3604,
+      "ml_implied_spread": 3.88,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 5+25，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 對照去水等效 5+25，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "尼克 受讓（+5+25）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
@@ -355,19 +355,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
-          "effHome": 4.908,
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
+          "effHome": 4.871,
           "spreadRaw": 4.5,
           "spreadStr": "5+25",
-          "homeHk": 1.0,
+          "homeHk": 0.99,
           "awayHk": 0.89,
-          "vigPct": 2.9,
+          "vigPct": 3.2,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 03:32:44"
+      "updated_at_tw": "2026-12-25 04:26:32"
     },
     {
       "id": "401909098",
@@ -391,8 +391,8 @@
       "ml_home_prob": 0.6709,
       "ml_implied_spread": -4.81,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5」 → 偏向 塞爾提克 讓分（6.5），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
       "auto_pick_text": "塞爾提克 讓分（6.5）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
@@ -437,8 +437,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": -6.517,
           "spreadRaw": -6.0,
           "spreadStr": "6.5",
@@ -449,7 +449,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 03:32:44"
+      "updated_at_tw": "2026-12-25 04:26:32"
     },
     {
       "id": "401909099",
@@ -473,7 +473,7 @@
       "ml_home_prob": 0.5903,
       "ml_implied_spread": -2.47,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 4+75，重算後空間 +2.9 分且護欄全過 → 建議留意【湖人 讓分（4+75）】。",
+      "auto_verdict": "因為 對照去水等效 4+75，重算後空間 +2.7 分且護欄全過 → 建議留意【湖人 讓分（4+75）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "湖人 讓分（4+75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
@@ -517,8 +517,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": -3.611,
           "spreadRaw": -3.5,
           "spreadStr": "4+75",
@@ -529,7 +529,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 03:32:44"
+      "updated_at_tw": "2026-12-25 04:26:32"
     },
     {
       "id": "401909100",
@@ -546,14 +546,14 @@
       "home_spread": -5.5,
       "open_home_spread": 3.5,
       "total": 225.5,
-      "home_spread_odds": 0.89,
-      "away_spread_odds": 1.0,
+      "home_spread_odds": 0.9,
+      "away_spread_odds": 0.99,
       "us_avg_spread": -5.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6627,
-      "ml_implied_spread": -4.56,
+      "ml_home_prob": 0.6601,
+      "ml_implied_spread": -4.48,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 6+25，重算後僅 0.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 對照去水等效 6+25，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "雷霆 受讓（+6+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -600,19 +600,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
-          "effHome": -5.908,
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
+          "effHome": -5.833,
           "spreadRaw": -5.5,
           "spreadStr": "6+25",
-          "homeHk": 0.89,
-          "awayHk": 1.0,
+          "homeHk": 0.9,
+          "awayHk": 0.99,
           "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 03:32:44"
+      "updated_at_tw": "2026-12-25 04:26:32"
     },
     {
       "id": "401909101",
@@ -687,8 +687,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798140764.0,
-          "tsTw": "12/25 03:32",
+          "ts": 1798143992.3,
+          "tsTw": "12/25 04:26",
           "effHome": 3.5,
           "spreadRaw": 3.5,
           "spreadStr": "3.5",
@@ -699,7 +699,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 03:32:44"
+      "updated_at_tw": "2026-12-25 04:26:32"
     }
   ]
 }
