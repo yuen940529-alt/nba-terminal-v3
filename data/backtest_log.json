@@ -1,18 +1,18 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 05:22:56",
+  "updated_at_tw": "2026-12-26 06:27:28",
   "bucket_summary": {
     "overall": {
-      "n": 58,
+      "n": 59,
       "w": 31,
-      "l": 27,
+      "l": 28,
       "p": 0,
-      "winRate": 0.5345,
-      "profitCredit": 2.33,
-      "roiCredit": 0.0402,
-      "profitReal": 2.02,
-      "roiReal": 0.0348,
-      "avgClvFirst": -0.401
+      "winRate": 0.5254,
+      "profitCredit": 1.33,
+      "roiCredit": 0.0225,
+      "profitReal": 1.02,
+      "roiReal": 0.0173,
+      "avgClvFirst": -0.386
     },
     "byRating": {
       "playable": {
@@ -40,30 +40,30 @@
         "avgClvFirst": -0.933
       },
       "avoid": {
-        "n": 20,
+        "n": 21,
         "w": 10,
-        "l": 10,
+        "l": 11,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.5,
-        "roiCredit": -0.025,
-        "profitReal": -0.67,
-        "roiReal": -0.0335,
-        "avgClvFirst": 0.513
+        "winRate": 0.4762,
+        "profitCredit": -1.5,
+        "roiCredit": -0.0714,
+        "profitReal": -1.67,
+        "roiReal": -0.0795,
+        "avgClvFirst": 0.496
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 20,
+        "n": 21,
         "w": 10,
-        "l": 10,
+        "l": 11,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.5,
-        "roiCredit": -0.025,
-        "profitReal": -0.67,
-        "roiReal": -0.0335,
-        "avgClvFirst": 0.513
+        "winRate": 0.4762,
+        "profitCredit": -1.5,
+        "roiCredit": -0.0714,
+        "profitReal": -1.67,
+        "roiReal": -0.0795,
+        "avgClvFirst": 0.496
       },
       "1.5-2.2": {
         "n": 10,
@@ -116,16 +116,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 32,
+        "n": 33,
         "w": 18,
-        "l": 14,
+        "l": 15,
         "p": 0,
-        "winRate": 0.5625,
-        "profitCredit": 3.04,
-        "roiCredit": 0.095,
-        "profitReal": 2.84,
-        "roiReal": 0.0887,
-        "avgClvFirst": -0.205
+        "winRate": 0.5455,
+        "profitCredit": 2.04,
+        "roiCredit": 0.0618,
+        "profitReal": 1.84,
+        "roiReal": 0.0558,
+        "avgClvFirst": -0.187
       },
       "mid_deep": {
         "n": 13,
@@ -166,15 +166,15 @@
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 10,
-        "w": 7,
+        "n": 11,
+        "w": 8,
         "l": 3,
         "p": 0,
-        "winRate": 0.7,
-        "profitCredit": 3.65,
-        "roiCredit": 0.365,
-        "profitReal": 3.65,
-        "roiReal": 0.365,
+        "winRate": 0.7273,
+        "profitCredit": 4.6,
+        "roiCredit": 0.4182,
+        "profitReal": 4.6,
+        "roiReal": 0.4182,
         "avgClvFirst": null
       },
       "srsMargin": {
@@ -226,15 +226,15 @@
         "avgClvFirst": null
       },
       "v3StyleMargin": {
-        "n": 5,
-        "w": 3,
+        "n": 6,
+        "w": 4,
         "l": 2,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 0.85,
-        "roiCredit": 0.17,
-        "profitReal": 0.85,
-        "roiReal": 0.17,
+        "winRate": 0.6667,
+        "profitCredit": 1.8,
+        "roiCredit": 0.3,
+        "profitReal": 1.8,
+        "roiReal": 0.3,
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
@@ -286,15 +286,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "4-25",
-      "spreadEffHome": 4.167,
+      "spreadStr": "4-50",
+      "spreadEffHome": 4.203,
       "firstSpread": "3.5",
       "firstEffHome": 3.5,
-      "closingSpread": "4-25",
-      "closingEffHome": 4.167,
-      "clvHome": -0.667,
-      "clvForPick": -0.667,
-      "clvFromFirst": -0.667,
+      "closingSpread": "4-50",
+      "closingEffHome": 4.203,
+      "clvHome": -0.703,
+      "clvForPick": -0.703,
+      "clvFromFirst": -0.703,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,21 +311,21 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798233776.1,
-          "tsTw": "12/26 05:22",
-          "effHome": 4.167,
+          "ts": 1798237648.5,
+          "tsTw": "12/26 06:27",
+          "effHome": 4.203,
           "spreadRaw": 4.5,
-          "spreadStr": "4-25",
+          "spreadStr": "4-50",
           "homeHk": 0.9,
-          "awayHk": 0.99,
-          "vigPct": 2.9,
+          "awayHk": 0.98,
+          "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "4-25",
-      "fairEffHome": 4.167,
-      "vigPct": 2.9,
+      "fairSpreadDisplay": "4-50",
+      "fairEffHome": 4.203,
+      "vigPct": 3.1,
       "spreadHk": 0.95,
       "realJuiceHk": 0.9,
       "spreadHkDefaulted": false,
@@ -335,9 +335,9 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "勇士 受讓（+4-25）",
+      "pickText": "勇士 受讓（+4-50）",
       "modelMargin": 6.96,
-      "edge": 11.13,
+      "edge": 11.16,
       "edgeBucket": ">4.8",
       "tags": [
         "主力GTD",
@@ -424,8 +424,8 @@
           "note": "僅影子記帳 主4場/客4場"
         }
       ],
-      "summaryText": "因為 金塊:Rui Hachimura(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4-25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/26 05:22",
+      "summaryText": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4-50），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/26 06:27",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "勇士 受讓（+3.5）",
       "manualLock": false,
@@ -448,14 +448,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
       "spreadStr": "4-25",
-      "spreadEffHome": -4.095,
+      "spreadEffHome": -4.168,
       "firstSpread": "5-75",
       "firstEffHome": -5.315,
       "closingSpread": "4-25",
-      "closingEffHome": -4.095,
-      "clvHome": -1.22,
-      "clvForPick": 1.22,
-      "clvFromFirst": 1.22,
+      "closingEffHome": -4.168,
+      "clvHome": -1.147,
+      "clvForPick": 1.147,
+      "clvFromFirst": 1.147,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -472,23 +472,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798233776.1,
-          "tsTw": "12/26 05:22",
-          "effHome": -4.095,
+          "ts": 1798237648.5,
+          "tsTw": "12/26 06:27",
+          "effHome": -4.168,
           "spreadRaw": -4.5,
           "spreadStr": "4-25",
-          "homeHk": 1.01,
-          "awayHk": 0.9,
+          "homeHk": 1.0,
+          "awayHk": 0.91,
           "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "4-25",
-      "fairEffHome": -4.095,
+      "fairEffHome": -4.168,
       "vigPct": 2.4,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.9,
+      "realJuiceHk": 0.91,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -498,11 +498,11 @@
       "pickIsHome": false,
       "pickText": "雷霆 受讓（+4-25）",
       "modelMargin": 1.56,
-      "edge": -2.53,
+      "edge": -2.61,
       "edgeBucket": "2.2-3.5",
       "tags": [],
       "warnings": [
-        "獨贏背離1.7",
+        "獨贏背離1.6",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -580,8 +580,8 @@
           "note": "僅影子記帳 主3場/客4場"
         }
       ],
-      "summaryText": "因為 三分回歸修正(-1.0)、較首見基準移動 1.2 分，但觸發「獨贏背離1.7、推薦側4天3戰」 → 偏向 雷霆 受讓（+4-25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/26 05:22",
+      "summaryText": "因為 三分回歸修正(-1.0)、較首見基準移動 1.1 分，但觸發「獨贏背離1.6、推薦側4天3戰」 → 偏向 雷霆 受讓（+4-25），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/26 06:27",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "灰狼 讓分（5-75）",
       "manualLock": false,
@@ -921,13 +921,13 @@
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "塞爾提克 讓分（6.5）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 131,
+      "awayScore": 85,
+      "resultCode": "L",
+      "resultLabel": "全輸",
+      "profit": -1.0,
+      "profitRealHk": -1.0
     },
     {
       "modelVer": "v4_lean_quant",
