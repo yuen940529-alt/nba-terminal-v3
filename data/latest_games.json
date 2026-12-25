@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 06:27:28",
-  "api_credits_remaining": 18165,
+  "updated_at_tw": "2026-12-26 06:58:48",
+  "api_credits_remaining": 18162,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-26 06:27:28",
-    "api_credits_remaining": 18165,
+    "last_odds_ok_tw": "2026-12-26 06:58:48",
+    "api_credits_remaining": 18162,
     "pin_available_cnt": 2,
     "srs_teams_cnt": 30
   },
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 06:27:28"
+      "updated_at_tw": "2026-12-26 06:58:48"
     },
     {
       "id": "401909098",
@@ -502,7 +502,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 06:27:28"
+      "updated_at_tw": "2026-12-26 06:58:48"
     },
     {
       "id": "401909099",
@@ -512,8 +512,8 @@
       "state": "in",
       "home_zh": "湖人",
       "away_zh": "76人",
-      "home_score": 20.0,
-      "away_score": 7.0,
+      "home_score": 44.0,
+      "away_score": 37.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.0,
@@ -614,7 +614,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 06:27:28"
+      "updated_at_tw": "2026-12-26 06:58:48"
     },
     {
       "id": "401909100",
@@ -631,14 +631,14 @@
       "home_spread": -4.5,
       "open_home_spread": 3.5,
       "total": 223.5,
-      "home_spread_odds": 1.0,
-      "away_spread_odds": 0.91,
+      "home_spread_odds": 1.01,
+      "away_spread_odds": 0.9,
       "us_avg_spread": -4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6053,
-      "ml_implied_spread": -2.89,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 三分回歸修正(-1.0)、較首見基準移動 1.1 分，但觸發「獨贏背離1.6、推薦側4天3戰」 → 偏向 雷霆 受讓（+4-25），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.6047,
+      "ml_implied_spread": -2.87,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(-1.0)、較首見基準移動 1.2 分，但觸發「獨贏背離1.6、推薦側4天3戰」 → 偏向 雷霆 受讓（+4-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "雷霆 受讓（+4-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -700,19 +700,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798237648.5,
-          "tsTw": "12/26 06:27",
-          "effHome": -4.168,
+          "ts": 1798239528.7,
+          "tsTw": "12/26 06:58",
+          "effHome": -4.095,
           "spreadRaw": -4.5,
           "spreadStr": "4-25",
-          "homeHk": 1.0,
-          "awayHk": 0.91,
+          "homeHk": 1.01,
+          "awayHk": 0.9,
           "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 06:27:28"
+      "updated_at_tw": "2026-12-26 06:58:48"
     },
     {
       "id": "401909101",
@@ -730,15 +730,15 @@
       "open_home_spread": 2.5,
       "total": 236.5,
       "home_spread_odds": 0.9,
-      "away_spread_odds": 0.98,
+      "away_spread_odds": 0.99,
       "us_avg_spread": 4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.3846,
-      "ml_implied_spread": 3.18,
-      "pin_age_min": 0.0,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4-50），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.3865,
+      "ml_implied_spread": 3.12,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "勇士 受讓（+4-50）",
+      "auto_pick_text": "勇士 受讓（+4-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)",
@@ -803,19 +803,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798237648.5,
-          "tsTw": "12/26 06:27",
-          "effHome": 4.203,
+          "ts": 1798239528.7,
+          "tsTw": "12/26 06:58",
+          "effHome": 4.167,
           "spreadRaw": 4.5,
-          "spreadStr": "4-50",
+          "spreadStr": "4-25",
           "homeHk": 0.9,
-          "awayHk": 0.98,
-          "vigPct": 3.1,
+          "awayHk": 0.99,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 06:27:28"
+      "updated_at_tw": "2026-12-26 06:58:48"
     }
   ]
 }
