@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-25 16:40:23",
+  "updated_at_tw": "2026-12-25 17:34:06",
   "bucket_summary": {
     "overall": {
       "n": 57,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798188023.5,
-          "tsTw": "12/25 16:40",
+          "ts": 1798191246.9,
+          "tsTw": "12/25 17:34",
           "effHome": 5.0,
           "spreadRaw": 5.0,
           "spreadStr": "5平",
@@ -412,7 +412,7 @@
         }
       ],
       "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分、較首見基準移動 1.5 分，但觸發「逆向變盤1.5、歐美分歧0.5、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+5平），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/25 16:40",
+      "lockedAt": "12/25 17:34",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "勇士 受讓（+3.5）",
       "manualLock": false,
@@ -459,8 +459,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798188023.5,
-          "tsTw": "12/25 16:40",
+          "ts": 1798191246.9,
+          "tsTw": "12/25 17:34",
           "effHome": -5.426,
           "spreadRaw": -5.5,
           "spreadStr": "5-75",
@@ -477,18 +477,21 @@
       "spreadHk": 0.95,
       "realJuiceHk": 0.93,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "away_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "雷霆 受讓（+5-75）",
-      "modelMargin": 5.23,
-      "edge": -0.2,
-      "edgeBucket": "<1.5",
-      "tags": [],
+      "modelMargin": 3.43,
+      "edge": -2.0,
+      "edgeBucket": "1.5-2.2",
+      "tags": [
+        "主力GTD"
+      ],
       "warnings": [
+        "主力GTD(1)",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -499,13 +502,13 @@
       "shadowModels": {
         "rawMargin": 4.29,
         "srsMargin": 5.23,
-        "srsNo3ptMargin": 5.23,
-        "srsHalf3ptMargin": 5.23,
-        "srs3ptMargin": 5.23,
-        "v3StyleMargin": 4.29,
-        "withDualHcaMargin": 5.45,
-        "withFatigueMargin": 6.48,
-        "withAtsMargin": 5.23
+        "srsNo3ptMargin": 4.43,
+        "srsHalf3ptMargin": 3.93,
+        "srs3ptMargin": 3.43,
+        "v3StyleMargin": 4.69,
+        "withDualHcaMargin": 3.65,
+        "withFatigueMargin": 4.68,
+        "withAtsMargin": 3.43
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.82,
@@ -514,12 +517,26 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 100.7,
+          "net_rtg": -2.38,
+          "my_3pt_pct": 0.352,
+          "opp_3pt_pct": 0.363,
+          "three_pt_adj": 0.45
+        },
+        "away": {
+          "games": 5,
+          "pace": 95.2,
+          "net_rtg": 1.89,
+          "my_3pt_pct": 0.362,
+          "opp_3pt_pct": 0.387,
+          "three_pt_adj": 1.45
+        }
       },
-      "injNewCount": 0,
-      "injLongTermCount": 0,
-      "coreGtdCount": 0,
+      "injNewCount": 5,
+      "injLongTermCount": 4,
+      "coreGtdCount": 1,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -529,21 +546,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+0.00",
-          "impact": 0.0,
-          "note": "樣本收集累積中"
+          "valText": "-1.00",
+          "impact": -1.0,
+          "note": "主投35.2%(被投36.3%) / 客投36.2%(被投38.7%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "灰狼-0.00 / 雷霆-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "灰狼-2.32 / 雷霆-1.52",
+          "impact": -0.8,
+          "note": "Terrence Shannon Jr.(輪替-0.7|近1場) / Bones Hyland(輪替-1.4|近3場) / Joan Beringer(輪替-0.1|近1場) / Jaylin Williams(輪替-0.5|近2場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主100.7/客95.2",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主-2.4/客+1.9（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -552,8 +569,8 @@
           "note": "僅影子記帳 主3場/客4場"
         }
       ],
-      "summaryText": "因為 對照去水等效 5-75，重算後僅 0.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 16:40",
+      "summaryText": "因為 灰狼:Donte DiVincenzo(Out)、灰狼:Terrence Shannon Jr.(Out) 新列缺陣、三分回歸修正(-1.0)，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 雷霆 受讓（+5-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/25 17:34",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "灰狼 讓分（5-75）",
       "manualLock": false,
@@ -600,8 +617,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798188023.5,
-          "tsTw": "12/25 16:40",
+          "ts": 1798191246.9,
+          "tsTw": "12/25 17:34",
           "effHome": 0.926,
           "spreadRaw": 1.0,
           "spreadStr": "1+25",
@@ -714,7 +731,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.0)、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 4.8 分，但觸發「逆向變盤4.8、主力GTD(1)、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+1+25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/25 16:40",
+      "lockedAt": "12/25 17:34",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "湖人 讓分（4+25）",
       "manualLock": false,
@@ -761,8 +778,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798188023.5,
-          "tsTw": "12/25 16:40",
+          "ts": 1798191246.9,
+          "tsTw": "12/25 17:34",
           "effHome": -6.333,
           "spreadRaw": -6.0,
           "spreadStr": "6-75",
@@ -870,7 +887,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 16:40",
+      "lockedAt": "12/25 17:34",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "塞爾提克 讓分（6.5）",
       "manualLock": false,
@@ -917,8 +934,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798188023.5,
-          "tsTw": "12/25 16:40",
+          "ts": 1798191246.9,
+          "tsTw": "12/25 17:34",
           "effHome": 5.241,
           "spreadRaw": 5.5,
           "spreadStr": "5-50",
@@ -1024,7 +1041,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 5-50，重算後僅 0.7 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/25 16:40",
+      "lockedAt": "12/25 17:34",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "尼克 受讓（+5+50）",
       "manualLock": false,
