@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-25 10:27:43",
-  "api_credits_remaining": 18231,
+  "updated_at_tw": "2026-12-25 11:16:56",
+  "api_credits_remaining": 18228,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-25 10:27:43",
-    "api_credits_remaining": 18231,
+    "last_odds_ok_tw": "2026-12-25 11:16:56",
+    "api_credits_remaining": 18228,
     "pin_available_cnt": 5,
     "srs_teams_cnt": 30
   },
@@ -304,16 +304,16 @@
       "home_spread": 5.5,
       "open_home_spread": -1.5,
       "total": 213.5,
-      "home_spread_odds": 0.93,
-      "away_spread_odds": 0.96,
+      "home_spread_odds": 0.89,
+      "away_spread_odds": 0.99,
       "us_avg_spread": 5.17,
       "sharp_diff": 0.33,
-      "ml_home_prob": 0.3448,
-      "ml_implied_spread": 4.34,
+      "ml_home_prob": 0.3514,
+      "ml_implied_spread": 4.14,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 5-75，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 對照去水等效 5-25，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "馬刺 讓分（5-75）",
+      "auto_pick_text": "馬刺 讓分（5-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側6天4戰"
@@ -371,19 +371,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798165663.7,
-          "tsTw": "12/25 10:27",
-          "effHome": 5.389,
+          "ts": 1798168616.0,
+          "tsTw": "12/25 11:16",
+          "effHome": 5.129,
           "spreadRaw": 5.5,
-          "spreadStr": "5-75",
-          "homeHk": 0.93,
-          "awayHk": 0.96,
-          "vigPct": 2.8,
+          "spreadStr": "5-25",
+          "homeHk": 0.89,
+          "awayHk": 0.99,
+          "vigPct": 3.2,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 10:27:43"
+      "updated_at_tw": "2026-12-25 11:16:56"
     },
     {
       "id": "401909098",
@@ -453,8 +453,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798165663.7,
-          "tsTw": "12/25 10:27",
+          "ts": 1798168616.0,
+          "tsTw": "12/25 11:16",
           "effHome": -6.482,
           "spreadRaw": -6.0,
           "spreadStr": "6.5",
@@ -465,7 +465,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 10:27:43"
+      "updated_at_tw": "2026-12-25 11:16:56"
     },
     {
       "id": "401909099",
@@ -481,13 +481,13 @@
       "has_pinnacle": true,
       "home_spread": 1.0,
       "open_home_spread": -1.5,
-      "total": 221.0,
+      "total": 220.0,
       "home_spread_odds": 0.91,
       "away_spread_odds": 0.98,
       "us_avg_spread": 1.5,
       "sharp_diff": -0.5,
-      "ml_home_prob": 0.4908,
-      "ml_implied_spread": 0.25,
+      "ml_home_prob": 0.4931,
+      "ml_implied_spread": 0.19,
       "pin_age_min": 0.2,
       "auto_verdict": "因為 Pinnacle 較美盤偏主 0.5 分、較首見基準移動 4.7 分，但觸發「逆向變盤4.7、異常偏差(先查新聞)」 → 偏向 湖人 受讓（+1+50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
@@ -540,8 +540,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798165663.7,
-          "tsTw": "12/25 10:27",
+          "ts": 1798168616.0,
+          "tsTw": "12/25 11:16",
           "effHome": 0.741,
           "spreadRaw": 1.0,
           "spreadStr": "1+50",
@@ -552,7 +552,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 10:27:43"
+      "updated_at_tw": "2026-12-25 11:16:56"
     },
     {
       "id": "401909100",
@@ -624,8 +624,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798165663.7,
-          "tsTw": "12/25 10:27",
+          "ts": 1798168616.0,
+          "tsTw": "12/25 11:16",
           "effHome": -5.315,
           "spreadRaw": -5.5,
           "spreadStr": "5-75",
@@ -636,7 +636,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 10:27:43"
+      "updated_at_tw": "2026-12-25 11:16:56"
     },
     {
       "id": "401909101",
@@ -713,8 +713,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798165663.7,
-          "tsTw": "12/25 10:27",
+          "ts": 1798168616.0,
+          "tsTw": "12/25 11:16",
           "effHome": 5.056,
           "spreadRaw": 4.5,
           "spreadStr": "5平",
@@ -725,7 +725,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-25 10:27:43"
+      "updated_at_tw": "2026-12-25 11:16:56"
     }
   ]
 }
