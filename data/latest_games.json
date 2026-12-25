@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 00:29:34",
-  "api_credits_remaining": 18183,
+  "updated_at_tw": "2026-12-26 01:26:42",
+  "api_credits_remaining": 18180,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,9 +9,9 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-26 00:29:34",
-    "api_credits_remaining": 18183,
-    "pin_available_cnt": 5,
+    "last_odds_ok_tw": "2026-12-26 01:26:42",
+    "api_credits_remaining": 18180,
+    "pin_available_cnt": 4,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -294,23 +294,23 @@
       "league": "NBA",
       "tw_date_key": "2026-12-26",
       "tw_time": "01:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "尼克",
       "away_zh": "馬刺",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 12.0,
+      "away_score": 15.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 4.5,
       "open_home_spread": -1.5,
-      "total": 212.0,
-      "home_spread_odds": 0.96,
-      "away_spread_odds": 0.94,
-      "us_avg_spread": 4.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.374,
-      "ml_implied_spread": 3.48,
-      "pin_age_min": 0.0,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 對照去水等效 5+75，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "馬刺 讓分（5+75）",
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 00:29:34"
+      "updated_at_tw": "2026-12-26 01:26:42"
     },
     {
       "id": "401909098",
@@ -411,19 +411,18 @@
       "home_spread": -6.5,
       "open_home_spread": -5.5,
       "total": 227.5,
-      "home_spread_odds": 0.96,
-      "away_spread_odds": 0.94,
+      "home_spread_odds": 0.93,
+      "away_spread_odds": 0.98,
       "us_avg_spread": -6.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6703,
-      "ml_implied_spread": -4.79,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 0.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.6772,
+      "ml_implied_spread": -5.01,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "熱火 受讓（+6-75）",
+      "auto_pick_text": "熱火 受讓（+7+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.7",
         "推薦側6天4戰"
       ],
       "tags": [],
@@ -479,19 +478,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798216174.3,
-          "tsTw": "12/26 00:29",
-          "effHome": -6.426,
+          "ts": 1798219602.7,
+          "tsTw": "12/26 01:26",
+          "effHome": -6.684,
           "spreadRaw": -6.5,
-          "spreadStr": "6-75",
-          "homeHk": 0.96,
-          "awayHk": 0.94,
-          "vigPct": 2.6,
+          "spreadStr": "7+75",
+          "homeHk": 0.93,
+          "awayHk": 0.98,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 00:29:34"
+      "updated_at_tw": "2026-12-26 01:26:42"
     },
     {
       "id": "401909099",
@@ -512,10 +511,10 @@
       "away_spread_odds": 0.98,
       "us_avg_spread": -0.5,
       "sharp_diff": -0.5,
-      "ml_home_prob": 0.5198,
-      "ml_implied_spread": -0.54,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(-2.0)、Pinnacle 較美盤偏主 0.5 分、偵測短期資金急拉(Steam)、較首見基準移動 2.7 分，但觸發「逆向變盤2.7、主力GTD(1)」 → 偏向 湖人 讓分（1-25），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.5187,
+      "ml_implied_spread": -0.51,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(-2.0)、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 2.7 分，但觸發「逆向變盤2.7、主力GTD(1)」 → 偏向 湖人 讓分（1-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "湖人 讓分（1-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -525,7 +524,6 @@
       ],
       "tags": [
         "大幅變盤",
-        "Steam訊號",
         "美盤較甜",
         "主力GTD"
       ],
@@ -565,7 +563,7 @@
         "away_deep_dog_n": 0,
         "away_deep_dog_rate": null
       },
-      "steam_signal": true,
+      "steam_signal": false,
       "pin_snapshots": {
         "first": {
           "ts": 1798128724.2,
@@ -581,8 +579,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798216174.3,
-          "tsTw": "12/26 00:29",
+          "ts": 1798219602.7,
+          "tsTw": "12/26 01:26",
           "effHome": -1.184,
           "spreadRaw": -1.0,
           "spreadStr": "1-25",
@@ -593,7 +591,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 00:29:34"
+      "updated_at_tw": "2026-12-26 01:26:42"
     },
     {
       "id": "401909100",
@@ -610,14 +608,14 @@
       "home_spread": -4.5,
       "open_home_spread": 3.5,
       "total": 223.5,
-      "home_spread_odds": 0.94,
-      "away_spread_odds": 0.96,
+      "home_spread_odds": 0.93,
+      "away_spread_odds": 0.98,
       "us_avg_spread": -4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6191,
-      "ml_implied_spread": -3.28,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(-1.0)，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.6233,
+      "ml_implied_spread": -3.4,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(-1.0)，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "雷霆 受讓（+5+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -681,19 +679,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798216174.3,
-          "tsTw": "12/26 00:29",
-          "effHome": -4.574,
+          "ts": 1798219602.7,
+          "tsTw": "12/26 01:26",
+          "effHome": -4.684,
           "spreadRaw": -4.5,
           "spreadStr": "5+75",
-          "homeHk": 0.94,
-          "awayHk": 0.96,
-          "vigPct": 2.6,
+          "homeHk": 0.93,
+          "awayHk": 0.98,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 00:29:34"
+      "updated_at_tw": "2026-12-26 01:26:42"
     },
     {
       "id": "401909101",
@@ -710,18 +708,19 @@
       "home_spread": 5.0,
       "open_home_spread": 2.5,
       "total": 236.5,
-      "home_spread_odds": 0.91,
-      "away_spread_odds": 0.98,
+      "home_spread_odds": 0.87,
+      "away_spread_odds": 1.02,
       "us_avg_spread": 4.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.3712,
-      "ml_implied_spread": 3.56,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 1.2 分，但觸發「歐美分歧0.5、主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+5+50），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.3803,
+      "ml_implied_spread": 3.3,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 0.9 分，但觸發「獨贏背離1.7、歐美分歧0.5、主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4.5），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "勇士 受讓（+5+50）",
+      "auto_pick_text": "勇士 受讓（+4.5）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
+        "獨贏背離1.7",
         "歐美分歧0.5",
         "主力GTD(1)",
         "推薦側4天3戰",
@@ -785,19 +784,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798216174.3,
-          "tsTw": "12/26 00:29",
-          "effHome": 4.741,
+          "ts": 1798219602.7,
+          "tsTw": "12/26 01:26",
+          "effHome": 4.444,
           "spreadRaw": 5.0,
-          "spreadStr": "5+50",
-          "homeHk": 0.91,
-          "awayHk": 0.98,
-          "vigPct": 2.9,
+          "spreadStr": "4.5",
+          "homeHk": 0.87,
+          "awayHk": 1.02,
+          "vigPct": 3.0,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 00:29:34"
+      "updated_at_tw": "2026-12-26 01:26:42"
     }
   ]
 }
