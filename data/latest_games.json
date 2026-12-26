@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 11:09:22",
+  "updated_at_tw": "2026-12-26 11:50:37",
   "api_credits_remaining": 18144,
   "health": {
     "status": "ok",
@@ -8,24 +8,24 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2026-12-26 11:09:22",
     "api_credits_remaining": 18144,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 60,
-      "w": 31,
+      "n": 61,
+      "w": 32,
       "l": 29,
       "p": 0,
-      "winRate": 0.5167,
-      "profitCredit": 0.33,
-      "roiCredit": 0.0055,
-      "profitReal": 0.02,
-      "roiReal": 0.0003,
-      "avgClvFirst": -0.42
+      "winRate": 0.5246,
+      "profitCredit": 1.28,
+      "roiCredit": 0.021,
+      "profitReal": 0.93,
+      "roiReal": 0.0152,
+      "avgClvFirst": -0.386
     },
     "byRating": {
       "playable": {
@@ -41,16 +41,16 @@
         "avgClvFirst": -0.334
       },
       "wait": {
-        "n": 36,
-        "w": 18,
+        "n": 37,
+        "w": 19,
         "l": 18,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -1.02,
-        "roiCredit": -0.0283,
-        "profitReal": -1.18,
-        "roiReal": -0.0328,
-        "avgClvFirst": -0.969
+        "winRate": 0.5135,
+        "profitCredit": -0.07,
+        "roiCredit": -0.0019,
+        "profitReal": -0.27,
+        "roiReal": -0.0073,
+        "avgClvFirst": -0.894
       },
       "avoid": {
         "n": 21,
@@ -91,16 +91,16 @@
         "avgClvFirst": -1.727
       },
       "2.2-3.5": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.21,
-        "roiReal": -0.0262,
-        "avgClvFirst": -0.846
+        "winRate": 0.5556,
+        "profitCredit": 0.75,
+        "roiCredit": 0.0833,
+        "profitReal": 0.7,
+        "roiReal": 0.0778,
+        "avgClvFirst": -0.625
       },
       "3.5-4.8": {
         "n": 8,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 34,
-        "w": 18,
+        "n": 35,
+        "w": 19,
         "l": 16,
         "p": 0,
-        "winRate": 0.5294,
-        "profitCredit": 1.04,
-        "roiCredit": 0.0306,
-        "profitReal": 0.84,
-        "roiReal": 0.0247,
-        "avgClvFirst": -0.253
+        "winRate": 0.5429,
+        "profitCredit": 1.99,
+        "roiCredit": 0.0569,
+        "profitReal": 1.75,
+        "roiReal": 0.05,
+        "avgClvFirst": -0.201
       },
       "mid_deep": {
         "n": 13,
@@ -227,15 +227,15 @@
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 15,
-        "w": 9,
+        "n": 16,
+        "w": 10,
         "l": 6,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 2.55,
-        "roiCredit": 0.17,
-        "profitReal": 2.55,
-        "roiReal": 0.17,
+        "winRate": 0.625,
+        "profitCredit": 3.5,
+        "roiCredit": 0.2188,
+        "profitReal": 3.5,
+        "roiReal": 0.2188,
         "avgClvFirst": null
       },
       "v3StyleMargin": {
@@ -251,15 +251,15 @@
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.2,
-        "roiReal": -0.025,
+        "winRate": 0.5556,
+        "profitCredit": 0.75,
+        "roiCredit": 0.0833,
+        "profitReal": 0.75,
+        "roiReal": 0.0833,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
@@ -275,15 +275,15 @@
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 15,
-        "w": 9,
+        "n": 16,
+        "w": 10,
         "l": 6,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 2.55,
-        "roiCredit": 0.17,
-        "profitReal": 2.55,
-        "roiReal": 0.17,
+        "winRate": 0.625,
+        "profitCredit": 3.5,
+        "roiCredit": 0.2188,
+        "profitReal": 3.5,
+        "roiReal": 0.2188,
         "avgClvFirst": null
       }
     }
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 11:09:22"
+      "updated_at_tw": "2026-12-26 11:50:37"
     },
     {
       "id": "401909098",
@@ -502,7 +502,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 11:09:22"
+      "updated_at_tw": "2026-12-26 11:50:37"
     },
     {
       "id": "401909099",
@@ -614,18 +614,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 11:09:22"
+      "updated_at_tw": "2026-12-26 11:50:37"
     },
     {
       "id": "401909100",
       "league": "NBA",
       "tw_date_key": "2026-12-26",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "灰狼",
       "away_zh": "雷霆",
-      "home_score": 90.0,
-      "away_score": 99.0,
+      "home_score": 107.0,
+      "away_score": 114.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -4.5,
@@ -723,30 +723,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 11:09:22"
+      "updated_at_tw": "2026-12-26 11:50:37"
     },
     {
       "id": "401909101",
       "league": "NBA",
       "tw_date_key": "2026-12-26",
       "tw_time": "11:30",
-      "state": "pre",
+      "state": "in",
       "home_zh": "勇士",
       "away_zh": "金塊",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 8.0,
+      "away_score": 1.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 3.5,
       "open_home_spread": 2.5,
-      "total": 236.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.95,
-      "us_avg_spread": 3.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.4135,
-      "ml_implied_spread": 2.36,
-      "pin_age_min": 0.2,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 勇士:Kristaps Porzingis(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3.5），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "勇士 受讓（+3.5）",
@@ -835,7 +835,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 11:09:22"
+      "updated_at_tw": "2026-12-26 11:50:37"
     }
   ]
 }
