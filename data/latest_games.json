@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-27 07:18:48",
-  "api_credits_remaining": 18081,
+  "updated_at_tw": "2026-12-27 07:53:38",
+  "api_credits_remaining": 18078,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-27 07:18:48",
-    "api_credits_remaining": 18081,
+    "last_odds_ok_tw": "2026-12-27 07:53:38",
+    "api_credits_remaining": 18078,
     "pin_available_cnt": 4,
     "srs_teams_cnt": 30
   },
@@ -398,7 +398,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910188",
@@ -505,7 +505,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910189",
@@ -515,8 +515,8 @@
       "state": "in",
       "home_zh": "爵士",
       "away_zh": "溜馬",
-      "home_score": 49.0,
-      "away_score": 61.0,
+      "home_score": 83.0,
+      "away_score": 97.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 2.5,
@@ -614,7 +614,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910190",
@@ -624,8 +624,8 @@
       "state": "in",
       "home_zh": "籃網",
       "away_zh": "鵜鶘",
-      "home_score": 12.0,
-      "away_score": 3.0,
+      "home_score": 38.0,
+      "away_score": 38.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.5,
@@ -717,7 +717,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910191",
@@ -734,16 +734,16 @@
       "home_spread": -4.5,
       "open_home_spread": -3.5,
       "total": 216.5,
-      "home_spread_odds": 0.99,
-      "away_spread_odds": 0.92,
+      "home_spread_odds": 0.98,
+      "away_spread_odds": 0.93,
       "us_avg_spread": -4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6148,
-      "ml_implied_spread": -3.16,
+      "ml_home_prob": 0.6171,
+      "ml_implied_spread": -3.22,
       "pin_age_min": 0.1,
-      "auto_verdict": "因為 暴龍:Jamison Battle(Out) 新列缺陣、三分回歸修正(-1.3)，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4-50），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 三分回歸修正(-1.3)、較首見基準移動 0.8 分，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "暴龍 受讓（+4-50）",
+      "auto_pick_text": "暴龍 受讓（+4-75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側連客3"
@@ -812,19 +812,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
-          "effHome": -4.242,
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": -4.316,
           "spreadRaw": -4.5,
-          "spreadStr": "4-50",
-          "homeHk": 0.99,
-          "awayHk": 0.92,
+          "spreadStr": "4-75",
+          "homeHk": 0.98,
+          "awayHk": 0.93,
           "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910192",
@@ -845,8 +845,8 @@
       "away_spread_odds": 0.91,
       "us_avg_spread": 4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.3668,
-      "ml_implied_spread": 3.69,
+      "ml_home_prob": 0.3712,
+      "ml_implied_spread": 3.56,
       "pin_age_min": 0.1,
       "auto_verdict": "因為 三分回歸修正(-2.2)、較首見基準移動 1.1 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
@@ -906,10 +906,21 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
+        "t60": {
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": 4.832,
+          "spreadRaw": 4.5,
+          "spreadStr": "5+25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
           "effHome": 4.832,
           "spreadRaw": 4.5,
           "spreadStr": "5+25",
@@ -920,7 +931,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910193",
@@ -943,15 +954,13 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.5719,
       "ml_implied_spread": -1.96,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 對照去水等效 3+50，重算後空間 +3.4 分且護欄全過 → 建議留意【獨行俠 讓分（3+50）】。",
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 獨行俠:Dereck Lively II(Out)、獨行俠:P.J. Washington(Out) 新列缺陣，重算後空間 +3.4 分且護欄全過 → 建議留意【獨行俠 讓分（3+50）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "獨行俠 讓分（3+50）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
-      "tags": [
-        "輪替GTD"
-      ],
+      "tags": [],
       "fatigue_flags": [],
       "starters": {
         "home": [],
@@ -1000,10 +1009,21 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
+        "t60": {
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": -2.758,
+          "spreadRaw": -2.5,
+          "spreadStr": "3+50",
+          "homeHk": 0.92,
+          "awayHk": 0.99,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
           "effHome": -2.758,
           "spreadRaw": -2.5,
           "spreadStr": "3+50",
@@ -1014,7 +1034,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     },
     {
       "id": "401910194",
@@ -1028,19 +1048,19 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": 9.0,
+      "home_spread": 9.5,
       "open_home_spread": 8.5,
       "total": 221.5,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": 8.83,
-      "sharp_diff": 0.17,
-      "ml_home_prob": 0.2405,
-      "ml_implied_spread": 7.77,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 較首見基準移動 0.8 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "快艇 受讓（+9-25）",
+      "home_spread_odds": 0.94,
+      "away_spread_odds": 0.96,
+      "us_avg_spread": 9.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.2303,
+      "ml_implied_spread": 8.15,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 較首見基準移動 1.0 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 快艇 受讓（+9-75），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "快艇 受讓（+9-75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [],
@@ -1094,19 +1114,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
-          "effHome": 9.184,
-          "spreadRaw": 9.0,
-          "spreadStr": "9-25",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": 9.426,
+          "spreadRaw": 9.5,
+          "spreadStr": "9-75",
+          "homeHk": 0.94,
+          "awayHk": 0.96,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 07:18:48"
+      "updated_at_tw": "2026-12-27 07:53:38"
     }
   ]
 }

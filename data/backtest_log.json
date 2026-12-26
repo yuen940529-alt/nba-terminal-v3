@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-27 07:18:48",
+  "updated_at_tw": "2026-12-27 07:53:38",
   "bucket_summary": {
     "overall": {
       "n": 64,
@@ -286,15 +286,15 @@
       "homeZh": "快艇",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "9-25",
-      "spreadEffHome": 9.184,
+      "spreadStr": "9-75",
+      "spreadEffHome": 9.426,
       "firstSpread": "8-75",
       "firstEffHome": 8.426,
-      "closingSpread": "9-25",
-      "closingEffHome": 9.184,
-      "clvHome": -0.758,
-      "clvForPick": -0.758,
-      "clvFromFirst": -0.758,
+      "closingSpread": "9-75",
+      "closingEffHome": 9.426,
+      "clvHome": -1.0,
+      "clvForPick": -1.0,
+      "clvFromFirst": -1.0,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,34 +311,34 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
-          "effHome": 9.184,
-          "spreadRaw": 9.0,
-          "spreadStr": "9-25",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": 9.426,
+          "spreadRaw": 9.5,
+          "spreadStr": "9-75",
+          "homeHk": 0.94,
+          "awayHk": 0.96,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "9-25",
-      "fairEffHome": 9.184,
-      "vigPct": 2.3,
+      "fairSpreadDisplay": "9-75",
+      "fairEffHome": 9.426,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.98,
+      "realJuiceHk": 0.94,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "快艇 受讓（+9-25）",
+      "pickText": "快艇 受讓（+9-75）",
       "modelMargin": -7.92,
-      "edge": 1.26,
-      "edgeBucket": "<1.5",
+      "edge": 1.51,
+      "edgeBucket": "1.5-2.2",
       "tags": [],
       "warnings": [],
       "fatigueFlags": [],
@@ -413,8 +413,8 @@
           "note": "僅影子記帳 主4場/客4場｜主深受0%(2場)"
         }
       ],
-      "summaryText": "因為 較首見基準移動 0.8 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/27 07:18",
+      "summaryText": "因為 較首見基準移動 1.0 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 快艇 受讓（+9-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/27 07:53",
       "firstLockedAt": "12/26 14:26",
       "firstPickText": "快艇 受讓（+8-75）",
       "manualLock": false,
@@ -445,7 +445,7 @@
       "clvHome": -1.147,
       "clvForPick": 1.147,
       "clvFromFirst": 1.147,
-      "clvFromT60": null,
+      "clvFromT60": -0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1798273798.1,
@@ -459,10 +459,21 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
+        "t60": {
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": 4.832,
+          "spreadRaw": 4.5,
+          "spreadStr": "5+25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
           "effHome": 4.832,
           "spreadRaw": 4.5,
           "spreadStr": "5+25",
@@ -503,7 +514,7 @@
         "srsNo3ptMargin": -4.09,
         "srsHalf3ptMargin": -5.09,
         "srs3ptMargin": -6.29,
-        "v3StyleMargin": -1.95,
+        "v3StyleMargin": -1.55,
         "withDualHcaMargin": -6.72,
         "withFatigueMargin": -5.69,
         "withAtsMargin": -6.29
@@ -533,7 +544,7 @@
         }
       },
       "injNewCount": 3,
-      "injLongTermCount": 3,
+      "injLongTermCount": 2,
       "coreGtdCount": 0,
       "factors": [
         {
@@ -568,7 +579,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)、較首見基準移動 1.1 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/27 07:18",
+      "lockedAt": "12/27 07:53",
       "firstLockedAt": "12/26 14:26",
       "firstPickText": "公牛 受讓（+4+50）",
       "manualLock": false,
@@ -599,7 +610,7 @@
       "clvHome": -0.651,
       "clvForPick": -0.651,
       "clvFromFirst": -0.651,
-      "clvFromT60": null,
+      "clvFromT60": 0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1798266399.2,
@@ -613,10 +624,21 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
+        "t60": {
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": -2.758,
+          "spreadRaw": -2.5,
+          "spreadStr": "3+50",
+          "homeHk": 0.92,
+          "awayHk": 0.99,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
           "effHome": -2.758,
           "spreadRaw": -2.5,
           "spreadStr": "3+50",
@@ -643,9 +665,7 @@
       "modelMargin": 6.2,
       "edge": 3.44,
       "edgeBucket": "2.2-3.5",
-      "tags": [
-        "輪替GTD"
-      ],
+      "tags": [],
       "warnings": [],
       "fatigueFlags": [],
       "steamSignal": false,
@@ -655,7 +675,7 @@
         "srsNo3ptMargin": 6.52,
         "srsHalf3ptMargin": 6.36,
         "srs3ptMargin": 6.2,
-        "v3StyleMargin": 5.3,
+        "v3StyleMargin": 4.9,
         "withDualHcaMargin": 5.43,
         "withFatigueMargin": 6.2,
         "withAtsMargin": 6.2
@@ -685,7 +705,7 @@
         }
       },
       "injNewCount": 2,
-      "injLongTermCount": 5,
+      "injLongTermCount": 6,
       "coreGtdCount": 0,
       "factors": [
         {
@@ -719,8 +739,8 @@
           "note": "僅影子記帳 主4場/客4場"
         }
       ],
-      "summaryText": "因為 對照去水等效 3+50，重算後空間 +3.4 分且護欄全過 → 建議留意【獨行俠 讓分（3+50）】。",
-      "lockedAt": "12/27 07:18",
+      "summaryText": "因為 獨行俠:Dereck Lively II(Out)、獨行俠:P.J. Washington(Out) 新列缺陣，重算後空間 +3.4 分且護欄全過 → 建議留意【獨行俠 讓分（3+50）】。",
+      "lockedAt": "12/27 07:53",
       "firstLockedAt": "12/26 14:26",
       "firstPickText": "獨行俠 讓分（3-75）",
       "manualLock": false,
@@ -742,16 +762,16 @@
       "homeZh": "魔術",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "4-50",
-      "spreadEffHome": -4.242,
+      "spreadStr": "4-75",
+      "spreadEffHome": -4.316,
       "firstSpread": "3.5",
       "firstEffHome": -3.5,
-      "closingSpread": "4-50",
-      "closingEffHome": -4.242,
-      "clvHome": 0.742,
-      "clvForPick": -0.742,
-      "clvFromFirst": -0.742,
-      "clvFromT60": -0.225,
+      "closingSpread": "4-75",
+      "closingEffHome": -4.316,
+      "clvHome": 0.816,
+      "clvForPick": -0.816,
+      "clvFromFirst": -0.816,
+      "clvFromT60": -0.299,
       "pinSnapshots": {
         "first": {
           "ts": 1798266399.2,
@@ -778,23 +798,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798327128.3,
-          "tsTw": "12/27 07:18",
-          "effHome": -4.242,
+          "ts": 1798329218.2,
+          "tsTw": "12/27 07:53",
+          "effHome": -4.316,
           "spreadRaw": -4.5,
-          "spreadStr": "4-50",
-          "homeHk": 0.99,
-          "awayHk": 0.92,
+          "spreadStr": "4-75",
+          "homeHk": 0.98,
+          "awayHk": 0.93,
           "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "4-50",
-      "fairEffHome": -4.242,
+      "fairSpreadDisplay": "4-75",
+      "fairEffHome": -4.316,
       "vigPct": 2.3,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.92,
+      "realJuiceHk": 0.93,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -802,10 +822,10 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "暴龍 受讓（+4-50）",
-      "modelMargin": 1.83,
-      "edge": -2.41,
-      "edgeBucket": "2.2-3.5",
+      "pickText": "暴龍 受讓（+4-75）",
+      "modelMargin": 0.71,
+      "edge": -3.61,
+      "edgeBucket": "3.5-4.8",
       "tags": [],
       "warnings": [
         "推薦側連客3"
@@ -817,13 +837,13 @@
       "shadowModels": {
         "rawMargin": 3.78,
         "srsMargin": 2.12,
-        "srsNo3ptMargin": 3.16,
-        "srsHalf3ptMargin": 2.49,
-        "srs3ptMargin": 1.83,
-        "v3StyleMargin": 3.78,
-        "withDualHcaMargin": 1.93,
-        "withFatigueMargin": 2.43,
-        "withAtsMargin": 1.83
+        "srsNo3ptMargin": 2.04,
+        "srsHalf3ptMargin": 1.37,
+        "srs3ptMargin": 0.71,
+        "v3StyleMargin": 3.38,
+        "withDualHcaMargin": 0.81,
+        "withFatigueMargin": 1.31,
+        "withAtsMargin": 0.71
       },
       "atsShadowAdv": 0.0,
       "dualHca": 1.7,
@@ -849,7 +869,7 @@
           "three_pt_adj": 2.5
         }
       },
-      "injNewCount": 5,
+      "injNewCount": 4,
       "injLongTermCount": 5,
       "coreGtdCount": 0,
       "factors": [
@@ -867,9 +887,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "魔術-1.77 / 暴龍-2.81",
-          "impact": 1.04,
-          "note": "Jase Richardson(輪替-0.4|近2場) / Goga Bitadze(主力-1.4|近3場) / Jamison Battle(輪替-0.9|近2場) / Jakob Poeltl(主力-1.1|近2場)"
+          "valText": "魔術-1.77 / 暴龍-1.69",
+          "impact": -0.08,
+          "note": "Jase Richardson(輪替-0.4|近2場) / Goga Bitadze(主力-1.4|近3場) / Jamison Battle(輪替-0.9|近2場) / Scottie Barnes(主力-0.7|近1場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -884,8 +904,8 @@
           "note": "僅影子記帳 主4場/客4場"
         }
       ],
-      "summaryText": "因為 暴龍:Jamison Battle(Out) 新列缺陣、三分回歸修正(-1.3)，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4-50），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/27 07:18",
+      "summaryText": "因為 三分回歸修正(-1.3)、較首見基準移動 0.8 分，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/27 07:53",
       "firstLockedAt": "12/26 14:26",
       "firstPickText": "暴龍 受讓（+3.5）",
       "manualLock": false,
