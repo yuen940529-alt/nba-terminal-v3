@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-27 06:55:40",
-  "api_credits_remaining": 18084,
+  "updated_at_tw": "2026-12-27 07:18:48",
+  "api_credits_remaining": 18081,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,23 +9,23 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-27 06:55:40",
-    "api_credits_remaining": 18084,
-    "pin_available_cnt": 5,
+    "last_odds_ok_tw": "2026-12-27 07:18:48",
+    "api_credits_remaining": 18081,
+    "pin_available_cnt": 4,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 63,
+      "n": 64,
       "w": 32,
-      "l": 31,
+      "l": 32,
       "p": 0,
-      "winRate": 0.5079,
-      "profitCredit": -0.72,
-      "roiCredit": -0.0114,
-      "profitReal": -1.07,
-      "roiReal": -0.017,
-      "avgClvFirst": -0.331
+      "winRate": 0.5,
+      "profitCredit": -1.72,
+      "roiCredit": -0.0269,
+      "profitReal": -2.07,
+      "roiReal": -0.0323,
+      "avgClvFirst": -0.319
     },
     "byRating": {
       "playable": {
@@ -41,16 +41,16 @@
         "avgClvFirst": -0.334
       },
       "wait": {
-        "n": 38,
+        "n": 39,
         "w": 19,
-        "l": 19,
+        "l": 20,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -1.07,
-        "roiCredit": -0.0282,
-        "profitReal": -1.27,
-        "roiReal": -0.0334,
-        "avgClvFirst": -0.863
+        "winRate": 0.4872,
+        "profitCredit": -2.07,
+        "roiCredit": -0.0531,
+        "profitReal": -2.27,
+        "roiReal": -0.0582,
+        "avgClvFirst": -0.825
       },
       "avoid": {
         "n": 22,
@@ -115,30 +115,30 @@
         "avgClvFirst": -0.035
       },
       ">4.8": {
-        "n": 13,
+        "n": 14,
         "w": 6,
-        "l": 7,
+        "l": 8,
         "p": 0,
-        "winRate": 0.4615,
-        "profitCredit": -1.42,
-        "roiCredit": -0.1092,
-        "profitReal": -1.42,
-        "roiReal": -0.1092,
-        "avgClvFirst": -0.967
+        "winRate": 0.4286,
+        "profitCredit": -2.42,
+        "roiCredit": -0.1729,
+        "profitReal": -2.42,
+        "roiReal": -0.1729,
+        "avgClvFirst": -0.831
       }
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 36,
+        "n": 37,
         "w": 19,
-        "l": 17,
+        "l": 18,
         "p": 0,
-        "winRate": 0.5278,
-        "profitCredit": 0.99,
-        "roiCredit": 0.0275,
-        "profitReal": 0.75,
-        "roiReal": 0.0208,
-        "avgClvFirst": -0.194
+        "winRate": 0.5135,
+        "profitCredit": -0.01,
+        "roiCredit": -0.0003,
+        "profitReal": -0.25,
+        "roiReal": -0.0068,
+        "avgClvFirst": -0.178
       },
       "mid_deep": {
         "n": 14,
@@ -203,15 +203,15 @@
         "avgClvFirst": null
       },
       "srsNo3ptMargin": {
-        "n": 6,
+        "n": 7,
         "w": 4,
-        "l": 2,
+        "l": 3,
         "p": 0,
-        "winRate": 0.6667,
-        "profitCredit": 1.8,
-        "roiCredit": 0.3,
-        "profitReal": 1.8,
-        "roiReal": 0.3,
+        "winRate": 0.5714,
+        "profitCredit": 0.8,
+        "roiCredit": 0.1143,
+        "profitReal": 0.8,
+        "roiReal": 0.1143,
         "avgClvFirst": null
       },
       "srsHalf3ptMargin": {
@@ -239,15 +239,15 @@
         "avgClvFirst": null
       },
       "v3StyleMargin": {
-        "n": 7,
-        "w": 5,
+        "n": 8,
+        "w": 6,
         "l": 2,
         "p": 0,
-        "winRate": 0.7143,
-        "profitCredit": 2.75,
-        "roiCredit": 0.3929,
-        "profitReal": 2.75,
-        "roiReal": 0.3929,
+        "winRate": 0.75,
+        "profitCredit": 3.7,
+        "roiCredit": 0.4625,
+        "profitReal": 3.7,
+        "roiReal": 0.4625,
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
@@ -398,18 +398,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910188",
       "league": "NBA",
       "tw_date_key": "2026-12-27",
       "tw_time": "04:30",
-      "state": "in",
+      "state": "post",
       "home_zh": "老鷹",
       "away_zh": "黃蜂",
       "home_score": 107.0,
-      "away_score": 110.0,
+      "away_score": 111.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -5.5,
@@ -505,7 +505,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910189",
@@ -515,8 +515,8 @@
       "state": "in",
       "home_zh": "爵士",
       "away_zh": "溜馬",
-      "home_score": 34.0,
-      "away_score": 46.0,
+      "home_score": 49.0,
+      "away_score": 61.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 2.5,
@@ -614,30 +614,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910190",
       "league": "NBA",
       "tw_date_key": "2026-12-27",
       "tw_time": "07:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "籃網",
       "away_zh": "鵜鶘",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 12.0,
+      "away_score": 3.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": -2.5,
       "open_home_spread": -2.5,
-      "total": 222.5,
-      "home_spread_odds": 0.96,
-      "away_spread_odds": 0.94,
-      "us_avg_spread": -2.17,
-      "sharp_diff": -0.33,
-      "ml_home_prob": 0.5619,
-      "ml_implied_spread": -1.68,
-      "pin_age_min": 0.2,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "鵜鶘 受讓（+2-75）",
@@ -717,7 +717,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910191",
@@ -731,26 +731,24 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": -3.5,
+      "home_spread": -4.5,
       "open_home_spread": -3.5,
       "total": 216.5,
-      "home_spread_odds": 0.88,
-      "away_spread_odds": 1.02,
-      "us_avg_spread": -4.17,
-      "sharp_diff": 0.67,
-      "ml_home_prob": 0.6068,
-      "ml_implied_spread": -2.93,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 三分回歸修正(-1.3)、Pinnacle 較美盤偏客 0.7 分，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4平），建議先觀望或查臨場新聞。",
+      "home_spread_odds": 0.99,
+      "away_spread_odds": 0.92,
+      "us_avg_spread": -4.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.6148,
+      "ml_implied_spread": -3.16,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 暴龍:Jamison Battle(Out) 新列缺陣、三分回歸修正(-1.3)，但觸發「推薦側連客3」 → 偏向 暴龍 受讓（+4-50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "暴龍 受讓（+4平）",
+      "auto_pick_text": "暴龍 受讓（+4-50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側連客3"
       ],
-      "tags": [
-        "美盤較甜"
-      ],
+      "tags": [],
       "fatigue_flags": [
         "暴龍連客第3戰"
       ],
@@ -814,19 +812,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798325740.5,
-          "tsTw": "12/27 06:55",
-          "effHome": -4.017,
-          "spreadRaw": -3.5,
-          "spreadStr": "4平",
-          "homeHk": 0.88,
-          "awayHk": 1.02,
-          "vigPct": 2.7,
+          "ts": 1798327128.3,
+          "tsTw": "12/27 07:18",
+          "effHome": -4.242,
+          "spreadRaw": -4.5,
+          "spreadStr": "4-50",
+          "homeHk": 0.99,
+          "awayHk": 0.92,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910192",
@@ -849,7 +847,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.3668,
       "ml_implied_spread": 3.69,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.1,
       "auto_verdict": "因為 三分回歸修正(-2.2)、較首見基準移動 1.1 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "活塞 讓分（5+25）",
@@ -910,8 +908,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798325740.5,
-          "tsTw": "12/27 06:55",
+          "ts": 1798327128.3,
+          "tsTw": "12/27 07:18",
           "effHome": 4.832,
           "spreadRaw": 4.5,
           "spreadStr": "5+25",
@@ -922,7 +920,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910193",
@@ -943,9 +941,9 @@
       "away_spread_odds": 0.99,
       "us_avg_spread": -2.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.5701,
-      "ml_implied_spread": -1.91,
-      "pin_age_min": 0.3,
+      "ml_home_prob": 0.5719,
+      "ml_implied_spread": -1.96,
+      "pin_age_min": 0.1,
       "auto_verdict": "因為 對照去水等效 3+50，重算後空間 +3.4 分且護欄全過 → 建議留意【獨行俠 讓分（3+50）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "獨行俠 讓分（3+50）",
@@ -1004,8 +1002,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798325740.5,
-          "tsTw": "12/27 06:55",
+          "ts": 1798327128.3,
+          "tsTw": "12/27 07:18",
           "effHome": -2.758,
           "spreadRaw": -2.5,
           "spreadStr": "3+50",
@@ -1016,7 +1014,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     },
     {
       "id": "401910194",
@@ -1033,14 +1031,14 @@
       "home_spread": 9.0,
       "open_home_spread": 8.5,
       "total": 221.5,
-      "home_spread_odds": 0.97,
+      "home_spread_odds": 0.98,
       "away_spread_odds": 0.93,
       "us_avg_spread": 8.83,
       "sharp_diff": 0.17,
-      "ml_home_prob": 0.2454,
-      "ml_implied_spread": 7.59,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 對照去水等效 9-25，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.2405,
+      "ml_implied_spread": 7.77,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 較首見基準移動 0.8 分，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "快艇 受讓（+9-25）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
@@ -1096,19 +1094,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798325740.5,
-          "tsTw": "12/27 06:55",
-          "effHome": 9.148,
+          "ts": 1798327128.3,
+          "tsTw": "12/27 07:18",
+          "effHome": 9.184,
           "spreadRaw": 9.0,
           "spreadStr": "9-25",
-          "homeHk": 0.97,
+          "homeHk": 0.98,
           "awayHk": 0.93,
-          "vigPct": 2.6,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 06:55:40"
+      "updated_at_tw": "2026-12-27 07:18:48"
     }
   ]
 }
