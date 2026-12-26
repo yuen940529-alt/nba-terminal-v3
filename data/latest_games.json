@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 10:23:11",
-  "api_credits_remaining": 18147,
+  "updated_at_tw": "2026-12-26 11:09:22",
+  "api_credits_remaining": 18144,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-26 10:23:11",
-    "api_credits_remaining": 18147,
+    "last_odds_ok_tw": "2026-12-26 11:09:22",
+    "api_credits_remaining": 18144,
     "pin_available_cnt": 1,
     "srs_teams_cnt": 30
   },
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 10:23:11"
+      "updated_at_tw": "2026-12-26 11:09:22"
     },
     {
       "id": "401909098",
@@ -502,7 +502,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 10:23:11"
+      "updated_at_tw": "2026-12-26 11:09:22"
     },
     {
       "id": "401909099",
@@ -614,7 +614,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 10:23:11"
+      "updated_at_tw": "2026-12-26 11:09:22"
     },
     {
       "id": "401909100",
@@ -624,8 +624,8 @@
       "state": "in",
       "home_zh": "灰狼",
       "away_zh": "雷霆",
-      "home_score": 56.0,
-      "away_score": 52.0,
+      "home_score": 90.0,
+      "away_score": 99.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -4.5,
@@ -723,7 +723,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 10:23:11"
+      "updated_at_tw": "2026-12-26 11:09:22"
     },
     {
       "id": "401909101",
@@ -740,24 +740,22 @@
       "home_spread": 3.5,
       "open_home_spread": 2.5,
       "total": 236.0,
-      "home_spread_odds": 0.91,
-      "away_spread_odds": 0.99,
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.95,
       "us_avg_spread": 3.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.421,
-      "ml_implied_spread": 2.15,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3-50），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.4135,
+      "ml_implied_spread": 2.36,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 勇士:Kristaps Porzingis(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3.5），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "勇士 受讓（+3-50）",
+      "auto_pick_text": "勇士 受讓（+3.5）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "主力GTD(1)",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
       "tags": [
-        "主力GTD",
         "異常偏差"
       ],
       "fatigue_flags": [
@@ -825,19 +823,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798251791.8,
-          "tsTw": "12/26 10:23",
-          "effHome": 3.204,
+          "ts": 1798254562.7,
+          "tsTw": "12/26 11:09",
+          "effHome": 3.5,
           "spreadRaw": 3.5,
-          "spreadStr": "3-50",
-          "homeHk": 0.91,
-          "awayHk": 0.99,
+          "spreadStr": "3.5",
+          "homeHk": 0.95,
+          "awayHk": 0.95,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-26 10:23:11"
+      "updated_at_tw": "2026-12-26 11:09:22"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-26 10:23:11",
+  "updated_at_tw": "2026-12-26 11:09:22",
   "bucket_summary": {
     "overall": {
       "n": 60,
@@ -286,16 +286,16 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "3-50",
-      "spreadEffHome": 3.204,
+      "spreadStr": "3.5",
+      "spreadEffHome": 3.5,
       "firstSpread": "3.5",
       "firstEffHome": 3.5,
-      "closingSpread": "3-50",
-      "closingEffHome": 3.204,
-      "clvHome": 0.296,
-      "clvForPick": 0.296,
-      "clvFromFirst": 0.296,
-      "clvFromT60": 0.0,
+      "closingSpread": "3.5",
+      "closingEffHome": 3.5,
+      "clvHome": 0.0,
+      "clvForPick": 0.0,
+      "clvFromFirst": 0.0,
+      "clvFromT60": -0.296,
       "pinSnapshots": {
         "first": {
           "ts": 1798128724.2,
@@ -322,23 +322,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798251791.8,
-          "tsTw": "12/26 10:23",
-          "effHome": 3.204,
+          "ts": 1798254562.7,
+          "tsTw": "12/26 11:09",
+          "effHome": 3.5,
           "spreadRaw": 3.5,
-          "spreadStr": "3-50",
-          "homeHk": 0.91,
-          "awayHk": 0.99,
+          "spreadStr": "3.5",
+          "homeHk": 0.95,
+          "awayHk": 0.95,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3-50",
-      "fairEffHome": 3.204,
+      "fairSpreadDisplay": "3.5",
+      "fairEffHome": 3.5,
       "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.91,
+      "realJuiceHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -346,16 +346,14 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "勇士 受讓（+3-50）",
-      "modelMargin": 6.96,
-      "edge": 10.16,
+      "pickText": "勇士 受讓（+3.5）",
+      "modelMargin": 7.79,
+      "edge": 11.29,
       "edgeBucket": ">4.8",
       "tags": [
-        "主力GTD",
         "異常偏差"
       ],
       "warnings": [
-        "主力GTD(1)",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
@@ -368,13 +366,13 @@
       "shadowModels": {
         "rawMargin": 1.78,
         "srsMargin": 1.73,
-        "srsNo3ptMargin": 4.76,
-        "srsHalf3ptMargin": 5.76,
-        "srs3ptMargin": 6.96,
+        "srsNo3ptMargin": 5.59,
+        "srsHalf3ptMargin": 6.59,
+        "srs3ptMargin": 7.79,
         "v3StyleMargin": 1.78,
-        "withDualHcaMargin": 6.16,
-        "withFatigueMargin": 6.31,
-        "withAtsMargin": 6.96
+        "withDualHcaMargin": 6.99,
+        "withFatigueMargin": 7.14,
+        "withAtsMargin": 7.79
       },
       "atsShadowAdv": 0.0,
       "dualHca": 2.6,
@@ -400,9 +398,9 @@
           "three_pt_adj": -2.5
         }
       },
-      "injNewCount": 5,
-      "injLongTermCount": 3,
-      "coreGtdCount": 1,
+      "injNewCount": 4,
+      "injLongTermCount": 4,
+      "coreGtdCount": 0,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -418,9 +416,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "勇士-0.83 / 金塊-3.86",
-          "impact": 3.03,
-          "note": "Draymond Green(主力-0.8|近2場) / Rui Hachimura(主力-1.7|近3場) / Spencer Jones(輪替-0.4|近2場) / Trevon Brazile(輪替-0.9|近2場)"
+          "valText": "勇士-0.00 / 金塊-3.86",
+          "impact": 3.86,
+          "note": "Rui Hachimura(主力-1.7|近3場) / Spencer Jones(輪替-0.4|近2場) / Trevon Brazile(輪替-0.9|近2場) / DeMar DeRozan(輪替-1.0|近5場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -435,8 +433,8 @@
           "note": "僅影子記帳 主4場/客4場"
         }
       ],
-      "summaryText": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3-50），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/26 10:23",
+      "summaryText": "因為 勇士:Kristaps Porzingis(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+3.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/26 11:09",
       "firstLockedAt": "12/25 00:12",
       "firstPickText": "勇士 受讓（+3.5）",
       "manualLock": false,
