@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-27 11:12:18",
+  "updated_at_tw": "2026-12-27 11:56:49",
   "api_credits_remaining": 18066,
   "health": {
     "status": "ok",
@@ -8,37 +8,37 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2026-12-27 11:12:18",
     "api_credits_remaining": 18066,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 67,
-      "w": 32,
+      "n": 69,
+      "w": 34,
       "l": 35,
       "p": 0,
-      "winRate": 0.4776,
-      "profitCredit": -4.72,
-      "roiCredit": -0.0704,
-      "profitReal": -5.07,
-      "roiReal": -0.0757,
-      "avgClvFirst": -0.305
+      "winRate": 0.4928,
+      "profitCredit": -2.82,
+      "roiCredit": -0.0409,
+      "profitReal": -3.24,
+      "roiReal": -0.047,
+      "avgClvFirst": -0.284
     },
     "byRating": {
       "playable": {
-        "n": 3,
-        "w": 3,
+        "n": 4,
+        "w": 4,
         "l": 0,
         "p": 0,
         "winRate": 1.0,
-        "profitCredit": 2.85,
+        "profitCredit": 3.8,
         "roiCredit": 0.95,
-        "profitReal": 2.87,
-        "roiReal": 0.9567,
-        "avgClvFirst": -0.334
+        "profitReal": 3.79,
+        "roiReal": 0.9475,
+        "avgClvFirst": -0.44
       },
       "wait": {
         "n": 41,
@@ -53,30 +53,30 @@
         "avgClvFirst": -0.771
       },
       "avoid": {
-        "n": 23,
-        "w": 10,
+        "n": 24,
+        "w": 11,
         "l": 13,
         "p": 0,
-        "winRate": 0.4348,
-        "profitCredit": -3.5,
-        "roiCredit": -0.1522,
-        "profitReal": -3.67,
-        "roiReal": -0.1596,
-        "avgClvFirst": 0.528
+        "winRate": 0.4583,
+        "profitCredit": -2.55,
+        "roiCredit": -0.1062,
+        "profitReal": -2.76,
+        "roiReal": -0.115,
+        "avgClvFirst": 0.56
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 23,
-        "w": 10,
+        "n": 24,
+        "w": 11,
         "l": 13,
         "p": 0,
-        "winRate": 0.4348,
-        "profitCredit": -3.5,
-        "roiCredit": -0.1522,
-        "profitReal": -3.67,
-        "roiReal": -0.1596,
-        "avgClvFirst": 0.528
+        "winRate": 0.4583,
+        "profitCredit": -2.55,
+        "roiCredit": -0.1062,
+        "profitReal": -2.76,
+        "roiReal": -0.115,
+        "avgClvFirst": 0.56
       },
       "1.5-2.2": {
         "n": 12,
@@ -91,16 +91,16 @@
         "avgClvFirst": -1.398
       },
       "2.2-3.5": {
-        "n": 9,
-        "w": 5,
+        "n": 10,
+        "w": 6,
         "l": 4,
         "p": 0,
-        "winRate": 0.5556,
-        "profitCredit": 0.75,
-        "roiCredit": 0.0833,
-        "profitReal": 0.7,
-        "roiReal": 0.0778,
-        "avgClvFirst": -0.625
+        "winRate": 0.6,
+        "profitCredit": 1.7,
+        "roiCredit": 0.17,
+        "profitReal": 1.62,
+        "roiReal": 0.162,
+        "avgClvFirst": -0.627
       },
       "3.5-4.8": {
         "n": 9,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 40,
-        "w": 19,
+        "n": 42,
+        "w": 21,
         "l": 21,
         "p": 0,
-        "winRate": 0.475,
-        "profitCredit": -3.01,
-        "roiCredit": -0.0752,
-        "profitReal": -3.25,
-        "roiReal": -0.0813,
-        "avgClvFirst": -0.169
+        "winRate": 0.5,
+        "profitCredit": -1.11,
+        "roiCredit": -0.0264,
+        "profitReal": -1.42,
+        "roiReal": -0.0338,
+        "avgClvFirst": -0.144
       },
       "mid_deep": {
         "n": 14,
@@ -179,111 +179,111 @@
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 13,
+        "n": 14,
         "w": 10,
-        "l": 3,
+        "l": 4,
         "p": 0,
-        "winRate": 0.7692,
-        "profitCredit": 6.5,
-        "roiCredit": 0.5,
-        "profitReal": 6.5,
-        "roiReal": 0.5,
+        "winRate": 0.7143,
+        "profitCredit": 5.5,
+        "roiCredit": 0.3929,
+        "profitReal": 5.5,
+        "roiReal": 0.3929,
         "avgClvFirst": null
       },
       "srsMargin": {
-        "n": 13,
-        "w": 8,
-        "l": 5,
+        "n": 15,
+        "w": 9,
+        "l": 6,
         "p": 0,
-        "winRate": 0.6154,
-        "profitCredit": 2.6,
-        "roiCredit": 0.2,
-        "profitReal": 2.6,
-        "roiReal": 0.2,
+        "winRate": 0.6,
+        "profitCredit": 2.55,
+        "roiCredit": 0.17,
+        "profitReal": 2.55,
+        "roiReal": 0.17,
         "avgClvFirst": null
       },
       "srsNo3ptMargin": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.2,
-        "roiReal": -0.025,
+        "winRate": 0.5556,
+        "profitCredit": 0.75,
+        "roiCredit": 0.0833,
+        "profitReal": 0.75,
+        "roiReal": 0.0833,
         "avgClvFirst": null
       },
       "srsHalf3ptMargin": {
-        "n": 8,
-        "w": 4,
+        "n": 9,
+        "w": 5,
         "l": 4,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.2,
-        "roiCredit": -0.025,
-        "profitReal": -0.2,
-        "roiReal": -0.025,
+        "winRate": 0.5556,
+        "profitCredit": 0.75,
+        "roiCredit": 0.0833,
+        "profitReal": 0.75,
+        "roiReal": 0.0833,
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 17,
-        "w": 10,
+        "n": 18,
+        "w": 11,
         "l": 7,
         "p": 0,
-        "winRate": 0.5882,
-        "profitCredit": 2.5,
-        "roiCredit": 0.1471,
-        "profitReal": 2.5,
-        "roiReal": 0.1471,
+        "winRate": 0.6111,
+        "profitCredit": 3.45,
+        "roiCredit": 0.1917,
+        "profitReal": 3.45,
+        "roiReal": 0.1917,
         "avgClvFirst": null
       },
       "v3StyleMargin": {
-        "n": 9,
+        "n": 10,
         "w": 7,
-        "l": 2,
+        "l": 3,
         "p": 0,
-        "winRate": 0.7778,
-        "profitCredit": 4.65,
-        "roiCredit": 0.5167,
-        "profitReal": 4.65,
-        "roiReal": 0.5167,
+        "winRate": 0.7,
+        "profitCredit": 3.65,
+        "roiCredit": 0.365,
+        "profitReal": 3.65,
+        "roiReal": 0.365,
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
-        "n": 10,
-        "w": 5,
+        "n": 11,
+        "w": 6,
         "l": 5,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.25,
-        "roiCredit": -0.025,
-        "profitReal": -0.25,
-        "roiReal": -0.025,
+        "winRate": 0.5455,
+        "profitCredit": 0.7,
+        "roiCredit": 0.0636,
+        "profitReal": 0.7,
+        "roiReal": 0.0636,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
-        "n": 16,
-        "w": 7,
+        "n": 17,
+        "w": 8,
         "l": 9,
         "p": 0,
-        "winRate": 0.4375,
-        "profitCredit": -2.35,
-        "roiCredit": -0.1469,
-        "profitReal": -2.35,
-        "roiReal": -0.1469,
+        "winRate": 0.4706,
+        "profitCredit": -1.4,
+        "roiCredit": -0.0824,
+        "profitReal": -1.4,
+        "roiReal": -0.0824,
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 17,
-        "w": 10,
+        "n": 18,
+        "w": 11,
         "l": 7,
         "p": 0,
-        "winRate": 0.5882,
-        "profitCredit": 2.5,
-        "roiCredit": 0.1471,
-        "profitReal": 2.5,
-        "roiReal": 0.1471,
+        "winRate": 0.6111,
+        "profitCredit": 3.45,
+        "roiCredit": 0.1917,
+        "profitReal": 3.45,
+        "roiReal": 0.1917,
         "avgClvFirst": null
       }
     }
@@ -398,7 +398,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910188",
@@ -505,7 +505,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910189",
@@ -614,7 +614,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910190",
@@ -717,7 +717,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910191",
@@ -824,18 +824,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910192",
       "league": "NBA",
       "tw_date_key": "2026-12-27",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "公牛",
       "away_zh": "活塞",
-      "home_score": 93.0,
-      "away_score": 95.0,
+      "home_score": 106.0,
+      "away_score": 115.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 4.5,
@@ -931,18 +931,18 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910193",
       "league": "NBA",
       "tw_date_key": "2026-12-27",
       "tw_time": "09:00",
-      "state": "in",
+      "state": "post",
       "home_zh": "獨行俠",
       "away_zh": "太陽",
-      "home_score": 98.0,
-      "away_score": 101.0,
+      "home_score": 117.0,
+      "away_score": 109.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.5,
@@ -1034,30 +1034,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     },
     {
       "id": "401910194",
       "league": "NBA",
       "tw_date_key": "2026-12-27",
       "tw_time": "11:30",
-      "state": "pre",
+      "state": "in",
       "home_zh": "快艇",
       "away_zh": "灰熊",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 13.0,
+      "away_score": 26.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 9.5,
       "open_home_spread": 8.5,
-      "total": 222.5,
-      "home_spread_odds": 0.89,
-      "away_spread_odds": 1.02,
-      "us_avg_spread": 9.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.2387,
-      "ml_implied_spread": 7.84,
-      "pin_age_min": 0.1,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 對照去水等效 9平，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "快艇 受讓（+9平）",
@@ -1139,7 +1139,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-27 11:12:18"
+      "updated_at_tw": "2026-12-27 11:56:49"
     }
   ]
 }
