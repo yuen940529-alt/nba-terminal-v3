@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-28 16:16:59",
-  "api_credits_remaining": 17982,
+  "updated_at_tw": "2026-12-28 17:45:09",
+  "api_credits_remaining": 17979,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,9 +9,9 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-28 16:16:59",
-    "api_credits_remaining": 17982,
-    "pin_available_cnt": 3,
+    "last_odds_ok_tw": "2026-12-28 17:45:09",
+    "api_credits_remaining": 17979,
+    "pin_available_cnt": 4,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -304,16 +304,16 @@
       "home_spread": -4.5,
       "open_home_spread": -5.5,
       "total": 223.5,
-      "home_spread_odds": 0.89,
-      "away_spread_odds": 0.99,
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.93,
       "us_avg_spread": -4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.627,
-      "ml_implied_spread": -3.51,
-      "pin_age_min": 0.4,
-      "auto_verdict": "因為 對照去水等效 5+25，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 暴龍 讓分（5+25），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "暴龍 讓分（5+25）",
+      "ml_home_prob": 0.6239,
+      "ml_implied_spread": -3.42,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 暴龍:Trayce Jackson-Davis(Out)、暴龍:Scottie Barnes(Out) 新列缺陣、三分回歸修正(+1.4)、較首見基準移動 1.1 分，重算後空間 +3.7 分且護欄全過 → 建議留意【暴龍 讓分（4-75）】。",
+      "auto_rating_zh": "可碰",
+      "auto_pick_text": "暴龍 讓分（4-75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [],
@@ -323,8 +323,22 @@
         "away": []
       },
       "recent_eff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 98.2,
+          "net_rtg": -9.98,
+          "my_3pt_pct": 0.289,
+          "opp_3pt_pct": 0.398,
+          "three_pt_adj": 2.5
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.0,
+          "net_rtg": -10.0,
+          "my_3pt_pct": 0.296,
+          "opp_3pt_pct": 0.333,
+          "three_pt_adj": 1.12
+        }
       },
       "dual_hca": 2.32,
       "deep_ats_stats": {
@@ -353,19 +367,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798445819.0,
-          "tsTw": "12/28 16:16",
-          "effHome": -4.871,
+          "ts": 1798451109.8,
+          "tsTw": "12/28 17:45",
+          "effHome": -4.426,
           "spreadRaw": -4.5,
-          "spreadStr": "5+25",
-          "homeHk": 0.89,
-          "awayHk": 0.99,
-          "vigPct": 3.2,
+          "spreadStr": "4-75",
+          "homeHk": 0.95,
+          "awayHk": 0.93,
+          "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-28 16:16:59"
+      "updated_at_tw": "2026-12-28 17:45:09"
     },
     {
       "id": "401910208",
@@ -388,14 +402,14 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.7732,
       "ml_implied_spread": -8.29,
-      "pin_age_min": 0.4,
-      "auto_verdict": "因為 對照去水等效 10-50，但觸發「獨贏背離2.2、深盤防垃圾時間」 → 偏向 塞爾提克 讓分（10-50），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "塞爾提克 讓分（10-50）",
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 騎士:Jaylon Tyson(Out)、騎士:Nae'Qwan Tomlin(Out) 新列缺陣、三分回歸修正(-2.2)，重算後僅 0.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
+      "auto_pick_text": "騎士 受讓（+10-50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離2.2",
-        "深盤防垃圾時間"
+        "推薦側B2B",
+        "獨贏背離2.2"
       ],
       "tags": [
         "B2B",
@@ -407,8 +421,22 @@
         "away": []
       },
       "recent_eff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 105.1,
+          "net_rtg": 13.7,
+          "my_3pt_pct": 0.393,
+          "opp_3pt_pct": 0.351,
+          "three_pt_adj": -2.08
+        },
+        "away": {
+          "games": 5,
+          "pace": 98.0,
+          "net_rtg": 6.94,
+          "my_3pt_pct": 0.4,
+          "opp_3pt_pct": 0.393,
+          "three_pt_adj": 0.17
+        }
       },
       "dual_hca": 2.22,
       "deep_ats_stats": {
@@ -437,8 +465,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798445819.0,
-          "tsTw": "12/28 16:16",
+          "ts": 1798451109.8,
+          "tsTw": "12/28 17:45",
           "effHome": -10.203,
           "spreadRaw": -10.5,
           "spreadStr": "10-50",
@@ -449,7 +477,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-28 16:16:59"
+      "updated_at_tw": "2026-12-28 17:45:09"
     },
     {
       "id": "401910209",
@@ -461,24 +489,25 @@
       "away_zh": "勇士",
       "home_score": 0,
       "away_score": 0,
-      "odds_provider": "DraftKings",
-      "has_pinnacle": false,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": -9.5,
       "open_home_spread": -8.5,
-      "total": 218.5,
-      "home_spread_odds": 0.86,
-      "away_spread_odds": 0.96,
+      "total": 219.5,
+      "home_spread_odds": 0.92,
+      "away_spread_odds": 0.97,
       "us_avg_spread": -9.5,
-      "sharp_diff": null,
-      "ml_home_prob": 0.7679,
-      "ml_implied_spread": -8.08,
-      "pin_age_min": null,
-      "auto_verdict": "因為 較首見基準移動 1.3 分，但觸發「推薦側B2B、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+10+25），建議先觀望或查臨場新聞。",
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.7608,
+      "ml_implied_spread": -7.82,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 對照去水等效 10+75，但觸發「推薦側B2B、獨贏背離1.7、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+10+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "勇士 受讓（+10+25）",
+      "auto_pick_text": "勇士 受讓（+10+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
+        "獨贏背離1.7",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
@@ -513,32 +542,32 @@
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798433125.5,
-          "tsTw": "12/28 12:45",
-          "effHome": -8.538,
-          "spreadRaw": -8.5,
-          "spreadStr": "8.5",
-          "homeHk": 0.91,
-          "awayHk": 0.92,
-          "vigPct": 4.4,
-          "provider": "DraftKings",
-          "isPin": false
+          "ts": 1798451109.8,
+          "tsTw": "12/28 17:45",
+          "effHome": -9.685,
+          "spreadRaw": -9.5,
+          "spreadStr": "10+75",
+          "homeHk": 0.92,
+          "awayHk": 0.97,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
         },
         "t60": null,
         "closing": {
-          "ts": 1798445819.0,
-          "tsTw": "12/28 16:16",
-          "effHome": -9.877,
+          "ts": 1798451109.8,
+          "tsTw": "12/28 17:45",
+          "effHome": -9.685,
           "spreadRaw": -9.5,
-          "spreadStr": "10+25",
-          "homeHk": 0.86,
-          "awayHk": 0.96,
-          "vigPct": 4.8,
-          "provider": "DraftKings",
-          "isPin": false
+          "spreadStr": "10+75",
+          "homeHk": 0.92,
+          "awayHk": 0.97,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-28 16:16:59"
+      "updated_at_tw": "2026-12-28 17:45:09"
     },
     {
       "id": "401910210",
@@ -555,20 +584,19 @@
       "home_spread": -5.5,
       "open_home_spread": -5.5,
       "total": 230.0,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.9,
-      "us_avg_spread": -4.83,
-      "sharp_diff": -0.67,
-      "ml_home_prob": 0.6529,
-      "ml_implied_spread": -4.27,
-      "pin_age_min": 0.4,
-      "auto_verdict": "因為 Pinnacle 較美盤偏主 0.7 分，但觸發「推薦側B2B、歐美分歧0.7、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+5-50），建議先觀望或查臨場新聞。",
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.93,
+      "us_avg_spread": -5.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.659,
+      "ml_implied_spread": -4.45,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 對照去水等效 5-75，但觸發「推薦側B2B、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+5-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "灰狼 受讓（+5-50）",
+      "auto_pick_text": "灰狼 受讓（+5-75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
-        "歐美分歧0.7",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
@@ -617,19 +645,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798445819.0,
-          "tsTw": "12/28 16:16",
-          "effHome": -5.203,
+          "ts": 1798451109.8,
+          "tsTw": "12/28 17:45",
+          "effHome": -5.426,
           "spreadRaw": -5.5,
-          "spreadStr": "5-50",
-          "homeHk": 0.98,
-          "awayHk": 0.9,
+          "spreadStr": "5-75",
+          "homeHk": 0.95,
+          "awayHk": 0.93,
           "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-28 16:16:59"
+      "updated_at_tw": "2026-12-28 17:45:09"
     }
   ]
 }
