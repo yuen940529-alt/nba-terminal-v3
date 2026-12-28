@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-28 13:46:39",
-  "api_credits_remaining": 17988,
+  "updated_at_tw": "2026-12-28 14:48:30",
+  "api_credits_remaining": 17985,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-28 13:46:39",
-    "api_credits_remaining": 17988,
+    "last_odds_ok_tw": "2026-12-28 14:48:30",
+    "api_credits_remaining": 17985,
     "pin_available_cnt": 1,
     "srs_teams_cnt": 30
   },
@@ -304,21 +304,23 @@
       "home_spread": -5.5,
       "open_home_spread": -5.5,
       "total": 223.5,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.91,
-      "us_avg_spread": -5.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.6384,
-      "ml_implied_spread": -3.84,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 對照去水等效 5-50，但觸發「獨贏背離1.7」 → 偏向 暴龍 讓分（5-50），建議先觀望或查臨場新聞。",
+      "home_spread_odds": 1.02,
+      "away_spread_odds": 0.87,
+      "us_avg_spread": -4.83,
+      "sharp_diff": -0.67,
+      "ml_home_prob": 0.6297,
+      "ml_implied_spread": -3.59,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 Pinnacle 較美盤偏主 0.7 分，但觸發「獨贏背離1.9」 → 偏向 暴龍 讓分（5平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "暴龍 讓分（5-50）",
+      "auto_pick_text": "暴龍 讓分（5平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.7"
+        "獨贏背離1.9"
       ],
-      "tags": [],
+      "tags": [
+        "美盤較甜"
+      ],
       "fatigue_flags": [],
       "starters": {
         "home": [],
@@ -355,19 +357,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798436799.1,
-          "tsTw": "12/28 13:46",
-          "effHome": -5.241,
+          "ts": 1798440510.1,
+          "tsTw": "12/28 14:48",
+          "effHome": -4.944,
           "spreadRaw": -5.5,
-          "spreadStr": "5-50",
-          "homeHk": 0.98,
-          "awayHk": 0.91,
-          "vigPct": 2.9,
+          "spreadStr": "5平",
+          "homeHk": 1.02,
+          "awayHk": 0.87,
+          "vigPct": 3.0,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-28 13:46:39"
+      "updated_at_tw": "2026-12-28 14:48:30"
     },
     {
       "id": "401910208",
@@ -384,16 +386,16 @@
       "home_spread": -10.5,
       "open_home_spread": -10.5,
       "total": 222.5,
-      "home_spread_odds": 0.91,
-      "away_spread_odds": 0.91,
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.87,
       "us_avg_spread": -10.5,
       "sharp_diff": null,
       "ml_home_prob": 0.7745,
       "ml_implied_spread": -8.34,
       "pin_age_min": null,
-      "auto_verdict": "因為 對照去水等效 10.5，但觸發「獨贏背離2.2、深盤防垃圾時間」 → 偏向 塞爾提克 讓分（10.5），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 對照去水等效 10-50，但觸發「獨贏背離2.2、深盤防垃圾時間」 → 偏向 塞爾提克 讓分（10-50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "塞爾提克 讓分（10.5）",
+      "auto_pick_text": "塞爾提克 讓分（10-50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "獨贏背離2.2",
@@ -439,19 +441,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798436799.1,
-          "tsTw": "12/28 13:46",
-          "effHome": -10.5,
+          "ts": 1798440510.1,
+          "tsTw": "12/28 14:48",
+          "effHome": -10.198,
           "spreadRaw": -10.5,
-          "spreadStr": "10.5",
-          "homeHk": 0.91,
-          "awayHk": 0.91,
-          "vigPct": 4.7,
+          "spreadStr": "10-50",
+          "homeHk": 0.95,
+          "awayHk": 0.87,
+          "vigPct": 4.8,
           "provider": "DraftKings",
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-28 13:46:39"
+      "updated_at_tw": "2026-12-28 14:48:30"
     },
     {
       "id": "401910209",
@@ -528,8 +530,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798436799.1,
-          "tsTw": "12/28 13:46",
+          "ts": 1798440510.1,
+          "tsTw": "12/28 14:48",
           "effHome": -9.877,
           "spreadRaw": -9.5,
           "spreadStr": "10+25",
@@ -540,7 +542,7 @@
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-28 13:46:39"
+      "updated_at_tw": "2026-12-28 14:48:30"
     },
     {
       "id": "401910210",
@@ -554,24 +556,22 @@
       "away_score": 0,
       "odds_provider": "DraftKings",
       "has_pinnacle": false,
-      "home_spread": -5.5,
+      "home_spread": -4.5,
       "open_home_spread": -5.5,
       "total": 229.5,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.84,
-      "us_avg_spread": -5.5,
+      "home_spread_odds": 0.88,
+      "away_spread_odds": 0.93,
+      "us_avg_spread": -4.83,
       "sharp_diff": null,
-      "ml_home_prob": 0.6431,
-      "ml_implied_spread": -3.98,
+      "ml_home_prob": 0.6352,
+      "ml_implied_spread": -3.75,
       "pin_age_min": null,
-      "auto_verdict": "因為 對照去水等效 5平，但觸發「推薦側B2B、低水0.84、獨贏背離1.5、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+5平），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 對照去水等效 5+50，但觸發「推薦側B2B、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+5+50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "灰狼 受讓（+5平）",
+      "auto_pick_text": "灰狼 受讓（+5+50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
-        "低水0.84",
-        "獨贏背離1.5",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
@@ -620,19 +620,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798436799.1,
-          "tsTw": "12/28 13:46",
-          "effHome": -4.972,
-          "spreadRaw": -5.5,
-          "spreadStr": "5平",
-          "homeHk": 0.98,
-          "awayHk": 0.84,
-          "vigPct": 4.9,
+          "ts": 1798440510.1,
+          "tsTw": "12/28 14:48",
+          "effHome": -4.689,
+          "spreadRaw": -4.5,
+          "spreadStr": "5+50",
+          "homeHk": 0.88,
+          "awayHk": 0.93,
+          "vigPct": 5.0,
           "provider": "DraftKings",
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-28 13:46:39"
+      "updated_at_tw": "2026-12-28 14:48:30"
     }
   ]
 }
