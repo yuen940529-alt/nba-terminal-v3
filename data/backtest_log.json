@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-28 23:30:24",
+  "updated_at_tw": "2026-12-29 00:25:35",
   "bucket_summary": {
     "overall": {
       "n": 82,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798471824.8,
-          "tsTw": "12/28 23:30",
+          "ts": 1798475135.7,
+          "tsTw": "12/29 00:25",
           "effHome": -5.684,
           "spreadRaw": -5.5,
           "spreadStr": "6+75",
@@ -336,17 +336,19 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "灰狼 受讓（+6+75）",
-      "modelMargin": 1.14,
-      "edge": -4.54,
-      "edgeBucket": "3.5-4.8",
+      "modelMargin": -1.08,
+      "edge": -6.76,
+      "edgeBucket": ">4.8",
       "tags": [
         "B2B",
-        "主力GTD"
+        "主力GTD",
+        "異常偏差"
       ],
       "warnings": [
         "推薦側B2B",
         "主力GTD(2)",
-        "推薦側4天3戰"
+        "推薦側4天3戰",
+        "異常偏差(先查新聞)"
       ],
       "fatigueFlags": [
         "金塊4天3戰",
@@ -358,13 +360,13 @@
       "shadowModels": {
         "rawMargin": -1.45,
         "srsMargin": -0.12,
-        "srsNo3ptMargin": 1.84,
-        "srsHalf3ptMargin": 1.49,
-        "srs3ptMargin": 1.14,
-        "v3StyleMargin": -1.05,
-        "withDualHcaMargin": 0.83,
-        "withFatigueMargin": 1.14,
-        "withAtsMargin": 2.34
+        "srsNo3ptMargin": -0.38,
+        "srsHalf3ptMargin": -0.73,
+        "srs3ptMargin": -1.08,
+        "v3StyleMargin": -2.25,
+        "withDualHcaMargin": -1.39,
+        "withFatigueMargin": -1.08,
+        "withAtsMargin": 0.12
       },
       "atsShadowAdv": 1.2,
       "dualHca": 1.29,
@@ -390,7 +392,7 @@
           "three_pt_adj": -0.59
         }
       },
-      "injNewCount": 6,
+      "injNewCount": 3,
       "injLongTermCount": 1,
       "coreGtdCount": 2,
       "factors": [
@@ -408,9 +410,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "金塊-0.99 / 灰狼-2.95",
-          "impact": 1.96,
-          "note": "Spencer Jones(輪替-0.4|近2場) / DeMar DeRozan(輪替-0.6|近3場) / Terrence Shannon Jr.(輪替-0.7|近1場) / Bones Hyland(輪替-0.9|近2場)"
+          "valText": "金塊-0.99 / 灰狼-0.73",
+          "impact": -0.26,
+          "note": "Spencer Jones(輪替-0.4|近2場) / DeMar DeRozan(輪替-0.6|近3場) / Terrence Shannon Jr.(輪替-0.7|近1場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -425,8 +427,8 @@
           "note": "僅影子記帳 主6場/客5場"
         }
       ],
-      "summaryText": "因為 三分回歸修正(-0.7)，但觸發「推薦側B2B、主力GTD(2)、推薦側4天3戰」 → 偏向 灰狼 受讓（+6+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/28 23:30",
+      "summaryText": "因為 三分回歸修正(-0.7)，但觸發「推薦側B2B、主力GTD(2)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+6+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/29 00:25",
       "firstLockedAt": "12/28 13:46",
       "firstPickText": "灰狼 受讓（+5平）",
       "manualLock": false,
@@ -449,14 +451,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
       "spreadStr": "10+75",
-      "spreadEffHome": -9.648,
+      "spreadEffHome": -9.574,
       "firstSpread": "10+75",
       "firstEffHome": -9.685,
       "closingSpread": "10+75",
-      "closingEffHome": -9.648,
-      "clvHome": -0.037,
-      "clvForPick": 0.037,
-      "clvFromFirst": 0.037,
+      "closingEffHome": -9.574,
+      "clvHome": -0.111,
+      "clvForPick": 0.111,
+      "clvFromFirst": 0.111,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -473,23 +475,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798471824.8,
-          "tsTw": "12/28 23:30",
-          "effHome": -9.648,
+          "ts": 1798475135.7,
+          "tsTw": "12/29 00:25",
+          "effHome": -9.574,
           "spreadRaw": -9.5,
           "spreadStr": "10+75",
-          "homeHk": 0.93,
-          "awayHk": 0.97,
+          "homeHk": 0.94,
+          "awayHk": 0.96,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "10+75",
-      "fairEffHome": -9.648,
+      "fairEffHome": -9.574,
       "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.97,
+      "realJuiceHk": 0.96,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -499,7 +501,7 @@
       "pickIsHome": false,
       "pickText": "勇士 受讓（+10+75）",
       "modelMargin": 6.4,
-      "edge": -3.25,
+      "edge": -3.17,
       "edgeBucket": "2.2-3.5",
       "tags": [
         "B2B",
@@ -507,7 +509,7 @@
       ],
       "warnings": [
         "推薦側B2B",
-        "獨贏背離1.7",
+        "獨贏背離1.8",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -585,8 +587,8 @@
           "note": "僅影子記帳 主5場/客6場｜主深讓0%(1場)"
         }
       ],
-      "summaryText": "因為 三分回歸修正(-1.2)，但觸發「推薦側B2B、獨贏背離1.7、推薦側4天3戰」 → 偏向 勇士 受讓（+10+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/28 23:30",
+      "summaryText": "因為 三分回歸修正(-1.2)，但觸發「推薦側B2B、獨贏背離1.8、推薦側4天3戰」 → 偏向 勇士 受讓（+10+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/29 00:25",
       "firstLockedAt": "12/28 12:45",
       "firstPickText": "勇士 受讓（+8.5）",
       "manualLock": false,
@@ -633,8 +635,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798471824.8,
-          "tsTw": "12/28 23:30",
+          "ts": 1798475135.7,
+          "tsTw": "12/29 00:25",
           "effHome": -10.168,
           "spreadRaw": -10.5,
           "spreadStr": "10-25",
@@ -742,7 +744,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "12/28 23:30",
+      "lockedAt": "12/29 00:25",
       "firstLockedAt": "12/28 12:45",
       "firstPickText": "塞爾提克 讓分（10.5）",
       "manualLock": false,
@@ -764,15 +766,15 @@
       "homeZh": "暴龍",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "4-25",
-      "spreadEffHome": -4.148,
+      "spreadStr": "4平",
+      "spreadEffHome": -4.0,
       "firstSpread": "5.5",
       "firstEffHome": -5.518,
-      "closingSpread": "4-25",
-      "closingEffHome": -4.148,
-      "clvHome": -1.37,
-      "clvForPick": -1.37,
-      "clvFromFirst": -1.37,
+      "closingSpread": "4平",
+      "closingEffHome": -4.0,
+      "clvHome": -1.518,
+      "clvForPick": -1.518,
+      "clvFromFirst": -1.518,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -789,23 +791,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798471824.8,
-          "tsTw": "12/28 23:30",
-          "effHome": -4.148,
+          "ts": 1798475135.7,
+          "tsTw": "12/29 00:25",
+          "effHome": -4.0,
           "spreadRaw": -4.0,
-          "spreadStr": "4-25",
-          "homeHk": 0.93,
-          "awayHk": 0.97,
+          "spreadStr": "4平",
+          "homeHk": 0.95,
+          "awayHk": 0.95,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "4-25",
-      "fairEffHome": -4.148,
+      "fairSpreadDisplay": "4平",
+      "fairEffHome": -4.0,
       "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.95,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -813,13 +815,15 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": true,
-      "pickText": "暴龍 讓分（4-25）",
+      "pickText": "暴龍 讓分（4平）",
       "modelMargin": 8.12,
-      "edge": 3.97,
+      "edge": 4.12,
       "edgeBucket": "3.5-4.8",
-      "tags": [],
+      "tags": [
+        "大幅變盤"
+      ],
       "warnings": [
-        "歐美分歧0.5"
+        "逆向變盤1.5"
       ],
       "fatigueFlags": [],
       "steamSignal": false,
@@ -893,8 +897,8 @@
           "note": "僅影子記帳 主5場/客5場"
         }
       ],
-      "summaryText": "因為 三分回歸修正(+1.4)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 1.4 分，但觸發「歐美分歧0.5」 → 偏向 暴龍 讓分（4-25），建議先觀望或查臨場新聞。",
-      "lockedAt": "12/28 23:30",
+      "summaryText": "因為 三分回歸修正(+1.4)、較首見基準移動 1.5 分，但觸發「逆向變盤1.5」 → 偏向 暴龍 讓分（4平），建議先觀望或查臨場新聞。",
+      "lockedAt": "12/29 00:25",
       "firstLockedAt": "12/28 12:45",
       "firstPickText": "暴龍 讓分（5.5）",
       "manualLock": false,
