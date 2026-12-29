@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-30 00:35:50",
-  "api_credits_remaining": 17889,
+  "updated_at_tw": "2026-12-30 01:31:55",
+  "api_credits_remaining": 17886,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-30 00:35:50",
-    "api_credits_remaining": 17889,
+    "last_odds_ok_tw": "2026-12-30 01:31:55",
+    "api_credits_remaining": 17886,
     "pin_available_cnt": 9,
     "srs_teams_cnt": 30
   },
@@ -304,16 +304,16 @@
       "home_spread": -5.5,
       "open_home_spread": -4.5,
       "total": 234.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.95,
+      "home_spread_odds": 0.93,
+      "away_spread_odds": 0.98,
       "us_avg_spread": -5.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.6523,
-      "ml_implied_spread": -4.25,
+      "ml_home_prob": 0.6573,
+      "ml_implied_spread": -4.4,
       "pin_age_min": 0.4,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 老鷹 讓分（5.5），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 老鷹 讓分（6+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "老鷹 讓分（5.5）",
+      "auto_pick_text": "老鷹 讓分（6+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)",
@@ -374,19 +374,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": -5.5,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": -5.684,
           "spreadRaw": -5.5,
-          "spreadStr": "5.5",
-          "homeHk": 0.95,
-          "awayHk": 0.95,
-          "vigPct": 2.6,
+          "spreadStr": "6+75",
+          "homeHk": 0.93,
+          "awayHk": 0.98,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910212",
@@ -403,16 +403,16 @@
       "home_spread": -1.0,
       "open_home_spread": 1.5,
       "total": 203.0,
-      "home_spread_odds": 0.93,
-      "away_spread_odds": 0.97,
+      "home_spread_odds": 0.95,
+      "away_spread_odds": 0.95,
       "us_avg_spread": -1.5,
       "sharp_diff": 0.5,
-      "ml_home_prob": 0.5162,
-      "ml_implied_spread": -0.44,
+      "ml_home_prob": 0.5116,
+      "ml_implied_spread": -0.31,
       "pin_age_min": 0.4,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 魔術 受讓（+1-25），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「主力GTD(1)、推薦側4天3戰」 → 偏向 魔術 受讓（+1平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "魔術 受讓（+1-25）",
+      "auto_pick_text": "魔術 受讓（+1平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)",
@@ -475,19 +475,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": -1.148,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": -1.0,
           "spreadRaw": -1.0,
-          "spreadStr": "1-25",
-          "homeHk": 0.93,
-          "awayHk": 0.97,
+          "spreadStr": "1平",
+          "homeHk": 0.95,
+          "awayHk": 0.95,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910213",
@@ -580,8 +580,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
           "effHome": -8.556,
           "spreadRaw": -8.0,
           "spreadStr": "8.5",
@@ -592,7 +592,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910214",
@@ -608,17 +608,17 @@
       "has_pinnacle": true,
       "home_spread": 1.5,
       "open_home_spread": 1.5,
-      "total": 231.0,
-      "home_spread_odds": 0.99,
+      "total": 229.5,
+      "home_spread_odds": 1.0,
       "away_spread_odds": 0.91,
       "us_avg_spread": 1.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.4673,
-      "ml_implied_spread": 0.89,
+      "ml_home_prob": 0.4664,
+      "ml_implied_spread": 0.91,
       "pin_age_min": 0.4,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+2+50），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+2+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "獨行俠 受讓（+2+50）",
+      "auto_pick_text": "獨行俠 受讓（+2+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "異常偏差(先查新聞)"
@@ -676,19 +676,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": 1.796,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": 1.832,
           "spreadRaw": 1.5,
-          "spreadStr": "2+50",
-          "homeHk": 0.99,
+          "spreadStr": "2+25",
+          "homeHk": 1.0,
           "awayHk": 0.91,
-          "vigPct": 2.6,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910215",
@@ -711,7 +711,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.4081,
       "ml_implied_spread": 2.51,
-      "pin_age_min": 0.5,
+      "pin_age_min": 0.4,
       "auto_verdict": "因為 三分回歸修正(+0.7)、較首見基準移動 1.3 分，但觸發「主力GTD(2)、推薦側4天3戰」 → 偏向 灰熊 受讓（+3-50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "灰熊 受讓（+3-50）",
@@ -776,8 +776,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
           "effHome": 3.241,
           "spreadRaw": 3.5,
           "spreadStr": "3-50",
@@ -788,7 +788,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910216",
@@ -805,19 +805,19 @@
       "home_spread": -12.5,
       "open_home_spread": -12.5,
       "total": 226.5,
-      "home_spread_odds": 0.93,
-      "away_spread_odds": 0.98,
+      "home_spread_odds": 0.99,
+      "away_spread_odds": 0.92,
       "us_avg_spread": -12.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.8279,
-      "ml_implied_spread": -10.61,
-      "pin_age_min": 0.5,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.8209,
+      "ml_implied_spread": -10.29,
+      "pin_age_min": 0.4,
+      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "公鹿 受讓（+13+75）",
+      "auto_pick_text": "公鹿 受讓（+12-50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.9"
+        "獨贏背離2.2"
       ],
       "tags": [
         "深盤"
@@ -872,19 +872,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": -12.684,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": -12.242,
           "spreadRaw": -12.5,
-          "spreadStr": "13+75",
-          "homeHk": 0.93,
-          "awayHk": 0.98,
+          "spreadStr": "12-50",
+          "homeHk": 0.99,
+          "awayHk": 0.92,
           "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910217",
@@ -901,19 +901,19 @@
       "home_spread": -8.5,
       "open_home_spread": -6.5,
       "total": 221.5,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
+      "home_spread_odds": 0.97,
+      "away_spread_odds": 0.92,
       "us_avg_spread": -8.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.7377,
-      "ml_implied_spread": -6.99,
+      "ml_home_prob": 0.7362,
+      "ml_implied_spread": -6.93,
       "pin_age_min": 0.5,
-      "auto_verdict": "因為 三分回歸修正(+2.2)、較首見基準移動 1.9 分，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 三分回歸修正(+2.2)、較首見基準移動 1.8 分，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "拓荒者 讓分（8-75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.5",
+        "獨贏背離1.6",
         "主力GTD(1)",
         "推薦側4天3戰"
       ],
@@ -976,19 +976,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": -8.426,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": -8.315,
           "spreadRaw": -8.5,
           "spreadStr": "8-75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
-          "vigPct": 3.1,
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910218",
@@ -1004,23 +1004,20 @@
       "has_pinnacle": true,
       "home_spread": 9.5,
       "open_home_spread": 8.5,
-      "total": 231.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
+      "total": 232.0,
+      "home_spread_odds": 0.98,
+      "away_spread_odds": 0.91,
       "us_avg_spread": 9.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.2352,
-      "ml_implied_spread": 7.97,
+      "ml_home_prob": 0.2313,
+      "ml_implied_spread": 8.11,
       "pin_age_min": 0.5,
-      "auto_verdict": "因為 三分回歸修正(-2.2)、較首見基準移動 0.8 分，重算後僅 0.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 三分回歸修正(-2.2)、較首見基準移動 1.0 分，重算後僅 0.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "76人 讓分（10+75）",
+      "auto_pick_text": "國王 受讓（+10+50）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.5",
-        "主力GTD(2)",
-        "推薦側連客3",
-        "深盤防垃圾時間"
+        "主力GTD(2)"
       ],
       "tags": [
         "主力GTD",
@@ -1078,19 +1075,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
-          "effHome": 9.574,
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
+          "effHome": 9.759,
           "spreadRaw": 9.5,
-          "spreadStr": "10+75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
-          "vigPct": 3.1,
+          "spreadStr": "10+50",
+          "homeHk": 0.98,
+          "awayHk": 0.91,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     },
     {
       "id": "401910219",
@@ -1106,13 +1103,13 @@
       "has_pinnacle": true,
       "home_spread": 3.0,
       "open_home_spread": 1.5,
-      "total": 226.5,
+      "total": 225.0,
       "home_spread_odds": 0.94,
       "away_spread_odds": 0.94,
       "us_avg_spread": 2.83,
       "sharp_diff": 0.17,
-      "ml_home_prob": 0.4256,
-      "ml_implied_spread": 2.03,
+      "ml_home_prob": 0.4246,
+      "ml_implied_spread": 2.05,
       "pin_age_min": 0.5,
       "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(1)」 → 偏向 湖人 受讓（+3平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
@@ -1176,8 +1173,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798562150.5,
-          "tsTw": "12/30 00:35",
+          "ts": 1798565515.7,
+          "tsTw": "12/30 01:31",
           "effHome": 3.0,
           "spreadRaw": 3.0,
           "spreadStr": "3平",
@@ -1188,7 +1185,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 00:35:50"
+      "updated_at_tw": "2026-12-30 01:31:55"
     }
   ]
 }
