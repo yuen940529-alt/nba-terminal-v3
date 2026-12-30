@@ -12660,55 +12660,56 @@
       ]
     },
     "401910220": {
-      "sig": "-9.5|11.1|avoid|活塞 讓分（10+75）|活塞:Jalen Duren(Out),活塞:John Collins(Out),活塞:Taurean Prince(Out),鵜鶘:Saddiq Bey(Out)|鵜鶘:Michael Porter Jr.||",
-      "saved_ts": 1798666004.3,
+      "sig": "-10.5|12.7|wait|活塞 讓分（11+50）|活塞:Jalen Duren(Out),活塞:John Collins(Out),活塞:Taurean Prince(Out),鵜鶘:Michael Porter Jr.(Out),鵜鶘:Saddiq Bey(Out)|||",
+      "saved_ts": 1798669683.2,
       "is_pregame": true,
-      "spread": -9.5,
-      "eval_home": -9.611,
+      "spread": -10.5,
+      "eval_home": -10.759,
       "fav_side": "home",
-      "disp_str": "10+75",
+      "disp_str": "11+50",
       "nv": {
-        "fair_home_spread": -9.611,
+        "fair_home_spread": -10.759,
         "fair_fav": "home",
-        "fair_mag_str": "10+75",
-        "vig_pct": 2.8
+        "fair_mag_str": "11+50",
+        "vig_pct": 2.9
       },
       "open_spread": -9.5,
-      "move_diff": -0.22,
-      "fair_txt": "活塞 讓 10+75",
-      "model_margin": 11.08,
-      "edge": 1.47,
-      "edge_bucket": "<1.5",
-      "rating": "avoid",
-      "rating_zh": "不可碰",
+      "move_diff": -1.37,
+      "fair_txt": "活塞 讓 11+50",
+      "model_margin": 12.69,
+      "edge": 1.93,
+      "edge_bucket": "1.5-2.2",
+      "rating": "wait",
+      "rating_zh": "觀望",
       "side_key": "home_fav",
       "side_type": "讓分",
       "is_fav": true,
       "pick_home": true,
-      "pick_text": "活塞 讓分（10+75）",
-      "real_juice_hk": 0.93,
+      "pick_text": "活塞 讓分（11+50）",
+      "real_juice_hk": 0.91,
       "tags": [
-        "主力GTD",
+        "輪替GTD",
         "深盤"
       ],
       "risk_flags": [
-        "主力GTD(1)",
+        "獨贏背離1.6",
         "深盤防垃圾時間"
       ],
       "fatigue_flags": [
         "鵜鶘連客第3戰"
       ],
       "tolerance_mode": "觸發護欄・降級觀望",
-      "verdict": "因為 對照去水等效 10+75，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "verdict": "因為 鵜鶘:Michael Porter Jr.(Out) 新列缺陣、較首見基準移動 1.4 分，但觸發「獨贏背離1.6、深盤防垃圾時間」 → 偏向 活塞 讓分（11+50），建議先觀望或查臨場新聞。",
       "inj_out_flat": [
         "活塞:Jalen Duren(Out)",
         "活塞:John Collins(Out)",
         "活塞:Taurean Prince(Out)",
+        "鵜鶘:Michael Porter Jr.(Out)",
         "鵜鶘:Saddiq Bey(Out)"
       ],
-      "inj_new_count": 2,
+      "inj_new_count": 3,
       "inj_lt_count": 2,
-      "core_gtd_count": 1,
+      "core_gtd_count": 0,
       "starters_home": [],
       "starters_away": [],
       "recent_eff": {
@@ -12756,14 +12757,14 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
-          "effHome": -9.611,
-          "spreadRaw": -9.5,
-          "spreadStr": "10+75",
-          "homeHk": 0.93,
-          "awayHk": 0.96,
-          "vigPct": 2.8,
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
+          "effHome": -10.759,
+          "spreadRaw": -10.5,
+          "spreadStr": "11+50",
+          "homeHk": 0.91,
+          "awayHk": 0.98,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
@@ -12771,13 +12772,13 @@
       "shadow_models": {
         "rawMargin": 8.2,
         "srsMargin": 10.27,
-        "srsNo3ptMargin": 10.55,
-        "srsHalf3ptMargin": 10.82,
-        "srs3ptMargin": 11.08,
-        "v3StyleMargin": 7.4,
-        "withDualHcaMargin": 11.09,
-        "withFatigueMargin": 11.68,
-        "withAtsMargin": 12.07
+        "srsNo3ptMargin": 12.16,
+        "srsHalf3ptMargin": 12.43,
+        "srs3ptMargin": 12.69,
+        "v3StyleMargin": 7.8,
+        "withDualHcaMargin": 12.7,
+        "withFatigueMargin": 13.29,
+        "withAtsMargin": 13.68
       },
       "ats_shadow_adv": 0.99,
       "factors": [
@@ -12795,9 +12796,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "活塞-1.25 / 鵜鶘-1.53",
-          "impact": 0.28,
-          "note": "John Collins(主力-1.3|近4場) / Saddiq Bey(輪替-1.5|近5場)"
+          "valText": "活塞-1.25 / 鵜鶘-3.14",
+          "impact": 1.89,
+          "note": "John Collins(主力-1.3|近4場) / Michael Porter Jr.(主力-1.6|近5場) / Saddiq Bey(輪替-1.5|近5場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -12814,33 +12815,33 @@
       ]
     },
     "401910221": {
-      "sig": "-8.0|11.8|wait|暴龍 讓分（8-25）|暴龍:Scottie Barnes(Out),暴龍:Trayce Jackson-Davis(Out),暴龍:Kawhi Leonard(Out),巫師:Draymond Green(Out),巫師:Will Riley(Out),巫師:Kyshawn George(Out),巫師:Kristaps Porzingis(Out)|暴龍:Immanuel Quickley||",
-      "saved_ts": 1798666005.0,
+      "sig": "-8.0|11.8|wait|暴龍 讓分（8.5）|暴龍:Scottie Barnes(Out),暴龍:Trayce Jackson-Davis(Out),暴龍:Kawhi Leonard(Out),巫師:Draymond Green(Out),巫師:Will Riley(Out),巫師:Kyshawn George(Out),巫師:Kristaps Porzingis(Out)|暴龍:Immanuel Quickley||",
+      "saved_ts": 1798669683.7,
       "is_pregame": true,
       "spread": -8.0,
-      "eval_home": -8.184,
+      "eval_home": -8.443,
       "fav_side": "home",
-      "disp_str": "8-25",
+      "disp_str": "8.5",
       "nv": {
-        "fair_home_spread": -8.184,
+        "fair_home_spread": -8.443,
         "fair_fav": "home",
-        "fair_mag_str": "8-25",
-        "vig_pct": 2.3
+        "fair_mag_str": "8.5",
+        "vig_pct": 2.7
       },
       "open_spread": -8.5,
-      "move_diff": -0.17,
-      "fair_txt": "暴龍 讓 8-25",
+      "move_diff": -0.43,
+      "fair_txt": "暴龍 讓 8.5",
       "model_margin": 11.83,
-      "edge": 3.65,
-      "edge_bucket": "3.5-4.8",
+      "edge": 3.39,
+      "edge_bucket": "2.2-3.5",
       "rating": "wait",
       "rating_zh": "觀望",
       "side_key": "home_fav",
       "side_type": "讓分",
       "is_fav": true,
       "pick_home": true,
-      "pick_text": "暴龍 讓分（8-25）",
-      "real_juice_hk": 0.93,
+      "pick_text": "暴龍 讓分（8.5）",
+      "real_juice_hk": 0.89,
       "tags": [
         "主力GTD"
       ],
@@ -12850,7 +12851,7 @@
       ],
       "fatigue_flags": [],
       "tolerance_mode": "觸發護欄・降級觀望",
-      "verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5、主力GTD(1)」 → 偏向 暴龍 讓分（8-25），建議先觀望或查臨場新聞。",
+      "verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5、主力GTD(1)」 → 偏向 暴龍 讓分（8.5），建議先觀望或查臨場新聞。",
       "inj_out_flat": [
         "暴龍:Scottie Barnes(Out)",
         "暴龍:Trayce Jackson-Davis(Out)",
@@ -12910,14 +12911,14 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
-          "effHome": -8.184,
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
+          "effHome": -8.443,
           "spreadRaw": -8.0,
-          "spreadStr": "8-25",
-          "homeHk": 0.93,
-          "awayHk": 0.98,
-          "vigPct": 2.3,
+          "spreadStr": "8.5",
+          "homeHk": 0.89,
+          "awayHk": 1.01,
+          "vigPct": 2.7,
           "provider": "Pinnacle",
           "isPin": true
         }
@@ -12969,7 +12970,7 @@
     },
     "401910222": {
       "sig": "13.0|-6.5|wait|公牛 受讓（+13+25）|公牛:Jalen Smith(Out),塞爾提克:Devin Carter(Out)|公牛:Nic Claxton||",
-      "saved_ts": 1798666005.6,
+      "saved_ts": 1798669684.3,
       "is_pregame": true,
       "spread": 13.0,
       "eval_home": 12.816,
@@ -13065,8 +13066,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
           "effHome": 12.816,
           "spreadRaw": 13.0,
           "spreadStr": "13+25",
@@ -13123,8 +13124,8 @@
       ]
     },
     "401910223": {
-      "sig": "-4.0|8.0|wait|太陽 讓分（4-25）|太陽:Dillon Brooks(Out),太陽:Koa Peat(Out),太陽:Mark Williams(Out),76人:Joel Embiid(Out),76人:LeBron James(Out),76人:Ariel Hukporti(Out)|||",
-      "saved_ts": 1798666006.1,
+      "sig": "-4.0|8.0|playable|太陽 讓分（4-25）|太陽:Dillon Brooks(Out),太陽:Koa Peat(Out),太陽:Mark Williams(Out),76人:Joel Embiid(Out),76人:LeBron James(Out),76人:Ariel Hukporti(Out)|||",
+      "saved_ts": 1798669685.2,
       "is_pregame": true,
       "spread": -4.0,
       "eval_home": -4.148,
@@ -13142,8 +13143,8 @@
       "model_margin": 8.0,
       "edge": 3.85,
       "edge_bucket": "3.5-4.8",
-      "rating": "wait",
-      "rating_zh": "觀望",
+      "rating": "playable",
+      "rating_zh": "可碰",
       "side_key": "home_fav",
       "side_type": "讓分",
       "is_fav": true,
@@ -13153,16 +13154,14 @@
       "tags": [
         "B2B"
       ],
-      "risk_flags": [
-        "歐美分歧0.5"
-      ],
+      "risk_flags": [],
       "fatigue_flags": [
         "76人4天3戰",
         "76人6天4戰",
         "76人連客第4戰"
       ],
-      "tolerance_mode": "觸發護欄・降級觀望",
-      "verdict": "因為 三分回歸修正(+1.8)、Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5」 → 偏向 太陽 讓分（4-25），建議先觀望或查臨場新聞。",
+      "tolerance_mode": "甜蜜區 2.2~4.8 且無護欄警報",
+      "verdict": "因為 三分回歸修正(+1.8)，重算後空間 +3.9 分且護欄全過 → 建議留意【太陽 讓分（4-25）】。",
       "inj_out_flat": [
         "太陽:Dillon Brooks(Out)",
         "太陽:Koa Peat(Out)",
@@ -13221,8 +13220,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
           "effHome": -4.148,
           "spreadRaw": -4.0,
           "spreadStr": "4-25",
@@ -13280,7 +13279,7 @@
     },
     "401910224": {
       "sig": "5.0|-2.6|playable|爵士 受讓（+5平）|爵士:Jusuf Nurkic(Out),爵士:Josh Green(Out),爵士:Darryn Peterson(Out),尼克:Miles McBride(Out),尼克:Mohamed Diawara(Out)|||",
-      "saved_ts": 1798666007.0,
+      "saved_ts": 1798669686.0,
       "is_pregame": true,
       "spread": 5.0,
       "eval_home": 5.0,
@@ -13370,8 +13369,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
           "effHome": 5.0,
           "spreadRaw": 5.0,
           "spreadStr": "5平",
@@ -13428,24 +13427,24 @@
       ]
     },
     "401910225": {
-      "sig": "4.5|0.7|wait|勇士 受讓（+5+75）|勇士:De'Anthony Melton(Out),勇士:Stephen Curry(Out),勇士:Anthony Davis(Out),火箭:Kevin Durant(Out)|火箭:Alperen Sengun,火箭:Tari Eason||",
-      "saved_ts": 1798666007.8,
+      "sig": "4.5|2.1|wait|勇士 受讓（+4-75）|勇士:De'Anthony Melton(Out),勇士:Stephen Curry(Out),勇士:Anthony Davis(Out),火箭:Fred VanVleet(Out),火箭:Kevin Durant(Out)|火箭:Tari Eason,火箭:Alperen Sengun||",
+      "saved_ts": 1798669686.6,
       "is_pregame": true,
       "spread": 4.5,
-      "eval_home": 4.611,
+      "eval_home": 4.426,
       "fav_side": "away",
-      "disp_str": "5+75",
+      "disp_str": "4-75",
       "nv": {
-        "fair_home_spread": 4.611,
+        "fair_home_spread": 4.426,
         "fair_fav": "away",
-        "fair_mag_str": "5+75",
-        "vig_pct": 2.8
+        "fair_mag_str": "4-75",
+        "vig_pct": 3.1
       },
       "open_spread": 6.5,
-      "move_diff": -2.65,
-      "fair_txt": "火箭 讓 5+75",
-      "model_margin": 0.66,
-      "edge": 5.27,
+      "move_diff": -2.83,
+      "fair_txt": "火箭 讓 4-75",
+      "model_margin": 2.14,
+      "edge": 6.57,
       "edge_bucket": ">4.8",
       "rating": "wait",
       "rating_zh": "觀望",
@@ -13453,8 +13452,8 @@
       "side_type": "受讓",
       "is_fav": false,
       "pick_home": true,
-      "pick_text": "勇士 受讓（+5+75）",
-      "real_juice_hk": 0.96,
+      "pick_text": "勇士 受讓（+4-75）",
+      "real_juice_hk": 0.93,
       "tags": [
         "B2B",
         "大幅變盤",
@@ -13472,14 +13471,15 @@
         "勇士6天4戰"
       ],
       "tolerance_mode": "觸發護欄・降級觀望",
-      "verdict": "因為 火箭:Kevin Durant(Out) 新列缺陣、三分回歸修正(+1.8)、較首見基準移動 2.6 分，但觸發「主力GTD(2)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+5+75），建議先觀望或查臨場新聞。",
+      "verdict": "因為 火箭:Fred VanVleet(Out) 新列缺陣、三分回歸修正(+1.8)、較首見基準移動 2.8 分，但觸發「主力GTD(2)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+4-75），建議先觀望或查臨場新聞。",
       "inj_out_flat": [
         "勇士:De'Anthony Melton(Out)",
         "勇士:Stephen Curry(Out)",
         "勇士:Anthony Davis(Out)",
+        "火箭:Fred VanVleet(Out)",
         "火箭:Kevin Durant(Out)"
       ],
-      "inj_new_count": 2,
+      "inj_new_count": 3,
       "inj_lt_count": 2,
       "core_gtd_count": 2,
       "starters_home": [],
@@ -13529,14 +13529,14 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798666002.9,
-          "tsTw": "12/31 05:26",
-          "effHome": 4.611,
+          "ts": 1798669682.0,
+          "tsTw": "12/31 06:28",
+          "effHome": 4.426,
           "spreadRaw": 4.5,
-          "spreadStr": "5+75",
-          "homeHk": 0.96,
-          "awayHk": 0.93,
-          "vigPct": 2.8,
+          "spreadStr": "4-75",
+          "homeHk": 0.93,
+          "awayHk": 0.95,
+          "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
@@ -13544,13 +13544,13 @@
       "shadow_models": {
         "rawMargin": -0.93,
         "srsMargin": -1.15,
-        "srsNo3ptMargin": -1.15,
-        "srsHalf3ptMargin": -0.24,
-        "srs3ptMargin": 0.66,
-        "v3StyleMargin": -1.73,
-        "withDualHcaMargin": 0.29,
-        "withFatigueMargin": 0.16,
-        "withAtsMargin": 0.8
+        "srsNo3ptMargin": 0.33,
+        "srsHalf3ptMargin": 1.24,
+        "srs3ptMargin": 2.14,
+        "v3StyleMargin": -1.33,
+        "withDualHcaMargin": 1.77,
+        "withFatigueMargin": 1.64,
+        "withAtsMargin": 2.28
       },
       "ats_shadow_adv": 0.14,
       "factors": [
@@ -13568,9 +13568,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "勇士-2.55 / 火箭-2.55",
-          "impact": 0.0,
-          "note": "Stephen Curry(主力-2.5|近3場) / Kevin Durant(主力-2.5|近5場)"
+          "valText": "勇士-2.55 / 火箭-4.03",
+          "impact": 1.48,
+          "note": "Stephen Curry(主力-2.5|近3場) / Fred VanVleet(主力-1.5|近5場) / Kevin Durant(主力-2.5|近5場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -18245,22 +18245,18 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
-        "effHome": -9.611,
-        "spreadRaw": -9.5,
-        "spreadStr": "10+75",
-        "homeHk": 0.93,
-        "awayHk": 0.96,
-        "vigPct": 2.8,
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
+        "effHome": -10.759,
+        "spreadRaw": -10.5,
+        "spreadStr": "11+50",
+        "homeHk": 0.91,
+        "awayHk": 0.98,
+        "vigPct": 2.9,
         "provider": "Pinnacle",
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          -8.741
-        ],
         [
           1798633824.2,
           -8.741
@@ -18304,6 +18300,10 @@
         [
           1798666002.9,
           -9.611
+        ],
+        [
+          1798669682.0,
+          -10.759
         ]
       ]
     },
@@ -18322,22 +18322,18 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
-        "effHome": -8.184,
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
+        "effHome": -8.443,
         "spreadRaw": -8.0,
-        "spreadStr": "8-25",
-        "homeHk": 0.93,
-        "awayHk": 0.98,
-        "vigPct": 2.3,
+        "spreadStr": "8.5",
+        "homeHk": 0.89,
+        "awayHk": 1.01,
+        "vigPct": 2.7,
         "provider": "Pinnacle",
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          -8.017
-        ],
         [
           1798633824.2,
           -8.056
@@ -18381,6 +18377,10 @@
         [
           1798666002.9,
           -8.184
+        ],
+        [
+          1798669682.0,
+          -8.443
         ]
       ]
     },
@@ -18399,8 +18399,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
         "effHome": 12.816,
         "spreadRaw": 13.0,
         "spreadStr": "13+25",
@@ -18411,10 +18411,6 @@
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          11.726
-        ],
         [
           1798633824.2,
           12.074
@@ -18458,6 +18454,10 @@
         [
           1798666002.9,
           12.816
+        ],
+        [
+          1798669682.0,
+          12.816
         ]
       ]
     },
@@ -18476,8 +18476,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
         "effHome": -4.148,
         "spreadRaw": -4.0,
         "spreadStr": "4-25",
@@ -18488,10 +18488,6 @@
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          -3.84
-        ],
         [
           1798633824.2,
           -3.982
@@ -18535,6 +18531,10 @@
         [
           1798666002.9,
           -4.148
+        ],
+        [
+          1798669682.0,
+          -4.148
         ]
       ]
     },
@@ -18553,8 +18553,8 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
         "effHome": 5.0,
         "spreadRaw": 5.0,
         "spreadStr": "5平",
@@ -18565,10 +18565,6 @@
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          5.611
-        ],
         [
           1798633824.2,
           5.759
@@ -18612,6 +18608,10 @@
         [
           1798666002.9,
           5.0
+        ],
+        [
+          1798669682.0,
+          5.0
         ]
       ]
     },
@@ -18630,22 +18630,18 @@
       },
       "t60": null,
       "closing": {
-        "ts": 1798666002.9,
-        "tsTw": "12/31 05:26",
-        "effHome": 4.611,
+        "ts": 1798669682.0,
+        "tsTw": "12/31 06:28",
+        "effHome": 4.426,
         "spreadRaw": 4.5,
-        "spreadStr": "5+75",
-        "homeHk": 0.96,
-        "awayHk": 0.93,
-        "vigPct": 2.8,
+        "spreadStr": "4-75",
+        "homeHk": 0.93,
+        "awayHk": 0.95,
+        "vigPct": 3.1,
         "provider": "Pinnacle",
         "isPin": true
       },
       "history": [
-        [
-          1798630137.6,
-          7.047
-        ],
         [
           1798633824.2,
           7.259
@@ -18689,6 +18685,10 @@
         [
           1798666002.9,
           4.611
+        ],
+        [
+          1798669682.0,
+          4.426
         ]
       ]
     }
@@ -21950,15 +21950,15 @@
     "done_401910214": 1798605272.4194186,
     "done_401910217": 1798608758.23442,
     "done_401910218": 1798608758.23442,
-    "upd_401910220": 1798662587.256774,
-    "upd_401910221": 1798662587.256774,
+    "upd_401910220": 1798669682.0048265,
+    "upd_401910221": 1798669682.0048265,
     "upd_401910222": 1798662587.256774,
-    "upd_401910223": 1798662587.256774,
+    "upd_401910223": 1798669682.0048265,
     "upd_401910224": 1798662587.256774,
-    "upd_401910225": 1798666002.9103293
+    "upd_401910225": 1798669682.0048265
   },
-  "last_odds_fetch": 1798666002.9103293,
-  "last_odds_ok_tw": "2026-12-31 05:26:42",
+  "last_odds_fetch": 1798669682.0048265,
+  "last_odds_ok_tw": "2026-12-31 06:28:02",
   "odds_cache": {
     "9a72878e17a23550f37b45ef493181a6": {
       "id": "9a72878e17a23550f37b45ef493181a6",
@@ -21971,51 +21971,51 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -400
+                  "price": -480
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": 315
+                  "price": 370
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -112,
-                  "point": -9.5
+                  "price": -110,
+                  "point": -10.5
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": -108,
-                  "point": 9.5
+                  "price": -110,
+                  "point": 10.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -105,
-                  "point": 218.5
+                  "price": -114,
+                  "point": 216.5
                 },
                 {
                   "name": "Under",
-                  "price": -115,
-                  "point": 218.5
+                  "price": -106,
+                  "point": 216.5
                 }
               ]
             }
@@ -22024,51 +22024,51 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -397
+                  "price": -450
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": 313
+                  "price": 349
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -113,
-                  "point": -9.5
+                  "price": -110,
+                  "point": -10.5
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": -107,
-                  "point": 9.5
+                  "price": -110,
+                  "point": 10.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -113,
-                  "point": 217.5
+                  "price": -112,
+                  "point": 216.5
                 },
                 {
                   "name": "Under",
-                  "price": -107,
-                  "point": 217.5
+                  "price": -108,
+                  "point": 216.5
                 }
               ]
             }
@@ -22077,51 +22077,51 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -375
+                  "price": -450
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": 310
+                  "price": 360
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
                   "price": -110,
-                  "point": -9.5
+                  "point": -10.5
                 },
                 {
                   "name": "New Orleans Pelicans",
                   "price": -108,
-                  "point": 9.5
+                  "point": 10.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -112,
-                  "point": 217.5
+                  "price": -110,
+                  "point": 216.5
                 },
                 {
                   "name": "Under",
-                  "price": -105,
-                  "point": 217.5
+                  "price": -108,
+                  "point": 216.5
                 }
               ]
             }
@@ -22130,51 +22130,51 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -390
+                  "price": -450
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": 314
+                  "price": 356
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Detroit Pistons",
-                  "price": -108,
-                  "point": -9.5
+                  "price": -110,
+                  "point": -10.5
                 },
                 {
                   "name": "New Orleans Pelicans",
-                  "price": -104,
-                  "point": 9.5
+                  "price": -102,
+                  "point": 10.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -111,
-                  "point": 217.5
+                  "price": -103,
+                  "point": 216.5
                 },
                 {
                   "name": "Under",
-                  "price": -103,
-                  "point": 217.5
+                  "price": -111,
+                  "point": 216.5
                 }
               ]
             }
@@ -22193,25 +22193,25 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -320
+                  "price": -330
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": 260
+                  "price": 265
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -22227,16 +22227,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -110,
+                  "price": -115,
                   "point": 217.5
                 },
                 {
                   "name": "Under",
-                  "price": -110,
+                  "price": -105,
                   "point": 217.5
                 }
               ]
@@ -22246,25 +22246,25 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -311
+                  "price": -313
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": 252
+                  "price": 253
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
@@ -22280,16 +22280,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:31Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -105,
+                  "price": -107,
                   "point": 218.5
                 },
                 {
                   "name": "Under",
-                  "price": -115,
+                  "price": -113,
                   "point": 218.5
                 }
               ]
@@ -22299,41 +22299,41 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -300
+                  "price": -325
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": 250
+                  "price": 260
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -108,
+                  "price": -105,
                   "point": -8.5
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": -110,
+                  "price": -112,
                   "point": 8.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -22352,50 +22352,50 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -295
+                  "price": -305
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": 254
+                  "price": 262
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Toronto Raptors",
-                  "price": -108,
+                  "price": -112,
                   "point": -8.0
                 },
                 {
                   "name": "Washington Wizards",
-                  "price": -102,
+                  "price": 101,
                   "point": 8.0
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -108,
+                  "price": -110,
                   "point": 218.0
                 },
                 {
                   "name": "Under",
-                  "price": -104,
+                  "price": -102,
                   "point": 218.0
                 }
               ]
@@ -22415,25 +22415,25 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
-                  "price": -620
+                  "price": -650
                 },
                 {
                   "name": "Chicago Bulls",
-                  "price": 460
+                  "price": 480
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -22449,16 +22449,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -110,
+                  "price": -108,
                   "point": 226.5
                 },
                 {
                   "name": "Under",
-                  "price": -110,
+                  "price": -112,
                   "point": 226.5
                 }
               ]
@@ -22468,11 +22468,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -22486,7 +22486,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -22502,7 +22502,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -22521,15 +22521,15 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
-                  "price": -600
+                  "price": -625
                 },
                 {
                   "name": "Chicago Bulls",
@@ -22539,11 +22539,11 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
-                  "price": -112,
+                  "price": -115,
                   "point": -12.5
                 },
                 {
@@ -22555,16 +22555,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -108,
+                  "price": -105,
                   "point": 226.5
                 },
                 {
                   "name": "Under",
-                  "price": -110,
+                  "price": -112,
                   "point": 226.5
                 }
               ]
@@ -22574,11 +22574,11 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -22592,7 +22592,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Boston Celtics",
@@ -22608,7 +22608,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -22637,11 +22637,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22655,7 +22655,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22671,17 +22671,17 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -106,
-                  "point": 225.5
+                  "price": -114,
+                  "point": 224.5
                 },
                 {
                   "name": "Under",
-                  "price": -114,
-                  "point": 225.5
+                  "price": -106,
+                  "point": 224.5
                 }
               ]
             }
@@ -22690,11 +22690,11 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22702,38 +22702,38 @@
                 },
                 {
                   "name": "Utah Jazz",
-                  "price": 170
+                  "price": 175
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
-                  "price": -102,
+                  "price": -105,
                   "point": -5.5
                 },
                 {
                   "name": "Utah Jazz",
-                  "price": -118,
+                  "price": -115,
                   "point": 5.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -112,
+                  "price": -110,
                   "point": 224.5
                 },
                 {
                   "name": "Under",
-                  "price": -105,
+                  "price": -108,
                   "point": 224.5
                 }
               ]
@@ -22743,11 +22743,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22761,7 +22761,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22777,16 +22777,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -114,
+                  "price": -110,
                   "point": 224.5
                 },
                 {
                   "name": "Under",
-                  "price": -106,
+                  "price": -110,
                   "point": 224.5
                 }
               ]
@@ -22796,25 +22796,25 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
-                  "price": -197
+                  "price": -198
                 },
                 {
                   "name": "Utah Jazz",
-                  "price": 179
+                  "price": 180
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "New York Knicks",
@@ -22830,16 +22830,16 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -105,
+                  "price": 100,
                   "point": 225.0
                 },
                 {
                   "name": "Under",
-                  "price": -107,
+                  "price": -113,
                   "point": 225.0
                 }
               ]
@@ -22859,11 +22859,11 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
@@ -22877,7 +22877,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
@@ -22893,7 +22893,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -22912,11 +22912,11 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
@@ -22930,7 +22930,7 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
@@ -22946,7 +22946,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -22965,15 +22965,15 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
-                  "price": 145
+                  "price": 140
                 },
                 {
                   "name": "Phoenix Suns",
@@ -22983,32 +22983,32 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
-                  "price": -112,
-                  "point": 4.5
+                  "price": -102,
+                  "point": 3.5
                 },
                 {
                   "name": "Phoenix Suns",
-                  "price": -108,
-                  "point": -4.5
+                  "price": -118,
+                  "point": -3.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -105,
+                  "price": -108,
                   "point": 221.5
                 },
                 {
                   "name": "Under",
-                  "price": -112,
+                  "price": -110,
                   "point": 221.5
                 }
               ]
@@ -23018,25 +23018,25 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
-                  "price": 148
+                  "price": 150
                 },
                 {
                   "name": "Phoenix Suns",
-                  "price": -165
+                  "price": -163
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Philadelphia 76ers",
@@ -23052,7 +23052,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -23081,25 +23081,25 @@
         {
           "key": "fanduel",
           "title": "FanDuel",
-          "last_update": "2026-12-30T21:26:38Z",
+          "last_update": "2026-12-30T22:27:54Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": 152
+                  "price": 148
                 },
                 {
                   "name": "Houston Rockets",
-                  "price": -180
+                  "price": -176
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
@@ -23115,7 +23115,7 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:38Z",
+              "last_update": "2026-12-30T22:27:54Z",
               "outcomes": [
                 {
                   "name": "Over",
@@ -23134,51 +23134,51 @@
         {
           "key": "draftkings",
           "title": "DraftKings",
-          "last_update": "2026-12-30T21:26:32Z",
+          "last_update": "2026-12-30T22:26:49Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": 144
+                  "price": 146
                 },
                 {
                   "name": "Houston Rockets",
-                  "price": -171
+                  "price": -174
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": -106,
+                  "price": -112,
                   "point": 4.5
                 },
                 {
                   "name": "Houston Rockets",
-                  "price": -114,
+                  "price": -108,
                   "point": -4.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:32Z",
+              "last_update": "2026-12-30T22:26:49Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -110,
-                  "point": 218.5
+                  "price": -115,
+                  "point": 219.5
                 },
                 {
                   "name": "Under",
-                  "price": -110,
-                  "point": 218.5
+                  "price": -105,
+                  "point": 219.5
                 }
               ]
             }
@@ -23187,11 +23187,11 @@
         {
           "key": "betmgm",
           "title": "BetMGM",
-          "last_update": "2026-12-30T21:26:18Z",
+          "last_update": "2026-12-30T22:28:01Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
@@ -23205,11 +23205,11 @@
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": -108,
+                  "price": -110,
                   "point": 4.5
                 },
                 {
@@ -23221,17 +23221,17 @@
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:18Z",
+              "last_update": "2026-12-30T22:28:01Z",
               "outcomes": [
                 {
                   "name": "Over",
                   "price": -110,
-                  "point": 218.5
+                  "point": 219.5
                 },
                 {
                   "name": "Under",
                   "price": -108,
-                  "point": 218.5
+                  "point": 219.5
                 }
               ]
             }
@@ -23240,51 +23240,51 @@
         {
           "key": "pinnacle",
           "title": "Pinnacle",
-          "last_update": "2026-12-30T21:26:42Z",
+          "last_update": "2026-12-30T22:28:00Z",
           "markets": [
             {
               "key": "h2h",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": 158
+                  "price": 153
                 },
                 {
                   "name": "Houston Rockets",
-                  "price": -180
+                  "price": -174
                 }
               ]
             },
             {
               "key": "spreads",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Golden State Warriors",
-                  "price": -104,
+                  "price": -107,
                   "point": 4.5
                 },
                 {
                   "name": "Houston Rockets",
-                  "price": -108,
+                  "price": -105,
                   "point": -4.5
                 }
               ]
             },
             {
               "key": "totals",
-              "last_update": "2026-12-30T21:26:42Z",
+              "last_update": "2026-12-30T22:28:00Z",
               "outcomes": [
                 {
                   "name": "Over",
-                  "price": -110,
-                  "point": 218.5
+                  "price": -102,
+                  "point": 219.5
                 },
                 {
                   "name": "Under",
-                  "price": -104,
-                  "point": 218.5
+                  "price": -112,
+                  "point": 219.5
                 }
               ]
             }
@@ -23296,5 +23296,5 @@
   "last_gh_push": 0.0,
   "last_bt_push": 0.0,
   "last_state_push": 0.0,
-  "api_credits_remaining": 17799
+  "api_credits_remaining": 17796
 }
