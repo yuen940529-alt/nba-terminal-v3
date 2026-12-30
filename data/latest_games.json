@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-30 14:41:56",
-  "api_credits_remaining": 17847,
+  "updated_at_tw": "2026-12-30 15:54:52",
+  "api_credits_remaining": 17844,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-30 14:41:56",
-    "api_credits_remaining": 17847,
+    "last_odds_ok_tw": "2026-12-30 15:54:52",
+    "api_credits_remaining": 17844,
     "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
@@ -304,19 +304,19 @@
       "home_spread": -9.5,
       "open_home_spread": -9.5,
       "total": 220.5,
-      "home_spread_odds": 0.96,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": -9.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.7583,
-      "ml_implied_spread": -7.73,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 9-75，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "home_spread_odds": 1.01,
+      "away_spread_odds": 0.88,
+      "us_avg_spread": -9.17,
+      "sharp_diff": -0.33,
+      "ml_home_prob": 0.7506,
+      "ml_implied_spread": -7.44,
+      "pin_age_min": 0.3,
+      "auto_verdict": "因為 對照去水等效 9平，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "活塞 讓分（9-75）",
+      "auto_pick_text": "活塞 讓分（9平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.8"
+        "獨贏背離2.1"
       ],
       "tags": [],
       "fatigue_flags": [
@@ -357,19 +357,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
-          "effHome": -9.389,
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
+          "effHome": -9.018,
           "spreadRaw": -9.5,
-          "spreadStr": "9-75",
-          "homeHk": 0.96,
-          "awayHk": 0.93,
-          "vigPct": 2.8,
+          "spreadStr": "9平",
+          "homeHk": 1.01,
+          "awayHk": 0.88,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     },
     {
       "id": "401910221",
@@ -386,16 +386,16 @@
       "home_spread": -7.5,
       "open_home_spread": -8.5,
       "total": 221.5,
-      "home_spread_odds": 0.88,
-      "away_spread_odds": 1.02,
+      "home_spread_odds": 0.89,
+      "away_spread_odds": 0.99,
       "us_avg_spread": -8.17,
       "sharp_diff": 0.67,
-      "ml_home_prob": 0.7191,
-      "ml_implied_spread": -6.35,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.7 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 巫師 受讓（+8平），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.7166,
+      "ml_implied_spread": -6.27,
+      "pin_age_min": 0.3,
+      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.7 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 巫師 受讓（+8+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "巫師 受讓（+8平）",
+      "auto_pick_text": "巫師 受讓（+8+25）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [
@@ -437,19 +437,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
-          "effHome": -8.017,
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
+          "effHome": -7.871,
           "spreadRaw": -7.5,
-          "spreadStr": "8平",
-          "homeHk": 0.88,
-          "awayHk": 1.02,
-          "vigPct": 2.7,
+          "spreadStr": "8+25",
+          "homeHk": 0.89,
+          "awayHk": 0.99,
+          "vigPct": 3.2,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     },
     {
       "id": "401910222",
@@ -520,8 +520,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
           "effHome": 11.802,
           "spreadRaw": 11.5,
           "spreadStr": "12+50",
@@ -532,7 +532,7 @@
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     },
     {
       "id": "401910223",
@@ -548,13 +548,13 @@
       "has_pinnacle": false,
       "home_spread": -4.5,
       "open_home_spread": -4.5,
-      "total": 219.5,
+      "total": 218.5,
       "home_spread_odds": 0.96,
       "away_spread_odds": 0.86,
-      "us_avg_spread": -4.5,
+      "us_avg_spread": -4.17,
       "sharp_diff": null,
-      "ml_home_prob": 0.6012,
-      "ml_implied_spread": -2.77,
+      "ml_home_prob": 0.5766,
+      "ml_implied_spread": -2.09,
       "pin_age_min": null,
       "auto_verdict": "因為 對照去水等效 4-25，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
@@ -562,7 +562,7 @@
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
-        "獨贏背離1.7",
+        "獨贏背離2.4",
         "推薦側4天3戰",
         "推薦側連客4"
       ],
@@ -609,8 +609,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
           "effHome": -4.123,
           "spreadRaw": -4.5,
           "spreadStr": "4-25",
@@ -621,7 +621,7 @@
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     },
     {
       "id": "401910224",
@@ -638,14 +638,14 @@
       "home_spread": 5.5,
       "open_home_spread": 4.5,
       "total": 226.0,
-      "home_spread_odds": 0.97,
+      "home_spread_odds": 0.98,
       "away_spread_odds": 0.91,
       "us_avg_spread": 5.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.3425,
-      "ml_implied_spread": 4.41,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 對照去水等效 6+50，重算後空間 +3.1 分且護欄全過 → 建議留意【爵士 受讓（+6+50）】。",
+      "ml_home_prob": 0.3421,
+      "ml_implied_spread": 4.42,
+      "pin_age_min": 0.3,
+      "auto_verdict": "因為 對照去水等效 6+50，重算後空間 +3.2 分且護欄全過 → 建議留意【爵士 受讓（+6+50）】。",
       "auto_rating_zh": "可碰",
       "auto_pick_text": "爵士 受讓（+6+50）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
@@ -687,19 +687,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
-          "effHome": 5.723,
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
+          "effHome": 5.759,
           "spreadRaw": 5.5,
           "spreadStr": "6+50",
-          "homeHk": 0.97,
+          "homeHk": 0.98,
           "awayHk": 0.91,
-          "vigPct": 3.1,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     },
     {
       "id": "401910225",
@@ -715,7 +715,7 @@
       "has_pinnacle": false,
       "home_spread": 6.5,
       "open_home_spread": 6.5,
-      "total": 219.5,
+      "total": 220.5,
       "home_spread_odds": 0.96,
       "away_spread_odds": 0.86,
       "us_avg_spread": 6.5,
@@ -775,8 +775,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798612916.5,
-          "tsTw": "12/30 14:41",
+          "ts": 1798617292.5,
+          "tsTw": "12/30 15:54",
           "effHome": 6.877,
           "spreadRaw": 6.5,
           "spreadStr": "7+25",
@@ -787,7 +787,7 @@
           "isPin": false
         }
       },
-      "updated_at_tw": "2026-12-30 14:41:56"
+      "updated_at_tw": "2026-12-30 15:54:52"
     }
   ]
 }
