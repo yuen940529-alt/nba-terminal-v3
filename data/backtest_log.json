@@ -1,18 +1,18 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-30 11:31:40",
+  "updated_at_tw": "2026-12-30 12:34:32",
   "bucket_summary": {
     "overall": {
-      "n": 91,
-      "w": 47,
+      "n": 92,
+      "w": 48,
       "l": 44,
       "p": 0,
-      "winRate": 0.5165,
-      "profitCredit": -0.211,
-      "roiCredit": -0.0023,
-      "profitReal": -0.429,
-      "roiReal": -0.0047,
-      "avgClvFirst": -0.351
+      "winRate": 0.5217,
+      "profitCredit": 0.739,
+      "roiCredit": 0.008,
+      "profitReal": 0.591,
+      "roiReal": 0.0064,
+      "avgClvFirst": -0.361
     },
     "byRating": {
       "playable": {
@@ -28,16 +28,16 @@
         "avgClvFirst": -0.556
       },
       "wait": {
-        "n": 53,
-        "w": 26,
+        "n": 54,
+        "w": 27,
         "l": 27,
         "p": 0,
-        "winRate": 0.4906,
-        "profitCredit": -3.161,
-        "roiCredit": -0.0596,
-        "profitReal": -3.259,
-        "roiReal": -0.0615,
-        "avgClvFirst": -0.742
+        "winRate": 0.5,
+        "profitCredit": -2.211,
+        "roiCredit": -0.0409,
+        "profitReal": -2.239,
+        "roiReal": -0.0415,
+        "avgClvFirst": -0.749
       },
       "avoid": {
         "n": 33,
@@ -102,30 +102,30 @@
         "avgClvFirst": -0.228
       },
       ">4.8": {
-        "n": 17,
-        "w": 8,
+        "n": 18,
+        "w": 9,
         "l": 9,
         "p": 0,
-        "winRate": 0.4706,
-        "profitCredit": -1.52,
-        "roiCredit": -0.0894,
-        "profitReal": -1.4,
-        "roiReal": -0.0824,
-        "avgClvFirst": -1.132
+        "winRate": 0.5,
+        "profitCredit": -0.57,
+        "roiCredit": -0.0317,
+        "profitReal": -0.38,
+        "roiReal": -0.0211,
+        "avgClvFirst": -1.129
       }
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 52,
-        "w": 28,
+        "n": 53,
+        "w": 29,
         "l": 24,
         "p": 0,
-        "winRate": 0.5385,
-        "profitCredit": 1.799,
-        "roiCredit": 0.0346,
-        "profitReal": 1.591,
-        "roiReal": 0.0306,
-        "avgClvFirst": -0.201
+        "winRate": 0.5472,
+        "profitCredit": 2.749,
+        "roiCredit": 0.0519,
+        "profitReal": 2.611,
+        "roiReal": 0.0493,
+        "avgClvFirst": -0.221
       },
       "mid_deep": {
         "n": 19,
@@ -943,13 +943,13 @@
       "firstLockedAt": "12/29 14:13",
       "firstPickText": "獨行俠 受讓（+1-75）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 115,
+      "awayScore": 99,
+      "resultCode": "W",
+      "resultLabel": "全贏",
+      "profit": 0.95,
+      "profitRealHk": 1.02
     },
     {
       "modelVer": "v4_lean_quant",
