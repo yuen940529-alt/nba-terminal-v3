@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2026-12-31 09:08:48",
-  "api_credits_remaining": 17784,
+  "updated_at_tw": "2026-12-31 10:02:08",
+  "api_credits_remaining": 17781,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,9 +9,9 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2026-12-31 09:08:48",
-    "api_credits_remaining": 17784,
-    "pin_available_cnt": 4,
+    "last_odds_ok_tw": "2026-12-31 10:02:08",
+    "api_credits_remaining": 17781,
+    "pin_available_cnt": 3,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -297,8 +297,8 @@
       "state": "in",
       "home_zh": "活塞",
       "away_zh": "鵜鶘",
-      "home_score": 50.0,
-      "away_score": 51.0,
+      "home_score": 86.0,
+      "away_score": 69.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -10.0,
@@ -397,7 +397,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     },
     {
       "id": "401910221",
@@ -407,8 +407,8 @@
       "state": "in",
       "home_zh": "暴龍",
       "away_zh": "巫師",
-      "home_score": 34.0,
-      "away_score": 24.0,
+      "home_score": 64.0,
+      "away_score": 58.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -7.5,
@@ -502,30 +502,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     },
     {
       "id": "401910222",
       "league": "NBA",
       "tw_date_key": "2026-12-31",
       "tw_time": "09:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "公牛",
       "away_zh": "塞爾提克",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 47.0,
+      "away_score": 54.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 13.0,
       "open_home_spread": 11.5,
-      "total": 227.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.95,
-      "us_avg_spread": 12.5,
-      "sharp_diff": 0.5,
-      "ml_home_prob": 0.1626,
-      "ml_implied_spread": 11.07,
-      "pin_age_min": 0.1,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 三分回歸修正(+1.9)、Pinnacle 較美盤偏客 0.5 分、較首見基準移動 0.9 分，但觸發「推薦側B2B、獨贏背離1.9、歐美分歧0.5、異常偏差(先查新聞)」 → 偏向 公牛 受讓（+13平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "公牛 受讓（+13平）",
@@ -614,7 +614,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     },
     {
       "id": "401910223",
@@ -628,24 +628,23 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": -4.0,
+      "home_spread": -3.5,
       "open_home_spread": -4.5,
       "total": 221.5,
-      "home_spread_odds": 1.01,
-      "away_spread_odds": 0.89,
+      "home_spread_odds": 0.93,
+      "away_spread_odds": 0.97,
       "us_avg_spread": -3.5,
-      "sharp_diff": -0.5,
-      "ml_home_prob": 0.5931,
-      "ml_implied_spread": -2.55,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.5898,
+      "ml_implied_spread": -2.45,
       "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(+1.8)、Pinnacle 較美盤偏主 0.5 分，重算後空間 +4.4 分且護欄全過 → 建議留意【太陽 讓分（3.5）】。",
+      "auto_verdict": "因為 三分回歸修正(+1.8)，重算後空間 +4.3 分且護欄全過 → 建議留意【太陽 讓分（4+75）】。",
       "auto_rating_zh": "可碰",
-      "auto_pick_text": "太陽 讓分（3.5）",
+      "auto_pick_text": "太陽 讓分（4+75）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [
-        "B2B",
-        "美盤較甜"
+        "B2B"
       ],
       "fatigue_flags": [
         "76人4天3戰",
@@ -712,19 +711,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798679328.8,
-          "tsTw": "12/31 09:08",
-          "effHome": -3.557,
-          "spreadRaw": -4.0,
-          "spreadStr": "3.5",
-          "homeHk": 1.01,
-          "awayHk": 0.89,
-          "vigPct": 2.7,
+          "ts": 1798682528.2,
+          "tsTw": "12/31 10:02",
+          "effHome": -3.648,
+          "spreadRaw": -3.5,
+          "spreadStr": "4+75",
+          "homeHk": 0.93,
+          "awayHk": 0.97,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     },
     {
       "id": "401910224",
@@ -738,24 +737,24 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": 5.5,
+      "home_spread": 6.0,
       "open_home_spread": 4.5,
       "total": 225.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.95,
+      "home_spread_odds": 0.97,
+      "away_spread_odds": 0.93,
       "us_avg_spread": 5.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.3377,
-      "ml_implied_spread": 4.55,
+      "sharp_diff": 0.5,
+      "ml_home_prob": 0.3198,
+      "ml_implied_spread": 5.1,
       "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(+1.0)，重算後空間 +2.9 分且護欄全過 → 建議留意【爵士 受讓（+5.5）】。",
-      "auto_rating_zh": "可碰",
-      "auto_pick_text": "爵士 受讓（+5.5）",
-      "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
-      "risk_flags": [],
-      "tags": [
-        "輪替GTD"
+      "auto_verdict": "因為 爵士:Jaxson Hayes(Out) 新列缺陣、三分回歸修正(+1.0)、Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5」 → 偏向 爵士 受讓（+6-25），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "爵士 受讓（+6-25）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "歐美分歧0.5"
       ],
+      "tags": [],
       "fatigue_flags": [],
       "starters": {
         "home": [],
@@ -817,19 +816,19 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798679328.8,
-          "tsTw": "12/31 09:08",
-          "effHome": 5.5,
-          "spreadRaw": 5.5,
-          "spreadStr": "5.5",
-          "homeHk": 0.95,
-          "awayHk": 0.95,
+          "ts": 1798682528.2,
+          "tsTw": "12/31 10:02",
+          "effHome": 6.148,
+          "spreadRaw": 6.0,
+          "spreadStr": "6-25",
+          "homeHk": 0.97,
+          "awayHk": 0.93,
           "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     },
     {
       "id": "401910225",
@@ -846,19 +845,19 @@
       "home_spread": 4.5,
       "open_home_spread": 6.5,
       "total": 219.5,
-      "home_spread_odds": 1.03,
-      "away_spread_odds": 0.87,
+      "home_spread_odds": 0.99,
+      "away_spread_odds": 0.9,
       "us_avg_spread": 4.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.3668,
-      "ml_implied_spread": 3.69,
+      "ml_home_prob": 0.373,
+      "ml_implied_spread": 3.51,
       "pin_age_min": 0.1,
-      "auto_verdict": "因為 三分回歸修正(+1.8)、較首見基準移動 2.2 分，但觸發「主力GTD(2)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+5-25），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 勇士:Jimmy Butler III(Out)、火箭:Tari Eason(Out) 新列缺陣、三分回歸修正(+1.8)、較首見基準移動 2.4 分，但觸發「主力GTD(1)、推薦側4天3戰、異常偏差(先查新聞)」 → 偏向 勇士 受讓（+5+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "勇士 受讓（+5-25）",
+      "auto_pick_text": "勇士 受讓（+5+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "主力GTD(2)",
+        "主力GTD(1)",
         "推薦側4天3戰",
         "異常偏差(先查新聞)"
       ],
@@ -920,21 +919,32 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1798679328.8,
-          "tsTw": "12/31 09:08",
-          "effHome": 5.091,
+        "t60": {
+          "ts": 1798682528.2,
+          "tsTw": "12/31 10:02",
+          "effHome": 4.833,
           "spreadRaw": 4.5,
-          "spreadStr": "5-25",
-          "homeHk": 1.03,
-          "awayHk": 0.87,
-          "vigPct": 2.7,
+          "spreadStr": "5+25",
+          "homeHk": 0.99,
+          "awayHk": 0.9,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1798682528.2,
+          "tsTw": "12/31 10:02",
+          "effHome": 4.833,
+          "spreadRaw": 4.5,
+          "spreadStr": "5+25",
+          "homeHk": 0.99,
+          "awayHk": 0.9,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2026-12-31 09:08:48"
+      "updated_at_tw": "2026-12-31 10:02:08"
     }
   ]
 }
