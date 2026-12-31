@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-01 06:59:55",
+  "updated_at_tw": "2027-01-01 07:29:32",
   "bucket_summary": {
     "overall": {
       "n": 105,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798757995.3,
-          "tsTw": "01/01 06:59",
+          "ts": 1798759772.3,
+          "tsTw": "01/01 07:29",
           "effHome": -1.926,
           "spreadRaw": -2.0,
           "spreadStr": "2+25",
@@ -426,7 +426,7 @@
         }
       ],
       "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分、較首見基準移動 4.2 分，重算後僅 1.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/01 06:59",
+      "lockedAt": "01/01 07:29",
       "firstLockedAt": "12/31 13:32",
       "firstPickText": "太陽 受讓（+2-75）",
       "manualLock": false,
@@ -448,15 +448,15 @@
       "homeZh": "鵜鶘",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "11平",
-      "spreadEffHome": 10.982,
+      "spreadStr": "10-25",
+      "spreadEffHome": 10.185,
       "firstSpread": "12-25",
       "firstEffHome": 12.185,
-      "closingSpread": "11平",
-      "closingEffHome": 10.982,
-      "clvHome": 1.203,
-      "clvForPick": 1.203,
-      "clvFromFirst": 1.203,
+      "closingSpread": "10-25",
+      "closingEffHome": 10.185,
+      "clvHome": 2.0,
+      "clvForPick": 2.0,
+      "clvFromFirst": 2.0,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -473,42 +473,44 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798757995.3,
-          "tsTw": "01/01 06:59",
-          "effHome": 10.982,
-          "spreadRaw": 10.5,
-          "spreadStr": "11平",
-          "homeHk": 1.01,
-          "awayHk": 0.88,
-          "vigPct": 2.9,
+          "ts": 1798759772.3,
+          "tsTw": "01/01 07:29",
+          "effHome": 10.185,
+          "spreadRaw": 10.0,
+          "spreadStr": "10-25",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "11平",
-      "fairEffHome": 10.982,
-      "vigPct": 2.9,
+      "fairSpreadDisplay": "10-25",
+      "fairEffHome": 10.185,
+      "vigPct": 2.8,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.01,
+      "realJuiceHk": 0.97,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "鵜鶘 受讓（+11平）",
-      "modelMargin": -9.93,
-      "edge": 1.05,
-      "edgeBucket": "<1.5",
+      "pickText": "鵜鶘 受讓（+10-25）",
+      "modelMargin": -8.42,
+      "edge": 1.77,
+      "edgeBucket": "1.5-2.2",
       "tags": [
         "B2B",
+        "大幅變盤",
+        "美盤較甜",
         "主力GTD",
         "深盤"
       ],
       "warnings": [
         "推薦側B2B",
-        "主力GTD(3)",
+        "主力GTD(2)",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -520,13 +522,13 @@
       "shadowModels": {
         "rawMargin": -9.57,
         "srsMargin": -8.59,
-        "srsNo3ptMargin": -10.51,
-        "srsHalf3ptMargin": -10.22,
-        "srs3ptMargin": -9.93,
-        "v3StyleMargin": -9.97,
-        "withDualHcaMargin": -10.24,
-        "withFatigueMargin": -10.73,
-        "withAtsMargin": -10.97
+        "srsNo3ptMargin": -9.0,
+        "srsHalf3ptMargin": -8.71,
+        "srs3ptMargin": -8.42,
+        "v3StyleMargin": -9.57,
+        "withDualHcaMargin": -8.73,
+        "withFatigueMargin": -9.22,
+        "withAtsMargin": -9.46
       },
       "atsShadowAdv": -1.04,
       "dualHca": 1.65,
@@ -552,9 +554,9 @@
           "three_pt_adj": 1.27
         }
       },
-      "injNewCount": 1,
+      "injNewCount": 2,
       "injLongTermCount": 0,
-      "coreGtdCount": 3,
+      "coreGtdCount": 2,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -570,9 +572,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "鵜鶘-1.92 / 湖人-0.00",
-          "impact": -1.92,
-          "note": "Zion Williamson(主力-1.9|近4場)"
+          "valText": "鵜鶘-1.92 / 湖人-1.51",
+          "impact": -0.41,
+          "note": "Zion Williamson(主力-1.9|近4場) / Walker Kessler(主力-1.5|近5場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -587,8 +589,8 @@
           "note": "僅影子記帳 主7場/客7場｜客深讓0%(1場)｜主深受0%(2場)"
         }
       ],
-      "summaryText": "因為 較首見基準移動 1.2 分，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/01 06:59",
+      "summaryText": "因為 湖人:Walker Kessler(Out) 新列缺陣、Pinnacle 較美盤偏主 0.5 分、較首見基準移動 2.0 分，但觸發「推薦側B2B、主力GTD(2)、推薦側4天3戰」 → 偏向 鵜鶘 受讓（+10-25），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 07:29",
       "firstLockedAt": "12/31 13:32",
       "firstPickText": "鵜鶘 受讓（+12-25）",
       "manualLock": false,
@@ -635,8 +637,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798757995.3,
-          "tsTw": "01/01 06:59",
+          "ts": 1798759772.3,
+          "tsTw": "01/01 07:29",
           "effHome": -2.352,
           "spreadRaw": -2.5,
           "spreadStr": "2-75",
@@ -738,7 +740,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/01 06:59",
+      "lockedAt": "01/01 07:29",
       "firstLockedAt": "12/31 13:32",
       "firstPickText": "雷霆 讓分（2.5）",
       "manualLock": false,
