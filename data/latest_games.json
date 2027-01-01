@@ -1,31 +1,31 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-01 12:37:39",
-  "api_credits_remaining": 19994,
+  "updated_at_tw": "2027-01-01 13:35:57",
+  "api_credits_remaining": 19991,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
-    "espn_ok": 2,
+    "espn_ok": 4,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "skipped_no_pregame",
-    "last_odds_ok_tw": "2027-01-01 09:54:20",
-    "api_credits_remaining": 19994,
-    "pin_available_cnt": 0,
+    "odds_status": "fetched",
+    "last_odds_ok_tw": "2027-01-01 13:35:57",
+    "api_credits_remaining": 19991,
+    "pin_available_cnt": 2,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
     "overall": {
-      "n": 109,
-      "w": 59,
+      "n": 110,
+      "w": 60,
       "l": 50,
       "p": 0,
-      "winRate": 0.5413,
-      "profitCredit": 5.189,
-      "roiCredit": 0.0476,
-      "profitReal": 5.031,
-      "roiReal": 0.0462,
-      "avgClvFirst": -0.296
+      "winRate": 0.5455,
+      "profitCredit": 6.139,
+      "roiCredit": 0.0558,
+      "profitReal": 5.971,
+      "roiReal": 0.0543,
+      "avgClvFirst": -0.284
     },
     "byRating": {
       "playable": {
@@ -41,16 +41,16 @@
         "avgClvFirst": -0.512
       },
       "wait": {
-        "n": 64,
-        "w": 33,
+        "n": 65,
+        "w": 34,
         "l": 31,
         "p": 0,
-        "winRate": 0.5156,
-        "profitCredit": -0.511,
-        "roiCredit": -0.008,
-        "profitReal": -0.589,
-        "roiReal": -0.0092,
-        "avgClvFirst": -0.574
+        "winRate": 0.5231,
+        "profitCredit": 0.439,
+        "roiCredit": 0.0068,
+        "profitReal": 0.351,
+        "roiReal": 0.0054,
+        "avgClvFirst": -0.549
       },
       "avoid": {
         "n": 39,
@@ -91,16 +91,16 @@
         "avgClvFirst": -1.04
       },
       "2.2-3.5": {
-        "n": 19,
-        "w": 11,
+        "n": 20,
+        "w": 12,
         "l": 8,
         "p": 0,
-        "winRate": 0.5789,
-        "profitCredit": 1.709,
-        "roiCredit": 0.0899,
-        "profitReal": 1.631,
-        "roiReal": 0.0858,
-        "avgClvFirst": -0.371
+        "winRate": 0.6,
+        "profitCredit": 2.659,
+        "roiCredit": 0.1329,
+        "profitReal": 2.571,
+        "roiReal": 0.1285,
+        "avgClvFirst": -0.311
       },
       "3.5-4.8": {
         "n": 14,
@@ -129,16 +129,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 61,
-        "w": 35,
+        "n": 62,
+        "w": 36,
         "l": 26,
         "p": 0,
-        "winRate": 0.5738,
-        "profitCredit": 6.449,
-        "roiCredit": 0.1057,
-        "profitReal": 6.171,
-        "roiReal": 0.1012,
-        "avgClvFirst": -0.117
+        "winRate": 0.5806,
+        "profitCredit": 7.399,
+        "roiCredit": 0.1193,
+        "profitReal": 7.111,
+        "roiReal": 0.1147,
+        "avgClvFirst": -0.099
       },
       "mid_deep": {
         "n": 21,
@@ -203,39 +203,39 @@
         "avgClvFirst": null
       },
       "srsNo3ptMargin": {
-        "n": 21,
-        "w": 11,
+        "n": 22,
+        "w": 12,
         "l": 10,
         "p": 0,
-        "winRate": 0.5238,
-        "profitCredit": 0.45,
-        "roiCredit": 0.0214,
-        "profitReal": 0.45,
-        "roiReal": 0.0214,
+        "winRate": 0.5455,
+        "profitCredit": 1.4,
+        "roiCredit": 0.0636,
+        "profitReal": 1.4,
+        "roiReal": 0.0636,
         "avgClvFirst": null
       },
       "srsHalf3ptMargin": {
-        "n": 20,
-        "w": 11,
+        "n": 21,
+        "w": 12,
         "l": 9,
         "p": 0,
-        "winRate": 0.55,
-        "profitCredit": 1.45,
-        "roiCredit": 0.0725,
-        "profitReal": 1.45,
-        "roiReal": 0.0725,
+        "winRate": 0.5714,
+        "profitCredit": 2.4,
+        "roiCredit": 0.1143,
+        "profitReal": 2.4,
+        "roiReal": 0.1143,
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 32,
-        "w": 19,
+        "n": 33,
+        "w": 20,
         "l": 13,
         "p": 0,
-        "winRate": 0.5938,
-        "profitCredit": 4.309,
-        "roiCredit": 0.1347,
-        "profitReal": 4.309,
-        "roiReal": 0.1347,
+        "winRate": 0.6061,
+        "profitCredit": 5.259,
+        "roiCredit": 0.1594,
+        "profitReal": 5.259,
+        "roiReal": 0.1594,
         "avgClvFirst": null
       },
       "v3StyleMargin": {
@@ -251,15 +251,15 @@
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
-        "n": 26,
-        "w": 13,
+        "n": 27,
+        "w": 14,
         "l": 13,
         "p": 0,
-        "winRate": 0.5,
-        "profitCredit": -0.65,
-        "roiCredit": -0.025,
-        "profitReal": -0.65,
-        "roiReal": -0.025,
+        "winRate": 0.5185,
+        "profitCredit": 0.3,
+        "roiCredit": 0.0111,
+        "profitReal": 0.3,
+        "roiReal": 0.0111,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
@@ -275,412 +275,156 @@
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 32,
-        "w": 20,
+        "n": 33,
+        "w": 21,
         "l": 12,
         "p": 0,
-        "winRate": 0.625,
-        "profitCredit": 6.259,
-        "roiCredit": 0.1956,
-        "profitReal": 6.259,
-        "roiReal": 0.1956,
+        "winRate": 0.6364,
+        "profitCredit": 7.209,
+        "roiCredit": 0.2185,
+        "profitReal": 7.209,
+        "roiReal": 0.2185,
         "avgClvFirst": null
       }
     }
   },
   "games": [
     {
-      "id": "401910226",
+      "id": "401910235",
       "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "02:00",
-      "state": "post",
-      "home_zh": "黃蜂",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "06:00",
+      "state": "pre",
+      "home_zh": "巫師",
       "away_zh": "馬刺",
-      "home_score": 93.0,
-      "away_score": 115.0,
-      "odds_provider": null,
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "DraftKings",
       "has_pinnacle": false,
-      "home_spread": 9.0,
-      "open_home_spread": 9.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
+      "home_spread": 12.5,
+      "open_home_spread": 13.5,
+      "total": 218.5,
+      "home_spread_odds": 0.91,
+      "away_spread_odds": 0.91,
+      "us_avg_spread": 12.5,
       "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
+      "ml_home_prob": 0.1543,
+      "ml_implied_spread": 11.5,
       "pin_age_min": null,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "馬刺 讓分（9+50）",
+      "auto_verdict": "因為 對照去水等效 12.5，重算後空間 +4.8 分且護欄全過 → 建議留意【巫師 受讓（+12.5）】。",
+      "auto_rating_zh": "可碰",
+      "auto_pick_text": "巫師 受讓（+12.5）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [
-        "美盤較甜"
+        "B2B",
+        "深盤"
       ],
       "fatigue_flags": [
-        "黃蜂6天4戰"
+        "馬刺4天3戰",
+        "馬刺6天4戰",
+        "馬刺連客第3戰"
       ],
       "starters": {
         "home": [],
         "away": []
       },
       "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 92.9,
-          "net_rtg": 12.7,
-          "my_3pt_pct": 0.451,
-          "opp_3pt_pct": 0.31,
-          "three_pt_adj": -2.5
-        },
-        "away": {
-          "games": 5,
-          "pace": 96.2,
-          "net_rtg": 15.81,
-          "my_3pt_pct": 0.37,
-          "opp_3pt_pct": 0.25,
-          "three_pt_adj": -2.5
-        }
+        "home": null,
+        "away": null
       },
-      "dual_hca": 1.96,
+      "dual_hca": 1.95,
       "deep_ats_stats": {
         "home_deep_fav_n": 0,
         "home_deep_fav_rate": null,
-        "home_deep_dog_n": 1,
-        "home_deep_dog_rate": 1.0,
-        "away_deep_fav_n": 4,
-        "away_deep_fav_rate": 0.5,
+        "home_deep_dog_n": 5,
+        "home_deep_dog_rate": 0.4,
+        "away_deep_fav_n": 5,
+        "away_deep_fav_rate": 0.6,
         "away_deep_dog_n": 0,
         "away_deep_dog_rate": null
       },
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": 9.297,
-          "spreadRaw": 9.0,
-          "spreadStr": "9-50",
-          "homeHk": 0.98,
-          "awayHk": 0.9,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798734940.0,
-          "tsTw": "01/01 00:35",
-          "effHome": 9.0,
-          "spreadRaw": 9.0,
-          "spreadStr": "9平",
-          "homeHk": 0.95,
-          "awayHk": 0.95,
-          "vigPct": 2.6,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798738328.7,
-          "tsTw": "01/01 01:32",
-          "effHome": 8.742,
-          "spreadRaw": 9.0,
-          "spreadStr": "9+50",
-          "homeHk": 0.92,
-          "awayHk": 0.99,
-          "vigPct": 2.3,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910227",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "04:00",
-      "state": "post",
-      "home_zh": "老鷹",
-      "away_zh": "公鹿",
-      "home_score": 128.0,
-      "away_score": 111.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": -11.5,
-      "open_home_spread": -9.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 老鷹:Jock Landale(Out) 新列缺陣、三分回歸修正(+2.2)、Pinnacle 較美盤偏主 0.7 分、較首見基準移動 1.1 分，但觸發「獨贏背離2.3、推薦側6天4戰、深盤防垃圾時間」 → 偏向 老鷹 讓分（11-25），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "老鷹 讓分（11-25）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "獨贏背離2.3",
-        "推薦側6天4戰",
-        "深盤防垃圾時間"
-      ],
-      "tags": [
-        "美盤較甜",
-        "深盤"
-      ],
-      "fatigue_flags": [
-        "老鷹6天4戰",
-        "公鹿連客第3戰"
-      ],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 99.5,
-          "net_rtg": -4.42,
-          "my_3pt_pct": 0.32,
-          "opp_3pt_pct": 0.384,
-          "three_pt_adj": 2.5
-        },
-        "away": {
-          "games": 5,
-          "pace": 97.0,
-          "net_rtg": -14.65,
-          "my_3pt_pct": 0.312,
-          "opp_3pt_pct": 0.33,
-          "three_pt_adj": 0.22
-        }
-      },
-      "dual_hca": 2.07,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 0,
-        "home_deep_fav_rate": null,
-        "home_deep_dog_n": 0,
-        "home_deep_dog_rate": null,
-        "away_deep_fav_n": 0,
-        "away_deep_fav_rate": null,
-        "away_deep_dog_n": 6,
-        "away_deep_dog_rate": 0.5
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": -10.091,
-          "spreadRaw": -9.5,
-          "spreadStr": "10-25",
-          "homeHk": 0.87,
-          "awayHk": 1.03,
-          "vigPct": 2.7,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -11.168,
-          "spreadRaw": -11.5,
-          "spreadStr": "11-25",
-          "homeHk": 1.0,
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 12.5,
+          "spreadRaw": 12.5,
+          "spreadStr": "12.5",
+          "homeHk": 0.91,
           "awayHk": 0.91,
-          "vigPct": 2.4,
-          "provider": "Pinnacle",
-          "isPin": true
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
         },
+        "t60": null,
         "closing": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -11.168,
-          "spreadRaw": -11.5,
-          "spreadStr": "11-25",
-          "homeHk": 1.0,
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 12.5,
+          "spreadRaw": 12.5,
+          "spreadStr": "12.5",
+          "homeHk": 0.91,
           "awayHk": 0.91,
-          "vigPct": 2.4,
-          "provider": "Pinnacle",
-          "isPin": true
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
         }
       },
-      "updated_at_tw": "2027-01-01 12:37:39"
+      "updated_at_tw": "2027-01-01 13:35:57"
     },
     {
-      "id": "401910228",
+      "id": "401910236",
       "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "04:00",
-      "state": "post",
-      "home_zh": "騎士",
-      "away_zh": "快艇",
-      "home_score": 135.0,
-      "away_score": 123.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": -11.5,
-      "open_home_spread": -11.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 快艇:Baba Miller(Out) 新列缺陣，但觸發「獨贏背離2.0、推薦側6天4戰」 → 偏向 快艇 受讓（+11.5），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "快艇 受讓（+11.5）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "獨贏背離2.0",
-        "推薦側6天4戰"
-      ],
-      "tags": [
-        "深盤"
-      ],
-      "fatigue_flags": [
-        "快艇6天4戰"
-      ],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 99.1,
-          "net_rtg": 5.85,
-          "my_3pt_pct": 0.388,
-          "opp_3pt_pct": 0.384,
-          "three_pt_adj": 0.12
-        },
-        "away": {
-          "games": 5,
-          "pace": 101.5,
-          "net_rtg": -11.63,
-          "my_3pt_pct": 0.354,
-          "opp_3pt_pct": 0.361,
-          "three_pt_adj": 0.25
-        }
-      },
-      "dual_hca": 2.49,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 3,
-        "home_deep_fav_rate": 0.667,
-        "home_deep_dog_n": 1,
-        "home_deep_dog_rate": 0.0,
-        "away_deep_fav_n": 0,
-        "away_deep_fav_rate": null,
-        "away_deep_dog_n": 5,
-        "away_deep_dog_rate": 0.4
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": -11.797,
-          "spreadRaw": -11.5,
-          "spreadStr": "12+50",
-          "homeHk": 0.9,
-          "awayHk": 0.98,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -11.5,
-          "spreadRaw": -11.5,
-          "spreadStr": "11.5",
-          "homeHk": 0.94,
-          "awayHk": 0.94,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -11.5,
-          "spreadRaw": -11.5,
-          "spreadStr": "11.5",
-          "homeHk": 0.94,
-          "awayHk": 0.94,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910229",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "04:00",
-      "state": "post",
-      "home_zh": "溜馬",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "08:30",
+      "state": "pre",
+      "home_zh": "活塞",
       "away_zh": "魔術",
-      "home_score": 110.0,
-      "away_score": 135.0,
-      "odds_provider": null,
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "DraftKings",
       "has_pinnacle": false,
-      "home_spread": -2.0,
-      "open_home_spread": -2.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
+      "home_spread": -7.5,
+      "open_home_spread": -7.5,
+      "total": 210.5,
+      "home_spread_odds": 0.92,
+      "away_spread_odds": 0.9,
+      "us_avg_spread": -7.17,
       "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
+      "ml_home_prob": 0.694,
+      "ml_implied_spread": -5.53,
       "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(-1.9)、較首見基準移動 1.4 分，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_verdict": "因為 對照去水等效 7-75，重算後僅 0.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "魔術 受讓（+1.5）",
+      "auto_pick_text": "活塞 讓分（7-75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "推薦側6天4戰"
+        "獨贏背離2.0"
       ],
-      "tags": [],
+      "tags": [
+        "B2B"
+      ],
       "fatigue_flags": [
-        "溜馬6天4戰",
-        "魔術6天4戰"
+        "魔術4天3戰",
+        "魔術6天4戰",
+        "魔術連客第3戰"
       ],
       "starters": {
         "home": [],
         "away": []
       },
       "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 98.1,
-          "net_rtg": 2.24,
-          "my_3pt_pct": 0.426,
-          "opp_3pt_pct": 0.315,
-          "three_pt_adj": -2.5
-        },
-        "away": {
-          "games": 5,
-          "pace": 96.6,
-          "net_rtg": 5.39,
-          "my_3pt_pct": 0.325,
-          "opp_3pt_pct": 0.325,
-          "three_pt_adj": -0.64
-        }
+        "home": null,
+        "away": null
       },
-      "dual_hca": 1.35,
+      "dual_hca": 1.28,
       "deep_ats_stats": {
         "home_deep_fav_n": 1,
-        "home_deep_fav_rate": 0.0,
-        "home_deep_dog_n": 2,
-        "home_deep_dog_rate": 0.5,
+        "home_deep_fav_rate": 1.0,
+        "home_deep_dog_n": 1,
+        "home_deep_dog_rate": 1.0,
         "away_deep_fav_n": 2,
         "away_deep_fav_rate": 1.0,
         "away_deep_dog_n": 0,
@@ -689,400 +433,322 @@
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": -2.889,
-          "spreadRaw": -3.0,
-          "spreadStr": "3+25",
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -7.425,
+          "spreadRaw": -7.5,
+          "spreadStr": "7-75",
+          "homeHk": 0.92,
+          "awayHk": 0.9,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -7.425,
+          "spreadRaw": -7.5,
+          "spreadStr": "7-75",
+          "homeHk": 0.92,
+          "awayHk": 0.9,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        }
+      },
+      "updated_at_tw": "2027-01-01 13:35:57"
+    },
+    {
+      "id": "401910237",
+      "league": "NBA",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "08:30",
+      "state": "pre",
+      "home_zh": "暴龍",
+      "away_zh": "快艇",
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "DraftKings",
+      "has_pinnacle": false,
+      "home_spread": -8.5,
+      "open_home_spread": -7.5,
+      "total": 217.5,
+      "home_spread_odds": 0.91,
+      "away_spread_odds": 0.91,
+      "us_avg_spread": -8.5,
+      "sharp_diff": null,
+      "ml_home_prob": 0.7348,
+      "ml_implied_spread": -6.89,
+      "pin_age_min": null,
+      "auto_verdict": "因為 對照去水等效 8.5，重算後僅 1.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "auto_rating_zh": "不可碰",
+      "auto_pick_text": "暴龍 讓分（8.5）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "獨贏背離1.6"
+      ],
+      "tags": [
+        "B2B"
+      ],
+      "fatigue_flags": [
+        "快艇4天3戰",
+        "快艇6天4戰",
+        "快艇連客第3戰"
+      ],
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recent_eff": {
+        "home": null,
+        "away": null
+      },
+      "dual_hca": 2.81,
+      "deep_ats_stats": {
+        "home_deep_fav_n": 1,
+        "home_deep_fav_rate": 1.0,
+        "home_deep_dog_n": 1,
+        "home_deep_dog_rate": 1.0,
+        "away_deep_fav_n": 0,
+        "away_deep_fav_rate": null,
+        "away_deep_dog_n": 6,
+        "away_deep_dog_rate": 0.333
+      },
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -8.5,
+          "spreadRaw": -8.5,
+          "spreadStr": "8.5",
+          "homeHk": 0.91,
+          "awayHk": 0.91,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -8.5,
+          "spreadRaw": -8.5,
+          "spreadStr": "8.5",
+          "homeHk": 0.91,
+          "awayHk": 0.91,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        }
+      },
+      "updated_at_tw": "2027-01-01 13:35:57"
+    },
+    {
+      "id": "401910238",
+      "league": "NBA",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "09:00",
+      "state": "pre",
+      "home_zh": "公鹿",
+      "away_zh": "76人",
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "DraftKings",
+      "has_pinnacle": false,
+      "home_spread": 11.5,
+      "open_home_spread": 11.5,
+      "total": 226.5,
+      "home_spread_odds": 0.92,
+      "away_spread_odds": 0.91,
+      "us_avg_spread": 11.17,
+      "sharp_diff": null,
+      "ml_home_prob": 0.1757,
+      "ml_implied_spread": 10.44,
+      "pin_age_min": null,
+      "auto_verdict": "因為 對照去水等效 11.5，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 公鹿 受讓（+11.5），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "公鹿 受讓（+11.5）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "推薦側B2B",
+        "推薦側4天3戰"
+      ],
+      "tags": [
+        "B2B",
+        "深盤"
+      ],
+      "fatigue_flags": [
+        "公鹿4天3戰",
+        "76人4天3戰",
+        "公鹿6天4戰",
+        "76人6天4戰",
+        "76人連客第5戰"
+      ],
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recent_eff": {
+        "home": null,
+        "away": null
+      },
+      "dual_hca": 1.93,
+      "deep_ats_stats": {
+        "home_deep_fav_n": 0,
+        "home_deep_fav_rate": null,
+        "home_deep_dog_n": 7,
+        "home_deep_dog_rate": 0.429,
+        "away_deep_fav_n": 3,
+        "away_deep_fav_rate": 0.333,
+        "away_deep_dog_n": 0,
+        "away_deep_dog_rate": null
+      },
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 11.538,
+          "spreadRaw": 11.5,
+          "spreadStr": "11.5",
+          "homeHk": 0.92,
+          "awayHk": 0.91,
+          "vigPct": 4.4,
+          "provider": "DraftKings",
+          "isPin": false
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 11.538,
+          "spreadRaw": 11.5,
+          "spreadStr": "11.5",
+          "homeHk": 0.92,
+          "awayHk": 0.91,
+          "vigPct": 4.4,
+          "provider": "DraftKings",
+          "isPin": false
+        }
+      },
+      "updated_at_tw": "2027-01-01 13:35:57"
+    },
+    {
+      "id": "401910239",
+      "league": "NBA",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "09:30",
+      "state": "pre",
+      "home_zh": "火箭",
+      "away_zh": "獨行俠",
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
+      "home_spread": -15.0,
+      "open_home_spread": -16.5,
+      "total": 221.0,
+      "home_spread_odds": 0.96,
+      "away_spread_odds": 0.93,
+      "us_avg_spread": -14.83,
+      "sharp_diff": -0.17,
+      "ml_home_prob": 0.8623,
+      "ml_implied_spread": -12.4,
+      "pin_age_min": 0.4,
+      "auto_verdict": "因為 對照去水等效 15+25，但觸發「獨贏背離2.6、異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+15+25），建議先觀望或查臨場新聞。",
+      "auto_rating_zh": "觀望",
+      "auto_pick_text": "獨行俠 受讓（+15+25）",
+      "auto_tolerance": "觸發護欄・降級觀望",
+      "risk_flags": [
+        "獨贏背離2.6",
+        "異常偏差(先查新聞)"
+      ],
+      "tags": [
+        "深盤",
+        "異常偏差"
+      ],
+      "fatigue_flags": [
+        "火箭4天3戰",
+        "火箭6天4戰",
+        "火箭跨時區"
+      ],
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recent_eff": {
+        "home": null,
+        "away": null
+      },
+      "dual_hca": 2.52,
+      "deep_ats_stats": {
+        "home_deep_fav_n": 2,
+        "home_deep_fav_rate": 0.0,
+        "home_deep_dog_n": 0,
+        "home_deep_dog_rate": null,
+        "away_deep_fav_n": 0,
+        "away_deep_fav_rate": null,
+        "away_deep_dog_n": 1,
+        "away_deep_dog_rate": 1.0
+      },
+      "steam_signal": false,
+      "pin_snapshots": {
+        "first": {
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -14.889,
+          "spreadRaw": -15.0,
+          "spreadStr": "15+25",
           "homeHk": 0.96,
           "awayHk": 0.93,
           "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -1.521,
-          "spreadRaw": -2.0,
-          "spreadStr": "1.5",
-          "homeHk": 1.02,
-          "awayHk": 0.89,
-          "vigPct": 2.4,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
+        "t60": null,
         "closing": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": -1.521,
-          "spreadRaw": -2.0,
-          "spreadStr": "1.5",
-          "homeHk": 1.02,
-          "awayHk": 0.89,
-          "vigPct": 2.4,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910230",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "05:00",
-      "state": "post",
-      "home_zh": "灰狼",
-      "away_zh": "金塊",
-      "home_score": 114.0,
-      "away_score": 123.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": 2.0,
-      "open_home_spread": 1.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「歐美分歧0.5、異常偏差(先查新聞)」 → 偏向 灰狼 受讓（+2+25），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "灰狼 受讓（+2+25）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "歐美分歧0.5",
-        "異常偏差(先查新聞)"
-      ],
-      "tags": [
-        "異常偏差"
-      ],
-      "fatigue_flags": [],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 101.1,
-          "net_rtg": 1.19,
-          "my_3pt_pct": 0.342,
-          "opp_3pt_pct": 0.316,
-          "three_pt_adj": -1.94
-        },
-        "away": {
-          "games": 5,
-          "pace": 102.4,
-          "net_rtg": 15.43,
-          "my_3pt_pct": 0.373,
-          "opp_3pt_pct": 0.344,
-          "three_pt_adj": -1.61
-        }
-      },
-      "dual_hca": 1.2,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 2,
-        "home_deep_fav_rate": 0.0,
-        "home_deep_dog_n": 0,
-        "home_deep_dog_rate": null,
-        "away_deep_fav_n": 2,
-        "away_deep_fav_rate": 1.0,
-        "away_deep_dog_n": 0,
-        "away_deep_dog_rate": null
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": 2.315,
-          "spreadRaw": 2.5,
-          "spreadStr": "2-75",
-          "homeHk": 0.92,
-          "awayHk": 0.97,
-          "vigPct": 2.8,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798745441.6,
-          "tsTw": "01/01 03:30",
-          "effHome": 1.926,
-          "spreadRaw": 2.0,
-          "spreadStr": "2+25",
-          "homeHk": 0.94,
-          "awayHk": 0.96,
-          "vigPct": 2.6,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798748750.6,
-          "tsTw": "01/01 04:25",
-          "effHome": 1.816,
-          "spreadRaw": 2.0,
-          "spreadStr": "2+25",
-          "homeHk": 0.93,
-          "awayHk": 0.98,
-          "vigPct": 2.3,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910231",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "07:00",
-      "state": "post",
-      "home_zh": "國王",
-      "away_zh": "籃網",
-      "home_score": 105.0,
-      "away_score": 129.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": 5.0,
-      "open_home_spread": 4.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏主 0.5 分，重算後僅 0.6 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "國王 受讓（+5-50）",
-      "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
-      "risk_flags": [],
-      "tags": [
-        "美盤較甜"
-      ],
-      "fatigue_flags": [
-        "籃網6天4戰",
-        "籃網連客第3戰"
-      ],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 102.2,
-          "net_rtg": -19.36,
-          "my_3pt_pct": 0.333,
-          "opp_3pt_pct": 0.363,
-          "three_pt_adj": 1.25
-        },
-        "away": {
-          "games": 5,
-          "pace": 97.1,
-          "net_rtg": -1.44,
-          "my_3pt_pct": 0.381,
-          "opp_3pt_pct": 0.301,
-          "three_pt_adj": -2.5
-        }
-      },
-      "dual_hca": 1.63,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 0,
-        "home_deep_fav_rate": null,
-        "home_deep_dog_n": 4,
-        "home_deep_dog_rate": 0.5,
-        "away_deep_fav_n": 0,
-        "away_deep_fav_rate": null,
-        "away_deep_dog_n": 4,
-        "away_deep_dog_rate": 0.75
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798716807.4,
-          "tsTw": "12/31 19:33",
-          "effHome": 4.926,
-          "spreadRaw": 5.0,
-          "spreadStr": "5+25",
-          "homeHk": 0.93,
-          "awayHk": 0.95,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798755989.8,
-          "tsTw": "01/01 06:26",
-          "effHome": 5.223,
-          "spreadRaw": 5.0,
-          "spreadStr": "5-50",
-          "homeHk": 0.97,
-          "awayHk": 0.91,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798757995.3,
-          "tsTw": "01/01 06:59",
-          "effHome": 5.259,
-          "spreadRaw": 5.0,
-          "spreadStr": "5-50",
-          "homeHk": 0.98,
-          "awayHk": 0.91,
-          "vigPct": 2.9,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910232",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "09:00",
-      "state": "post",
-      "home_zh": "鵜鶘",
-      "away_zh": "湖人",
-      "home_score": 111.0,
-      "away_score": 116.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": 11.0,
-      "open_home_spread": 12.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 鵜鶘:Herbert Jones(Out)、鵜鶘:Michael Porter Jr.(Out) 新列缺陣，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "auto_rating_zh": "不可碰",
-      "auto_pick_text": "鵜鶘 受讓（+11.5）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "推薦側B2B",
-        "主力GTD(1)",
-        "推薦側4天3戰"
-      ],
-      "tags": [
-        "B2B",
-        "主力GTD",
-        "深盤"
-      ],
-      "fatigue_flags": [
-        "鵜鶘4天3戰",
-        "鵜鶘6天4戰",
-        "湖人跨時區"
-      ],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 98.6,
-          "net_rtg": -11.36,
-          "my_3pt_pct": 0.306,
-          "opp_3pt_pct": 0.353,
-          "three_pt_adj": 1.85
-        },
-        "away": {
-          "games": 5,
-          "pace": 98.8,
-          "net_rtg": -2.63,
-          "my_3pt_pct": 0.366,
-          "opp_3pt_pct": 0.387,
-          "three_pt_adj": 1.27
-        }
-      },
-      "dual_hca": 1.65,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 1,
-        "home_deep_fav_rate": 0.0,
-        "home_deep_dog_n": 2,
-        "home_deep_dog_rate": 0.0,
-        "away_deep_fav_n": 1,
-        "away_deep_fav_rate": 0.0,
-        "away_deep_dog_n": 0,
-        "away_deep_dog_rate": null
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": 12.185,
-          "spreadRaw": 12.0,
-          "spreadStr": "12-25",
-          "homeHk": 0.97,
-          "awayHk": 0.92,
-          "vigPct": 2.8,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798761570.2,
-          "tsTw": "01/01 07:59",
-          "effHome": 10.074,
-          "spreadRaw": 10.0,
-          "spreadStr": "10-25",
-          "homeHk": 0.95,
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": -14.889,
+          "spreadRaw": -15.0,
+          "spreadStr": "15+25",
+          "homeHk": 0.96,
           "awayHk": 0.93,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798764433.8,
-          "tsTw": "01/01 08:47",
-          "effHome": 11.553,
-          "spreadRaw": 11.0,
-          "spreadStr": "11.5",
-          "homeHk": 1.03,
-          "awayHk": 0.88,
-          "vigPct": 2.5,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 12:37:39"
+      "updated_at_tw": "2027-01-01 13:35:57"
     },
     {
-      "id": "401910233",
+      "id": "401910240",
       "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "09:00",
-      "state": "post",
-      "home_zh": "雷霆",
-      "away_zh": "熱火",
-      "home_score": 114.0,
-      "away_score": 109.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": -2.5,
-      "open_home_spread": -1.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "tw_date_key": "2027-01-02",
+      "tw_time": "10:30",
+      "state": "pre",
+      "home_zh": "爵士",
+      "away_zh": "塞爾提克",
+      "home_score": 0,
+      "away_score": 0,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
+      "home_spread": 7.5,
+      "open_home_spread": 7.5,
+      "total": 224.0,
+      "home_spread_odds": 0.98,
+      "away_spread_odds": 0.91,
+      "us_avg_spread": 7.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.2668,
+      "ml_implied_spread": 6.83,
+      "pin_age_min": 0.4,
+      "auto_verdict": "因為 對照去水等效 8+50，重算後僅 1.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "雷霆 讓分（2.5）",
+      "auto_pick_text": "塞爾提克 讓分（8+50）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
       "tags": [],
@@ -1092,185 +758,49 @@
         "away": []
       },
       "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 95.5,
-          "net_rtg": 7.54,
-          "my_3pt_pct": 0.419,
-          "opp_3pt_pct": 0.382,
-          "three_pt_adj": -1.39
-        },
-        "away": {
-          "games": 5,
-          "pace": 100.4,
-          "net_rtg": -18.93,
-          "my_3pt_pct": 0.378,
-          "opp_3pt_pct": 0.469,
-          "three_pt_adj": 2.5
-        }
+        "home": null,
+        "away": null
       },
-      "dual_hca": 2.7,
+      "dual_hca": 1.9,
       "deep_ats_stats": {
-        "home_deep_fav_n": 1,
-        "home_deep_fav_rate": 0.0,
-        "home_deep_dog_n": 1,
-        "home_deep_dog_rate": 1.0,
+        "home_deep_fav_n": 0,
+        "home_deep_fav_rate": null,
+        "home_deep_dog_n": 3,
+        "home_deep_dog_rate": 0.667,
         "away_deep_fav_n": 5,
-        "away_deep_fav_rate": 0.2,
+        "away_deep_fav_rate": 0.6,
         "away_deep_dog_n": 0,
         "away_deep_dog_rate": null
       },
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798695138.9,
-          "tsTw": "12/31 13:32",
-          "effHome": -2.5,
-          "spreadRaw": -2.5,
-          "spreadStr": "2.5",
-          "homeHk": 0.94,
-          "awayHk": 0.94,
-          "vigPct": 3.1,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "t60": {
-          "ts": 1798761570.2,
-          "tsTw": "01/01 07:59",
-          "effHome": -2.352,
-          "spreadRaw": -2.5,
-          "spreadStr": "2-75",
-          "homeHk": 0.97,
-          "awayHk": 0.93,
-          "vigPct": 2.6,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
-        "closing": {
-          "ts": 1798764433.8,
-          "tsTw": "01/01 08:47",
-          "effHome": -2.5,
-          "spreadRaw": -2.5,
-          "spreadStr": "2.5",
-          "homeHk": 0.95,
-          "awayHk": 0.95,
-          "vigPct": 2.6,
-          "provider": "Pinnacle",
-          "isPin": true
-        }
-      },
-      "updated_at_tw": "2027-01-01 12:37:39"
-    },
-    {
-      "id": "401910234",
-      "league": "NBA",
-      "tw_date_key": "2027-01-01",
-      "tw_time": "10:00",
-      "state": "in",
-      "home_zh": "太陽",
-      "away_zh": "尼克",
-      "home_score": 120.0,
-      "away_score": 100.0,
-      "odds_provider": null,
-      "has_pinnacle": false,
-      "home_spread": 1.5,
-      "open_home_spread": 2.5,
-      "total": null,
-      "home_spread_odds": null,
-      "away_spread_odds": null,
-      "us_avg_spread": null,
-      "sharp_diff": null,
-      "ml_home_prob": null,
-      "ml_implied_spread": null,
-      "pin_age_min": null,
-      "auto_verdict": "因為 太陽:Dejounte Murray(Out) 新列缺陣、較首見基準移動 0.8 分，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 太陽 受讓（+1-75），建議先觀望或查臨場新聞。",
-      "auto_rating_zh": "觀望",
-      "auto_pick_text": "太陽 受讓（+1-75）",
-      "auto_tolerance": "觸發護欄・降級觀望",
-      "risk_flags": [
-        "推薦側B2B",
-        "推薦側4天3戰"
-      ],
-      "tags": [
-        "B2B"
-      ],
-      "fatigue_flags": [
-        "太陽4天3戰",
-        "太陽6天4戰"
-      ],
-      "starters": {
-        "home": [],
-        "away": []
-      },
-      "recent_eff": {
-        "home": {
-          "games": 5,
-          "pace": 96.5,
-          "net_rtg": -4.56,
-          "my_3pt_pct": 0.363,
-          "opp_3pt_pct": 0.393,
-          "three_pt_adj": 1.74
-        },
-        "away": {
-          "games": 5,
-          "pace": 97.7,
-          "net_rtg": -1.84,
-          "my_3pt_pct": 0.308,
-          "opp_3pt_pct": 0.352,
-          "three_pt_adj": 1.68
-        }
-      },
-      "dual_hca": 1.71,
-      "deep_ats_stats": {
-        "home_deep_fav_n": 2,
-        "home_deep_fav_rate": 0.0,
-        "home_deep_dog_n": 1,
-        "home_deep_dog_rate": 1.0,
-        "away_deep_fav_n": 3,
-        "away_deep_fav_rate": 0.0,
-        "away_deep_dog_n": 0,
-        "away_deep_dog_rate": null
-      },
-      "steam_signal": false,
-      "pin_snapshots": {
-        "first": {
-          "ts": 1798716807.4,
-          "tsTw": "12/31 19:33",
-          "effHome": 2.259,
-          "spreadRaw": 2.0,
-          "spreadStr": "2-50",
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 7.759,
+          "spreadRaw": 7.5,
+          "spreadStr": "8+50",
           "homeHk": 0.98,
           "awayHk": 0.91,
           "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": {
-          "ts": 1798764433.8,
-          "tsTw": "01/01 08:47",
-          "effHome": 1.316,
-          "spreadRaw": 1.5,
-          "spreadStr": "1-75",
-          "homeHk": 0.93,
-          "awayHk": 0.98,
-          "vigPct": 2.3,
-          "provider": "Pinnacle",
-          "isPin": true
-        },
+        "t60": null,
         "closing": {
-          "ts": 1798768460.1,
-          "tsTw": "01/01 09:54",
-          "effHome": 1.426,
-          "spreadRaw": 1.5,
-          "spreadStr": "1-75",
-          "homeHk": 0.94,
-          "awayHk": 0.96,
-          "vigPct": 2.6,
+          "ts": 1798781757.2,
+          "tsTw": "01/01 13:35",
+          "effHome": 7.759,
+          "spreadRaw": 7.5,
+          "spreadStr": "8+50",
+          "homeHk": 0.98,
+          "awayHk": 0.91,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 12:37:39"
+      "updated_at_tw": "2027-01-01 13:35:57"
     }
   ]
 }
