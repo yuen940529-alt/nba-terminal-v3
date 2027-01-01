@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-01 17:39:09",
+  "updated_at_tw": "2027-01-01 18:37:23",
   "bucket_summary": {
     "overall": {
       "n": 110,
@@ -287,14 +287,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "9+75",
-      "spreadEffHome": 8.574,
+      "spreadEffHome": 8.649,
       "firstSpread": "8+50",
       "firstEffHome": 7.759,
       "closingSpread": "9+75",
-      "closingEffHome": 8.574,
-      "clvHome": -0.815,
-      "clvForPick": 0.815,
-      "clvFromFirst": 0.815,
+      "closingEffHome": 8.649,
+      "clvHome": -0.89,
+      "clvForPick": 0.89,
+      "clvFromFirst": 0.89,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -311,48 +311,52 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
-          "effHome": 8.574,
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
+          "effHome": 8.649,
           "spreadRaw": 8.5,
           "spreadStr": "9+75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
+          "homeHk": 0.96,
+          "awayHk": 0.92,
           "vigPct": 3.1,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "9+75",
-      "fairEffHome": 8.574,
+      "fairEffHome": 8.649,
       "vigPct": 3.1,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.92,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "away_fav",
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": false,
       "pickText": "塞爾提克 讓分（9+75）",
-      "modelMargin": -9.09,
-      "edge": -0.52,
-      "edgeBucket": "<1.5",
-      "tags": [],
-      "warnings": [],
+      "modelMargin": -11.02,
+      "edge": -2.37,
+      "edgeBucket": "2.2-3.5",
+      "tags": [
+        "主力GTD"
+      ],
+      "warnings": [
+        "主力GTD(1)"
+      ],
       "fatigueFlags": [],
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": -11.81,
         "srsMargin": -9.09,
-        "srsNo3ptMargin": -9.09,
-        "srsHalf3ptMargin": -9.09,
-        "srs3ptMargin": -9.09,
-        "v3StyleMargin": -11.81,
-        "withDualHcaMargin": -8.89,
-        "withFatigueMargin": -9.09,
-        "withAtsMargin": -9.3
+        "srsNo3ptMargin": -13.22,
+        "srsHalf3ptMargin": -12.22,
+        "srs3ptMargin": -11.02,
+        "v3StyleMargin": -13.41,
+        "withDualHcaMargin": -10.82,
+        "withFatigueMargin": -11.02,
+        "withAtsMargin": -11.23
       },
       "atsShadowAdv": -0.21,
       "dualHca": 1.9,
@@ -361,12 +365,26 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 100.1,
+          "net_rtg": 1.2,
+          "my_3pt_pct": 0.347,
+          "opp_3pt_pct": 0.379,
+          "three_pt_adj": 1.64
+        },
+        "away": {
+          "games": 5,
+          "pace": 102.1,
+          "net_rtg": 15.86,
+          "my_3pt_pct": 0.379,
+          "opp_3pt_pct": 0.328,
+          "three_pt_adj": -2.5
+        }
       },
-      "injNewCount": 0,
-      "injLongTermCount": 0,
-      "coreGtdCount": 0,
+      "injNewCount": 3,
+      "injLongTermCount": 1,
+      "coreGtdCount": 1,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -376,21 +394,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+0.00",
-          "impact": 0.0,
-          "note": "樣本收集累積中"
+          "valText": "+2.20",
+          "impact": 2.2,
+          "note": "主投34.7%(被投37.9%) / 客投37.9%(被投32.8%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "爵士-0.00 / 塞爾提克-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "爵士-4.13 / 塞爾提克-0.00",
+          "impact": -4.13,
+          "note": "Ace Bailey(主力-2.0|近5場) / Jaxson Hayes(輪替-1.5|近4場) / Jusuf Nurkic(輪替-0.6|近2場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主100.1/客102.1",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主+1.2/客+15.9（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -399,8 +417,8 @@
           "note": "僅影子記帳 主6場/客6場｜客深讓60%(5場)｜主深受67%(3場)"
         }
       ],
-      "summaryText": "因為 較首見基準移動 0.8 分，重算後僅 0.5 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/01 17:39",
+      "summaryText": "因為 爵士:Josh Green(Out)、爵士:Ace Bailey(Out) 新列缺陣、三分回歸修正(+2.2)、較首見基準移動 0.9 分，但觸發「主力GTD(1)」 → 偏向 塞爾提克 讓分（9+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "塞爾提克 讓分（8+50）",
       "manualLock": false,
@@ -447,8 +465,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
           "effHome": -14.444,
           "spreadRaw": -15.0,
           "spreadStr": "14.5",
@@ -561,8 +579,8 @@
           "note": "僅影子記帳 主6場/客6場｜主深讓0%(2場)｜客深受100%(1場)"
         }
       ],
-      "summaryText": "因為 獨行俠:Tobi Lawal(Out)、獨行俠:Kyrie Irving(Out) 新列缺陣、三分回歸修正(+1.4)，但觸發「獨贏背離2.9、主力GTD(4)、異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+14.5），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 17:39",
+      "summaryText": "因為 三分回歸修正(+1.4)，但觸發「獨贏背離2.9、主力GTD(4)、異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+14.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "獨行俠 受讓（+15+25）",
       "manualLock": false,
@@ -609,8 +627,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
           "effHome": 11.538,
           "spreadRaw": 11.5,
           "spreadStr": "11.5",
@@ -725,8 +743,8 @@
           "note": "僅影子記帳 主7場/客7場｜客深讓33%(3場)｜主深受43%(7場)"
         }
       ],
-      "summaryText": "因為 公鹿:Kyle Kuzma(Out)、公鹿:Jaime Jaquez Jr.(Out) 新列缺陣，但觸發「推薦側B2B、主力GTD(2)、推薦側4天3戰」 → 偏向 公鹿 受讓（+11.5），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 17:39",
+      "summaryText": "因為 對照去水等效 11.5，但觸發「推薦側B2B、主力GTD(2)、推薦側4天3戰」 → 偏向 公鹿 受讓（+11.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "公鹿 受讓（+11.5）",
       "manualLock": false,
@@ -748,15 +766,15 @@
       "homeZh": "活塞",
       "lineSource": "DraftKings去水基準",
       "favSide": "home",
-      "spreadStr": "7-25",
-      "spreadEffHome": -7.16,
+      "spreadStr": "7-50",
+      "spreadEffHome": -7.198,
       "firstSpread": "7-75",
       "firstEffHome": -7.425,
-      "closingSpread": "7-25",
-      "closingEffHome": -7.16,
-      "clvHome": -0.265,
-      "clvForPick": 0.265,
-      "clvFromFirst": 0.265,
+      "closingSpread": "7-50",
+      "closingEffHome": -7.198,
+      "clvHome": -0.227,
+      "clvForPick": 0.227,
+      "clvFromFirst": 0.227,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -773,23 +791,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
-          "effHome": -7.16,
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
+          "effHome": -7.198,
           "spreadRaw": -7.5,
-          "spreadStr": "7-25",
+          "spreadStr": "7-50",
           "homeHk": 0.95,
-          "awayHk": 0.86,
-          "vigPct": 5.0,
+          "awayHk": 0.87,
+          "vigPct": 4.8,
           "provider": "DraftKings",
           "isPin": false
         }
       },
-      "fairSpreadDisplay": "7-25",
-      "fairEffHome": -7.16,
-      "vigPct": 5.0,
+      "fairSpreadDisplay": "7-50",
+      "fairEffHome": -7.198,
+      "vigPct": 4.8,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.86,
+      "realJuiceHk": 0.87,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -797,16 +815,16 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "魔術 受讓（+7-25）",
+      "pickText": "魔術 受讓（+7-50）",
       "modelMargin": 5.65,
-      "edge": -1.51,
+      "edge": -1.55,
       "edgeBucket": "1.5-2.2",
       "tags": [
         "B2B"
       ],
       "warnings": [
         "推薦側B2B",
-        "獨贏背離2.5",
+        "獨贏背離2.3",
         "推薦側4天3戰",
         "推薦側連客3"
       ],
@@ -886,8 +904,8 @@
           "note": "僅影子記帳 主7場/客8場"
         }
       ],
-      "summaryText": "因為 對照去水等效 7-25，但觸發「推薦側B2B、獨贏背離2.5、推薦側4天3戰、推薦側連客3」 → 偏向 魔術 受讓（+7-25），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 17:39",
+      "summaryText": "因為 對照去水等效 7-50，但觸發「推薦側B2B、獨贏背離2.3、推薦側4天3戰、推薦側連客3」 → 偏向 魔術 受讓（+7-50），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "活塞 讓分（7-75）",
       "manualLock": false,
@@ -934,8 +952,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
           "effHome": -8.5,
           "spreadRaw": -8.5,
           "spreadStr": "8.5",
@@ -1047,7 +1065,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.6、主力GTD(3)」 → 偏向 暴龍 讓分（8.5），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 17:39",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "暴龍 讓分（8.5）",
       "manualLock": false,
@@ -1094,8 +1112,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798796350.0,
-          "tsTw": "01/01 17:39",
+          "ts": 1798799843.2,
+          "tsTw": "01/01 18:37",
           "effHome": 12.5,
           "spreadRaw": 12.5,
           "spreadStr": "12.5",
@@ -1207,7 +1225,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 12.5，但觸發「主力GTD(2)」 → 偏向 巫師 受讓（+12.5），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 17:39",
+      "lockedAt": "01/01 18:37",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "巫師 受讓（+12.5）",
       "manualLock": false,
