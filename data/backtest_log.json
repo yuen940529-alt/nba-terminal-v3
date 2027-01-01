@@ -1,17 +1,17 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-01 08:47:13",
+  "updated_at_tw": "2027-01-01 09:54:20",
   "bucket_summary": {
     "overall": {
-      "n": 106,
+      "n": 107,
       "w": 57,
-      "l": 49,
+      "l": 50,
       "p": 0,
-      "winRate": 0.5377,
-      "profitCredit": 4.289,
-      "roiCredit": 0.0405,
-      "profitReal": 4.051,
-      "roiReal": 0.0382,
+      "winRate": 0.5327,
+      "profitCredit": 3.289,
+      "roiCredit": 0.0307,
+      "profitReal": 3.051,
+      "roiReal": 0.0285,
       "avgClvFirst": -0.309
     },
     "byRating": {
@@ -40,30 +40,30 @@
         "avgClvFirst": -0.574
       },
       "avoid": {
-        "n": 36,
+        "n": 37,
         "w": 19,
-        "l": 17,
+        "l": 18,
         "p": 0,
-        "winRate": 0.5278,
-        "profitCredit": 1.05,
-        "roiCredit": 0.0292,
-        "profitReal": 0.92,
-        "roiReal": 0.0256,
-        "avgClvFirst": 0.194
+        "winRate": 0.5135,
+        "profitCredit": 0.05,
+        "roiCredit": 0.0014,
+        "profitReal": -0.08,
+        "roiReal": -0.0022,
+        "avgClvFirst": 0.178
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 36,
+        "n": 37,
         "w": 19,
-        "l": 17,
+        "l": 18,
         "p": 0,
-        "winRate": 0.5278,
-        "profitCredit": 1.05,
-        "roiCredit": 0.0292,
-        "profitReal": 0.92,
-        "roiReal": 0.0256,
-        "avgClvFirst": 0.194
+        "winRate": 0.5135,
+        "profitCredit": 0.05,
+        "roiCredit": 0.0014,
+        "profitReal": -0.08,
+        "roiReal": -0.0022,
+        "avgClvFirst": 0.178
       },
       "1.5-2.2": {
         "n": 16,
@@ -116,16 +116,16 @@
     },
     "bySpreadBucket": {
       "normal": {
-        "n": 59,
+        "n": 60,
         "w": 34,
-        "l": 25,
+        "l": 26,
         "p": 0,
-        "winRate": 0.5763,
-        "profitCredit": 6.499,
-        "roiCredit": 0.1102,
-        "profitReal": 6.221,
-        "roiReal": 0.1054,
-        "avgClvFirst": -0.115
+        "winRate": 0.5667,
+        "profitCredit": 5.499,
+        "roiCredit": 0.0916,
+        "profitReal": 5.221,
+        "roiReal": 0.087,
+        "avgClvFirst": -0.119
       },
       "mid_deep": {
         "n": 21,
@@ -287,15 +287,15 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "1-75",
-      "spreadEffHome": 1.316,
+      "spreadEffHome": 1.426,
       "firstSpread": "2-50",
       "firstEffHome": 2.259,
       "closingSpread": "1-75",
-      "closingEffHome": 1.316,
-      "clvHome": 0.943,
-      "clvForPick": 0.943,
-      "clvFromFirst": 0.943,
-      "clvFromT60": 0.0,
+      "closingEffHome": 1.426,
+      "clvHome": 0.833,
+      "clvForPick": 0.833,
+      "clvFromFirst": 0.833,
+      "clvFromT60": -0.11,
       "pinSnapshots": {
         "first": {
           "ts": 1798716807.4,
@@ -322,23 +322,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798764433.8,
-          "tsTw": "01/01 08:47",
-          "effHome": 1.316,
+          "ts": 1798768460.1,
+          "tsTw": "01/01 09:54",
+          "effHome": 1.426,
           "spreadRaw": 1.5,
           "spreadStr": "1-75",
-          "homeHk": 0.93,
-          "awayHk": 0.98,
-          "vigPct": 2.3,
+          "homeHk": 0.94,
+          "awayHk": 0.96,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "1-75",
-      "fairEffHome": 1.316,
-      "vigPct": 2.3,
+      "fairEffHome": 1.426,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.93,
+      "realJuiceHk": 0.94,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -347,16 +347,14 @@
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "太陽 受讓（+1-75）",
-      "modelMargin": 3.41,
-      "edge": 4.73,
-      "edgeBucket": "3.5-4.8",
+      "modelMargin": 1.97,
+      "edge": 3.4,
+      "edgeBucket": "2.2-3.5",
       "tags": [
-        "B2B",
-        "主力GTD"
+        "B2B"
       ],
       "warnings": [
         "推薦側B2B",
-        "主力GTD(1)",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -367,13 +365,13 @@
       "shadowModels": {
         "rawMargin": 0.22,
         "srsMargin": 0.71,
-        "srsNo3ptMargin": 3.35,
-        "srsHalf3ptMargin": 3.38,
-        "srs3ptMargin": 3.41,
-        "v3StyleMargin": 0.62,
-        "withDualHcaMargin": 3.52,
-        "withFatigueMargin": 2.16,
-        "withAtsMargin": 3.9
+        "srsNo3ptMargin": 1.91,
+        "srsHalf3ptMargin": 1.94,
+        "srs3ptMargin": 1.97,
+        "v3StyleMargin": 0.22,
+        "withDualHcaMargin": 2.08,
+        "withFatigueMargin": 0.72,
+        "withAtsMargin": 2.46
       },
       "atsShadowAdv": 0.49,
       "dualHca": 1.71,
@@ -399,9 +397,9 @@
           "three_pt_adj": 1.68
         }
       },
-      "injNewCount": 2,
+      "injNewCount": 3,
       "injLongTermCount": 5,
-      "coreGtdCount": 1,
+      "coreGtdCount": 0,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -417,9 +415,9 @@
         },
         {
           "label": "突發傷兵加權",
-          "valText": "太陽-0.00 / 尼克-2.64",
-          "impact": 2.64,
-          "note": "Landry Shamet(輪替-0.8|近2場) / OG Anunoby(主力-1.9|近5場)"
+          "valText": "太陽-1.44 / 尼克-2.64",
+          "impact": 1.2,
+          "note": "Dejounte Murray(主力-1.4|近5場) / Landry Shamet(輪替-0.8|近2場) / OG Anunoby(主力-1.9|近5場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
@@ -434,8 +432,8 @@
           "note": "僅影子記帳 主7場/客6場"
         }
       ],
-      "summaryText": "因為 較首見基準移動 0.9 分，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰」 → 偏向 太陽 受讓（+1-75），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/01 08:47",
+      "summaryText": "因為 太陽:Dejounte Murray(Out) 新列缺陣、較首見基準移動 0.8 分，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 太陽 受讓（+1-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/01 09:54",
       "firstLockedAt": "12/31 13:32",
       "firstPickText": "太陽 受讓（+2-75）",
       "manualLock": false,
@@ -939,13 +937,13 @@
       "firstLockedAt": "12/31 13:32",
       "firstPickText": "籃網 讓分（4-75）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 105,
+      "awayScore": 129,
+      "resultCode": "L",
+      "resultLabel": "全輸",
+      "profit": -1.0,
+      "profitRealHk": -1.0
     },
     {
       "modelVer": "v4_lean_quant",
