@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-01 09:54:20",
+  "updated_at_tw": "2027-01-01 10:41:05",
   "api_credits_remaining": 19994,
   "health": {
     "status": "ok",
@@ -8,10 +8,10 @@
     "espn_ok": 2,
     "espn_err": 0,
     "odds_ok": true,
-    "odds_status": "fetched",
+    "odds_status": "skipped_no_pregame",
     "last_odds_ok_tw": "2027-01-01 09:54:20",
     "api_credits_remaining": 19994,
-    "pin_available_cnt": 1,
+    "pin_available_cnt": 0,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -394,7 +394,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910227",
@@ -507,7 +507,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910228",
@@ -617,7 +617,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910229",
@@ -725,7 +725,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910230",
@@ -833,7 +833,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910231",
@@ -941,7 +941,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910232",
@@ -951,8 +951,8 @@
       "state": "in",
       "home_zh": "鵜鶘",
       "away_zh": "湖人",
-      "home_score": 46.0,
-      "away_score": 53.0,
+      "home_score": 69.0,
+      "away_score": 86.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 11.0,
@@ -1056,7 +1056,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910233",
@@ -1066,8 +1066,8 @@
       "state": "in",
       "home_zh": "雷霆",
       "away_zh": "熱火",
-      "home_score": 37.0,
-      "away_score": 36.0,
+      "home_score": 74.0,
+      "away_score": 74.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": -2.5,
@@ -1159,30 +1159,30 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     },
     {
       "id": "401910234",
       "league": "NBA",
       "tw_date_key": "2027-01-01",
       "tw_time": "10:00",
-      "state": "pre",
+      "state": "in",
       "home_zh": "太陽",
       "away_zh": "尼克",
-      "home_score": 0,
-      "away_score": 0,
-      "odds_provider": "Pinnacle",
-      "has_pinnacle": true,
+      "home_score": 33.0,
+      "away_score": 25.0,
+      "odds_provider": null,
+      "has_pinnacle": false,
       "home_spread": 1.5,
       "open_home_spread": 2.5,
-      "total": 215.0,
-      "home_spread_odds": 0.94,
-      "away_spread_odds": 0.96,
-      "us_avg_spread": 1.5,
-      "sharp_diff": 0.0,
-      "ml_home_prob": 0.477,
-      "ml_implied_spread": 0.62,
-      "pin_age_min": 0.1,
+      "total": null,
+      "home_spread_odds": null,
+      "away_spread_odds": null,
+      "us_avg_spread": null,
+      "sharp_diff": null,
+      "ml_home_prob": null,
+      "ml_implied_spread": null,
+      "pin_age_min": null,
       "auto_verdict": "因為 太陽:Dejounte Murray(Out) 新列缺陣、較首見基準移動 0.8 分，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 太陽 受讓（+1-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "太陽 受讓（+1-75）",
@@ -1270,7 +1270,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-01 09:54:20"
+      "updated_at_tw": "2027-01-01 10:41:05"
     }
   ]
 }
