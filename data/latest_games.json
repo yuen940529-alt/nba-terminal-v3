@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 07:25:34",
-  "api_credits_remaining": 19928,
+  "updated_at_tw": "2027-01-02 07:56:07",
+  "api_credits_remaining": 19925,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,8 +9,8 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2027-01-02 07:25:34",
-    "api_credits_remaining": 19928,
+    "last_odds_ok_tw": "2027-01-02 07:56:07",
+    "api_credits_remaining": 19925,
     "pin_available_cnt": 5,
     "srs_teams_cnt": 30
   },
@@ -297,8 +297,8 @@
       "state": "in",
       "home_zh": "巫師",
       "away_zh": "馬刺",
-      "home_score": 53.0,
-      "away_score": 72.0,
+      "home_score": 76.0,
+      "away_score": 103.0,
       "odds_provider": null,
       "has_pinnacle": false,
       "home_spread": 12.0,
@@ -400,7 +400,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     },
     {
       "id": "401910236",
@@ -423,7 +423,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.6913,
       "ml_implied_spread": -5.45,
-      "pin_age_min": 0.1,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 較首見基準移動 0.8 分，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "魔術 受讓（+7+75）",
@@ -501,8 +501,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798845934.8,
-          "tsTw": "01/02 07:25",
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
           "effHome": -6.684,
           "spreadRaw": -6.5,
           "spreadStr": "7+75",
@@ -513,7 +513,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     },
     {
       "id": "401910237",
@@ -536,8 +536,8 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.7656,
       "ml_implied_spread": -8.0,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 暴龍:Jakob Poeltl(Out) 新列缺陣、三分回歸修正(+2.2)，但觸發「獨贏背離1.5」 → 偏向 暴龍 讓分（9-75），建議先觀望或查臨場新聞。",
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.5」 → 偏向 暴龍 讓分（9-75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "暴龍 讓分（9-75）",
       "auto_tolerance": "觸發護欄・降級觀望",
@@ -612,8 +612,8 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798845934.8,
-          "tsTw": "01/02 07:25",
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
           "effHome": -9.352,
           "spreadRaw": -9.5,
           "spreadStr": "9-75",
@@ -624,7 +624,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     },
     {
       "id": "401910238",
@@ -640,27 +640,25 @@
       "has_pinnacle": true,
       "home_spread": 11.5,
       "open_home_spread": 11.5,
-      "total": 230.0,
-      "home_spread_odds": 0.95,
-      "away_spread_odds": 0.93,
-      "us_avg_spread": 11.83,
-      "sharp_diff": -0.33,
-      "ml_home_prob": 0.1915,
-      "ml_implied_spread": 9.73,
-      "pin_age_min": 0.1,
-      "auto_verdict": "因為 公鹿:Ryan Rollins(Out) 新列缺陣，但觸發「推薦側B2B、獨贏背離1.8、主力GTD(1)、推薦側4天3戰」 → 偏向 公鹿 受讓（+12+75），建議先觀望或查臨場新聞。",
+      "total": 229.0,
+      "home_spread_odds": 0.97,
+      "away_spread_odds": 0.92,
+      "us_avg_spread": 11.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.1882,
+      "ml_implied_spread": 9.88,
+      "pin_age_min": 0.3,
+      "auto_verdict": "因為 76人:Kentavious Caldwell-Pope(Out)、76人:VJ Edgecombe(Out) 新列缺陣，但觸發「推薦側B2B、獨贏背離1.6、推薦側4天3戰」 → 偏向 公鹿 受讓（+12+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "公鹿 受讓（+12+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
-        "獨贏背離1.8",
-        "主力GTD(1)",
+        "獨贏背離1.6",
         "推薦側4天3戰"
       ],
       "tags": [
         "B2B",
-        "主力GTD",
         "深盤"
       ],
       "fatigue_flags": [
@@ -717,21 +715,32 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1798845934.8,
-          "tsTw": "01/02 07:25",
-          "effHome": 11.574,
+        "t60": {
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
+          "effHome": 11.685,
           "spreadRaw": 11.5,
           "spreadStr": "12+75",
-          "homeHk": 0.95,
-          "awayHk": 0.93,
-          "vigPct": 3.1,
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
+          "effHome": 11.685,
+          "spreadRaw": 11.5,
+          "spreadStr": "12+75",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     },
     {
       "id": "401910239",
@@ -754,7 +763,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.8481,
       "ml_implied_spread": -11.62,
-      "pin_age_min": 0.1,
+      "pin_age_min": 0.3,
       "auto_verdict": "因為 三分回歸修正(+1.4)、較首見基準移動 1.4 分，但觸發「獨贏背離1.9、主力GTD(4)、異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+13.5），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "獨行俠 受讓（+13.5）",
@@ -823,8 +832,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798845934.8,
-          "tsTw": "01/02 07:25",
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
           "effHome": -13.5,
           "spreadRaw": -13.5,
           "spreadStr": "13.5",
@@ -835,7 +844,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     },
     {
       "id": "401910240",
@@ -858,7 +867,7 @@
       "sharp_diff": 0.0,
       "ml_home_prob": 0.2582,
       "ml_implied_spread": 7.13,
-      "pin_age_min": 0.1,
+      "pin_age_min": 0.3,
       "auto_verdict": "因為 三分回歸修正(+2.2)、較首見基準移動 0.9 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
       "auto_pick_text": "爵士 受讓（+9+75）",
@@ -915,8 +924,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798845934.8,
-          "tsTw": "01/02 07:25",
+          "ts": 1798847767.8,
+          "tsTw": "01/02 07:56",
           "effHome": 8.684,
           "spreadRaw": 8.5,
           "spreadStr": "9+75",
@@ -927,7 +936,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 07:25:34"
+      "updated_at_tw": "2027-01-02 07:56:07"
     }
   ]
 }
