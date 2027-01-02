@@ -1,18 +1,18 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 12:34:25",
+  "updated_at_tw": "2027-01-02 13:23:09",
   "bucket_summary": {
     "overall": {
-      "n": 115,
+      "n": 116,
       "w": 62,
-      "l": 53,
+      "l": 54,
       "p": 0,
-      "winRate": 0.5391,
-      "profitCredit": 5.629,
-      "roiCredit": 0.0489,
-      "profitReal": 5.501,
-      "roiReal": 0.0478,
-      "avgClvFirst": -0.251
+      "winRate": 0.5345,
+      "profitCredit": 4.629,
+      "roiCredit": 0.0399,
+      "profitReal": 4.501,
+      "roiReal": 0.0388,
+      "avgClvFirst": -0.258
     },
     "byRating": {
       "playable": {
@@ -40,30 +40,30 @@
         "avgClvFirst": -0.489
       },
       "avoid": {
-        "n": 40,
+        "n": 41,
         "w": 21,
-        "l": 19,
+        "l": 20,
         "p": 0,
-        "winRate": 0.525,
-        "profitCredit": 0.95,
-        "roiCredit": 0.0238,
-        "profitReal": 0.9,
-        "roiReal": 0.0225,
-        "avgClvFirst": 0.195
+        "winRate": 0.5122,
+        "profitCredit": -0.05,
+        "roiCredit": -0.0012,
+        "profitReal": -0.1,
+        "roiReal": -0.0024,
+        "avgClvFirst": 0.164
       }
     },
     "byEdgeBucket": {
       "<1.5": {
-        "n": 40,
+        "n": 41,
         "w": 21,
-        "l": 19,
+        "l": 20,
         "p": 0,
-        "winRate": 0.525,
-        "profitCredit": 0.95,
-        "roiCredit": 0.0238,
-        "profitReal": 0.9,
-        "roiReal": 0.0225,
-        "avgClvFirst": 0.195
+        "winRate": 0.5122,
+        "profitCredit": -0.05,
+        "roiCredit": -0.0012,
+        "profitReal": -0.1,
+        "roiReal": -0.0024,
+        "avgClvFirst": 0.164
       },
       "1.5-2.2": {
         "n": 16,
@@ -128,16 +128,16 @@
         "avgClvFirst": -0.089
       },
       "mid_deep": {
-        "n": 22,
+        "n": 23,
         "w": 14,
-        "l": 8,
+        "l": 9,
         "p": 0,
-        "winRate": 0.6364,
-        "profitCredit": 5.24,
-        "roiCredit": 0.2382,
-        "profitReal": 5.22,
-        "roiReal": 0.2373,
-        "avgClvFirst": -0.59
+        "winRate": 0.6087,
+        "profitCredit": 4.24,
+        "roiCredit": 0.1843,
+        "profitReal": 4.22,
+        "roiReal": 0.1835,
+        "avgClvFirst": -0.609
       },
       "deep_fav": {
         "n": 12,
@@ -166,15 +166,15 @@
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 32,
-        "w": 17,
+        "n": 33,
+        "w": 18,
         "l": 15,
         "p": 0,
-        "winRate": 0.5312,
-        "profitCredit": 2.52,
-        "roiCredit": 0.0788,
-        "profitReal": 2.52,
-        "roiReal": 0.0788,
+        "winRate": 0.5455,
+        "profitCredit": 3.47,
+        "roiCredit": 0.1052,
+        "profitReal": 3.47,
+        "roiReal": 0.1052,
         "avgClvFirst": null
       },
       "srsMargin": {
@@ -226,15 +226,15 @@
         "avgClvFirst": null
       },
       "v3StyleMargin": {
-        "n": 27,
-        "w": 15,
+        "n": 28,
+        "w": 16,
         "l": 12,
         "p": 0,
-        "winRate": 0.5556,
-        "profitCredit": 3.03,
-        "roiCredit": 0.1122,
-        "profitReal": 3.03,
-        "roiReal": 0.1122,
+        "winRate": 0.5714,
+        "profitCredit": 3.98,
+        "roiCredit": 0.1421,
+        "profitReal": 3.98,
+        "roiReal": 0.1421,
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
@@ -276,6 +276,1289 @@
     }
   },
   "records": [
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910249",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798941600000,
+      "twTime": "10:00",
+      "awayZh": "國王",
+      "homeZh": "太陽",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "home",
+      "spreadStr": "13+25",
+      "spreadEffHome": -12.926,
+      "firstSpread": "13+25",
+      "firstEffHome": -12.926,
+      "closingSpread": "13+25",
+      "closingEffHome": -12.926,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -12.926,
+          "spreadRaw": -13.0,
+          "spreadStr": "13+25",
+          "homeHk": 0.95,
+          "awayHk": 0.93,
+          "vigPct": 3.1,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -12.926,
+          "spreadRaw": -13.0,
+          "spreadStr": "13+25",
+          "homeHk": 0.95,
+          "awayHk": 0.93,
+          "vigPct": 3.1,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "13+25",
+      "fairEffHome": -12.926,
+      "vigPct": 3.1,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.93,
+      "spreadHkDefaulted": false,
+      "rating": "avoid",
+      "ratingZh": "不可碰",
+      "sideKey": "away_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": false,
+      "pickText": "國王 受讓（+13+25）",
+      "modelMargin": 11.48,
+      "edge": -1.45,
+      "edgeBucket": "<1.5",
+      "tags": [
+        "深盤"
+      ],
+      "warnings": [
+        "獨贏背離2.0"
+      ],
+      "fatigueFlags": [
+        "太陽4天3戰",
+        "太陽6天4戰"
+      ],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 12.38,
+        "srsMargin": 11.48,
+        "srsNo3ptMargin": 11.48,
+        "srsHalf3ptMargin": 11.48,
+        "srs3ptMargin": 11.48,
+        "v3StyleMargin": 12.38,
+        "withDualHcaMargin": 11.53,
+        "withFatigueMargin": 10.23,
+        "withAtsMargin": 12.53
+      },
+      "atsShadowAdv": 1.05,
+      "dualHca": 1.65,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "+9.9 + 主場1.6",
+          "impact": 11.48,
+          "note": "主SOS +0.3 / 客SOS +1.2｜雙邊主場1.6"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "太陽-0.00 / 國王-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "太陽(+0.9) / 國王(-7.3)",
+          "impact": 1.05,
+          "note": "僅影子記帳 主8場/客7場｜主深讓0%(2場)｜客深受50%(4場)"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 13+25，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "國王 受讓（+13+25）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910248",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798939800000,
+      "twTime": "09:30",
+      "awayZh": "籃網",
+      "homeZh": "勇士",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "home",
+      "spreadStr": "8-75",
+      "spreadEffHome": -8.315,
+      "firstSpread": "8-75",
+      "firstEffHome": -8.315,
+      "closingSpread": "8-75",
+      "closingEffHome": -8.315,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -8.315,
+          "spreadRaw": -8.5,
+          "spreadStr": "8-75",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -8.315,
+          "spreadRaw": -8.5,
+          "spreadStr": "8-75",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "8-75",
+      "fairEffHome": -8.315,
+      "vigPct": 2.8,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.92,
+      "spreadHkDefaulted": false,
+      "rating": "wait",
+      "ratingZh": "觀望",
+      "sideKey": "away_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": false,
+      "pickText": "籃網 受讓（+8-75）",
+      "modelMargin": 6.03,
+      "edge": -2.28,
+      "edgeBucket": "2.2-3.5",
+      "tags": [],
+      "warnings": [
+        "推薦側連客4"
+      ],
+      "fatigueFlags": [
+        "籃網連客第4戰"
+      ],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 3.75,
+        "srsMargin": 6.03,
+        "srsNo3ptMargin": 6.03,
+        "srsHalf3ptMargin": 6.03,
+        "srs3ptMargin": 6.03,
+        "v3StyleMargin": 3.75,
+        "withDualHcaMargin": 5.18,
+        "withFatigueMargin": 6.63,
+        "withAtsMargin": 4.94
+      },
+      "atsShadowAdv": -1.09,
+      "dualHca": 2.55,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "+2.4 + 主場3.4",
+          "impact": 5.78,
+          "note": "主SOS +0.3 / 客SOS +0.1｜雙邊主場2.5"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "勇士-0.00 / 籃網-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "勇士(-1.1) / 籃網(+6.4)",
+          "impact": -1.09,
+          "note": "僅影子記帳 主8場/客8場｜主深讓100%(1場)｜客深受75%(4場)"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 8-75，但觸發「推薦側連客4」 → 偏向 籃網 受讓（+8-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "籃網 受讓（+8-75）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910246",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798938000000,
+      "twTime": "09:00",
+      "awayZh": "湖人",
+      "homeZh": "公牛",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "away",
+      "spreadStr": "7-25",
+      "spreadEffHome": 7.111,
+      "firstSpread": "7-25",
+      "firstEffHome": 7.111,
+      "closingSpread": "7-25",
+      "closingEffHome": 7.111,
+      "clvHome": 0.0,
+      "clvForPick": 0.0,
+      "clvFromFirst": 0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 7.111,
+          "spreadRaw": 7.0,
+          "spreadStr": "7-25",
+          "homeHk": 0.96,
+          "awayHk": 0.93,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 7.111,
+          "spreadRaw": 7.0,
+          "spreadStr": "7-25",
+          "homeHk": 0.96,
+          "awayHk": 0.93,
+          "vigPct": 2.8,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "7-25",
+      "fairEffHome": 7.111,
+      "vigPct": 2.8,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.96,
+      "spreadHkDefaulted": false,
+      "rating": "playable",
+      "ratingZh": "可碰",
+      "sideKey": "home_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": true,
+      "pickText": "公牛 受讓（+7-25）",
+      "modelMargin": -3.19,
+      "edge": 3.92,
+      "edgeBucket": "3.5-4.8",
+      "tags": [
+        "美盤較甜"
+      ],
+      "warnings": [],
+      "fatigueFlags": [],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": -4.45,
+        "srsMargin": -3.19,
+        "srsNo3ptMargin": -3.19,
+        "srsHalf3ptMargin": -3.19,
+        "srs3ptMargin": -3.19,
+        "v3StyleMargin": -4.45,
+        "withDualHcaMargin": -3.52,
+        "withFatigueMargin": -3.19,
+        "withAtsMargin": -2.34
+      },
+      "atsShadowAdv": 0.85,
+      "dualHca": 1.68,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "-5.5 + 主場2.0",
+          "impact": -3.44,
+          "note": "主SOS +0.9 / 客SOS -0.8｜雙邊主場1.7"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "公牛-0.00 / 湖人-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "公牛(+6.2) / 湖人(-0.5)",
+          "impact": 0.85,
+          "note": "僅影子記帳 主7場/客8場"
+        }
+      ],
+      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，重算後空間 +3.9 分且護欄全過 → 建議留意【公牛 受讓（+7-25）】。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "公牛 受讓（+7-25）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910247",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798938000000,
+      "twTime": "09:00",
+      "awayZh": "爵士",
+      "homeZh": "雷霆",
+      "lineSource": "DraftKings去水基準",
+      "favSide": "home",
+      "spreadStr": "11.5",
+      "spreadEffHome": -11.5,
+      "firstSpread": "11.5",
+      "firstEffHome": -11.5,
+      "closingSpread": "11.5",
+      "closingEffHome": -11.5,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -11.5,
+          "spreadRaw": -11.5,
+          "spreadStr": "11.5",
+          "homeHk": 0.91,
+          "awayHk": 0.91,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -11.5,
+          "spreadRaw": -11.5,
+          "spreadStr": "11.5",
+          "homeHk": 0.91,
+          "awayHk": 0.91,
+          "vigPct": 4.7,
+          "provider": "DraftKings",
+          "isPin": false
+        }
+      },
+      "fairSpreadDisplay": "11.5",
+      "fairEffHome": -11.5,
+      "vigPct": 4.7,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.91,
+      "spreadHkDefaulted": false,
+      "rating": "wait",
+      "ratingZh": "觀望",
+      "sideKey": "away_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": false,
+      "pickText": "爵士 受讓（+11.5）",
+      "modelMargin": 9.77,
+      "edge": -1.73,
+      "edgeBucket": "1.5-2.2",
+      "tags": [
+        "B2B",
+        "深盤"
+      ],
+      "warnings": [
+        "推薦側B2B",
+        "推薦側4天3戰"
+      ],
+      "fatigueFlags": [
+        "爵士4天3戰"
+      ],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 11.89,
+        "srsMargin": 9.77,
+        "srsNo3ptMargin": 9.77,
+        "srsHalf3ptMargin": 9.77,
+        "srs3ptMargin": 9.77,
+        "v3StyleMargin": 11.89,
+        "withDualHcaMargin": 9.49,
+        "withFatigueMargin": 10.52,
+        "withAtsMargin": 10.05
+      },
+      "atsShadowAdv": 0.28,
+      "dualHca": 1.9,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "+5.5 + 主場2.2",
+          "impact": 7.67,
+          "note": "主SOS -0.8 / 客SOS +1.4｜雙邊主場1.9"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "雷霆-0.00 / 爵士-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "雷霆(+5.0) / 爵士(+4.2)",
+          "impact": 0.28,
+          "note": "僅影子記帳 主8場/客6場｜主深讓0%(1場)｜客深受67%(3場)"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 11.5，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 爵士 受讓（+11.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "爵士 受讓（+11.5）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910245",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798936200000,
+      "twTime": "08:30",
+      "awayZh": "獨行俠",
+      "homeZh": "老鷹",
+      "lineSource": "DraftKings去水基準",
+      "favSide": "home",
+      "spreadStr": "7+50",
+      "spreadEffHome": -6.802,
+      "firstSpread": "7+50",
+      "firstEffHome": -6.802,
+      "closingSpread": "7+50",
+      "closingEffHome": -6.802,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -6.802,
+          "spreadRaw": -6.5,
+          "spreadStr": "7+50",
+          "homeHk": 0.87,
+          "awayHk": 0.95,
+          "vigPct": 4.8,
+          "provider": "DraftKings",
+          "isPin": false
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -6.802,
+          "spreadRaw": -6.5,
+          "spreadStr": "7+50",
+          "homeHk": 0.87,
+          "awayHk": 0.95,
+          "vigPct": 4.8,
+          "provider": "DraftKings",
+          "isPin": false
+        }
+      },
+      "fairSpreadDisplay": "7+50",
+      "fairEffHome": -6.802,
+      "vigPct": 4.8,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.95,
+      "spreadHkDefaulted": false,
+      "rating": "wait",
+      "ratingZh": "觀望",
+      "sideKey": "away_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": false,
+      "pickText": "獨行俠 受讓（+7+50）",
+      "modelMargin": 2.4,
+      "edge": -4.4,
+      "edgeBucket": "3.5-4.8",
+      "tags": [
+        "B2B"
+      ],
+      "warnings": [
+        "推薦側B2B",
+        "獨贏背離1.5"
+      ],
+      "fatigueFlags": [],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 1.0,
+        "srsMargin": 2.4,
+        "srsNo3ptMargin": 2.4,
+        "srsHalf3ptMargin": 2.4,
+        "srs3ptMargin": 2.4,
+        "v3StyleMargin": 1.0,
+        "withDualHcaMargin": 2.86,
+        "withFatigueMargin": 2.4,
+        "withAtsMargin": 1.2
+      },
+      "atsShadowAdv": -1.2,
+      "dualHca": 2.29,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "-1.5 + 主場1.8",
+          "impact": 0.3,
+          "note": "主SOS +0.2 / 客SOS +0.3｜雙邊主場2.3"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "老鷹-0.00 / 獨行俠-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "老鷹(-1.0) / 獨行俠(+10.7)",
+          "impact": -1.2,
+          "note": "僅影子記帳 主8場/客7場"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 7+50，但觸發「推薦側B2B、獨贏背離1.5」 → 偏向 獨行俠 受讓（+7+50），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "獨行俠 受讓（+7+50）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910243",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798934400000,
+      "twTime": "08:00",
+      "awayZh": "灰狼",
+      "homeZh": "溜馬",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "away",
+      "spreadStr": "3+75",
+      "spreadEffHome": 2.592,
+      "firstSpread": "3+75",
+      "firstEffHome": 2.592,
+      "closingSpread": "3+75",
+      "closingEffHome": 2.592,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 2.592,
+          "spreadRaw": 3.0,
+          "spreadStr": "3+75",
+          "homeHk": 0.89,
+          "awayHk": 1.0,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 2.592,
+          "spreadRaw": 3.0,
+          "spreadStr": "3+75",
+          "homeHk": 0.89,
+          "awayHk": 1.0,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "3+75",
+      "fairEffHome": 2.592,
+      "vigPct": 2.9,
+      "spreadHk": 0.95,
+      "realJuiceHk": 1.0,
+      "spreadHkDefaulted": false,
+      "rating": "avoid",
+      "ratingZh": "不可碰",
+      "sideKey": "away_fav",
+      "sideType": "讓分",
+      "isFavPick": true,
+      "pickIsHome": false,
+      "pickText": "灰狼 讓分（3+75）",
+      "modelMargin": -3.33,
+      "edge": -0.74,
+      "edgeBucket": "<1.5",
+      "tags": [],
+      "warnings": [],
+      "fatigueFlags": [],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": -3.9,
+        "srsMargin": -3.33,
+        "srsNo3ptMargin": -3.33,
+        "srsHalf3ptMargin": -3.33,
+        "srs3ptMargin": -3.33,
+        "v3StyleMargin": -3.9,
+        "withDualHcaMargin": -3.71,
+        "withFatigueMargin": -3.33,
+        "withAtsMargin": -2.81
+      },
+      "atsShadowAdv": 0.52,
+      "dualHca": 1.22,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "-4.9 + 主場1.6",
+          "impact": -3.33,
+          "note": "主SOS -0.4 / 客SOS -0.8｜雙邊主場1.2"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "溜馬-0.00 / 灰狼-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "溜馬(-0.6) / 灰狼(-4.8)",
+          "impact": 0.52,
+          "note": "僅影子記帳 主8場/客7場"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 3+75，重算後僅 0.7 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "灰狼 讓分（3+75）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910244",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798934400000,
+      "twTime": "08:00",
+      "awayZh": "熱火",
+      "homeZh": "鵜鶘",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "away",
+      "spreadStr": "6.5",
+      "spreadEffHome": 6.482,
+      "firstSpread": "6.5",
+      "firstEffHome": 6.482,
+      "closingSpread": "6.5",
+      "closingEffHome": 6.482,
+      "clvHome": 0.0,
+      "clvForPick": 0.0,
+      "clvFromFirst": 0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 6.482,
+          "spreadRaw": 6.0,
+          "spreadStr": "6.5",
+          "homeHk": 1.01,
+          "awayHk": 0.88,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 6.482,
+          "spreadRaw": 6.0,
+          "spreadStr": "6.5",
+          "homeHk": 1.01,
+          "awayHk": 0.88,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "6.5",
+      "fairEffHome": 6.482,
+      "vigPct": 2.9,
+      "spreadHk": 0.95,
+      "realJuiceHk": 1.01,
+      "spreadHkDefaulted": false,
+      "rating": "wait",
+      "ratingZh": "觀望",
+      "sideKey": "home_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": true,
+      "pickText": "鵜鶘 受讓（+6.5）",
+      "modelMargin": -2.49,
+      "edge": 3.99,
+      "edgeBucket": "3.5-4.8",
+      "tags": [
+        "美盤較甜"
+      ],
+      "warnings": [
+        "推薦側4天3戰"
+      ],
+      "fatigueFlags": [
+        "鵜鶘4天3戰",
+        "鵜鶘6天4戰",
+        "熱火連客第3戰"
+      ],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": -1.68,
+        "srsMargin": -2.49,
+        "srsNo3ptMargin": -2.49,
+        "srsHalf3ptMargin": -2.49,
+        "srs3ptMargin": -2.49,
+        "v3StyleMargin": -1.68,
+        "withDualHcaMargin": -1.87,
+        "withFatigueMargin": -3.14,
+        "withAtsMargin": -1.29
+      },
+      "atsShadowAdv": 1.2,
+      "dualHca": 2.58,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "-4.5 + 主場2.0",
+          "impact": -2.49,
+          "note": "主SOS -0.2 / 客SOS -0.5｜雙邊主場2.6"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "鵜鶘-0.00 / 熱火-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "鵜鶘(-6.0) / 熱火(-15.2)",
+          "impact": 1.2,
+          "note": "僅影子記帳 主8場/客8場"
+        }
+      ],
+      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，但觸發「推薦側4天3戰」 → 偏向 鵜鶘 受讓（+6.5），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "鵜鶘 受讓（+6.5）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910242",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798927200000,
+      "twTime": "06:00",
+      "awayZh": "尼克",
+      "homeZh": "金塊",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "home",
+      "spreadStr": "5+75",
+      "spreadEffHome": -4.667,
+      "firstSpread": "5+75",
+      "firstEffHome": -4.667,
+      "closingSpread": "5+75",
+      "closingEffHome": -4.667,
+      "clvHome": 0.0,
+      "clvForPick": -0.0,
+      "clvFromFirst": -0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -4.667,
+          "spreadRaw": -5.0,
+          "spreadStr": "5+75",
+          "homeHk": 0.99,
+          "awayHk": 0.9,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": -4.667,
+          "spreadRaw": -5.0,
+          "spreadStr": "5+75",
+          "homeHk": 0.99,
+          "awayHk": 0.9,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "5+75",
+      "fairEffHome": -4.667,
+      "vigPct": 2.9,
+      "spreadHk": 0.95,
+      "realJuiceHk": 0.9,
+      "spreadHkDefaulted": false,
+      "rating": "avoid",
+      "ratingZh": "不可碰",
+      "sideKey": "away_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": false,
+      "pickText": "尼克 受讓（+5+75）",
+      "modelMargin": 3.23,
+      "edge": -1.44,
+      "edgeBucket": "<1.5",
+      "tags": [],
+      "warnings": [
+        "獨贏背離1.6",
+        "推薦側4天3戰",
+        "推薦側連客3"
+      ],
+      "fatigueFlags": [
+        "尼克4天3戰",
+        "尼克連客第3戰"
+      ],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 2.74,
+        "srsMargin": 3.23,
+        "srsNo3ptMargin": 3.23,
+        "srsHalf3ptMargin": 3.23,
+        "srs3ptMargin": 3.23,
+        "v3StyleMargin": 2.74,
+        "withDualHcaMargin": 3.24,
+        "withFatigueMargin": 4.58,
+        "withAtsMargin": 4.43
+      },
+      "atsShadowAdv": 1.2,
+      "dualHca": 1.61,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": null,
+        "away": null
+      },
+      "injNewCount": 0,
+      "injLongTermCount": 0,
+      "coreGtdCount": 0,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "+1.6 + 主場1.6",
+          "impact": 3.23,
+          "note": "主SOS +0.2 / 客SOS -0.8｜雙邊主場1.6"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "金塊-0.00 / 尼克-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "樣本收集累積中",
+          "impact": 0.0,
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "金塊(+3.8) / 尼克(-8.6)",
+          "impact": 1.2,
+          "note": "僅影子記帳 主8場/客7場"
+        }
+      ],
+      "summaryText": "因為 對照去水等效 5+75，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "尼克 受讓（+5+75）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
+    {
+      "modelVer": "v4_lean_quant",
+      "gameId": "401910241",
+      "dateKey": "2027-01-03",
+      "dateMs": 1798912800000,
+      "twTime": "02:00",
+      "awayZh": "騎士",
+      "homeZh": "黃蜂",
+      "lineSource": "Pinnacle去水基準",
+      "favSide": "away",
+      "spreadStr": "3平",
+      "spreadEffHome": 2.982,
+      "firstSpread": "3平",
+      "firstEffHome": 2.982,
+      "closingSpread": "3平",
+      "closingEffHome": 2.982,
+      "clvHome": 0.0,
+      "clvForPick": 0.0,
+      "clvFromFirst": 0.0,
+      "clvFromT60": null,
+      "pinSnapshots": {
+        "first": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 2.982,
+          "spreadRaw": 2.5,
+          "spreadStr": "3平",
+          "homeHk": 1.01,
+          "awayHk": 0.88,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "t60": null,
+        "closing": {
+          "ts": 1798867389.8,
+          "tsTw": "01/02 13:23",
+          "effHome": 2.982,
+          "spreadRaw": 2.5,
+          "spreadStr": "3平",
+          "homeHk": 1.01,
+          "awayHk": 0.88,
+          "vigPct": 2.9,
+          "provider": "Pinnacle",
+          "isPin": true
+        }
+      },
+      "fairSpreadDisplay": "3平",
+      "fairEffHome": 2.982,
+      "vigPct": 2.9,
+      "spreadHk": 0.95,
+      "realJuiceHk": 1.01,
+      "spreadHkDefaulted": false,
+      "rating": "avoid",
+      "ratingZh": "不可碰",
+      "sideKey": "home_dog",
+      "sideType": "受讓",
+      "isFavPick": false,
+      "pickIsHome": true,
+      "pickText": "黃蜂 受讓（+3平）",
+      "modelMargin": -1.91,
+      "edge": 1.07,
+      "edgeBucket": "<1.5",
+      "tags": [
+        "主力GTD"
+      ],
+      "warnings": [
+        "主力GTD(1)"
+      ],
+      "fatigueFlags": [],
+      "steamSignal": false,
+      "shadowModels": {
+        "rawMargin": 1.75,
+        "srsMargin": 0.81,
+        "srsNo3ptMargin": 0.29,
+        "srsHalf3ptMargin": -0.71,
+        "srs3ptMargin": -1.91,
+        "v3StyleMargin": 1.75,
+        "withDualHcaMargin": -1.64,
+        "withFatigueMargin": -1.91,
+        "withAtsMargin": -0.71
+      },
+      "atsShadowAdv": 1.2,
+      "dualHca": 2.23,
+      "starters": {
+        "home": [],
+        "away": []
+      },
+      "recentEff": {
+        "home": {
+          "games": 5,
+          "pace": 92.7,
+          "net_rtg": 5.61,
+          "my_3pt_pct": 0.436,
+          "opp_3pt_pct": 0.317,
+          "three_pt_adj": -2.5
+        },
+        "away": {
+          "games": 5,
+          "pace": 99.4,
+          "net_rtg": 7.44,
+          "my_3pt_pct": 0.374,
+          "opp_3pt_pct": 0.397,
+          "three_pt_adj": 1.53
+        }
+      },
+      "injNewCount": 1,
+      "injLongTermCount": 3,
+      "coreGtdCount": 1,
+      "factors": [
+        {
+          "label": "SRS對戰與主場",
+          "valText": "-1.1 + 主場2.0",
+          "impact": 0.81,
+          "note": "主SOS +0.1 / 客SOS -0.3｜雙邊主場2.2"
+        },
+        {
+          "label": "三分回歸校正",
+          "valText": "-2.20",
+          "impact": -2.2,
+          "note": "主投43.6%(被投31.7%) / 客投37.4%(被投39.7%)"
+        },
+        {
+          "label": "突發傷兵加權",
+          "valText": "黃蜂-0.52 / 騎士-0.00",
+          "impact": -0.52,
+          "note": "Coby White(主力-0.5|近1場)"
+        },
+        {
+          "label": "近戰節奏與效率(未加權)",
+          "valText": "節奏 主92.7/客99.4",
+          "impact": 0.0,
+          "note": "淨效率 主+5.6/客+7.4（近5/5場・未加權）"
+        },
+        {
+          "label": "ATS觀察(未加權)",
+          "valText": "黃蜂(+9.3) / 騎士(-0.1)",
+          "impact": 1.2,
+          "note": "僅影子記帳 主8場/客7場"
+        }
+      ],
+      "summaryText": "因為 黃蜂:Kon Knueppel(Out)、黃蜂:Coby White(Out) 新列缺陣、三分回歸修正(-2.2)，重算後僅 1.1 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "01/02 13:23",
+      "firstLockedAt": "01/02 13:23",
+      "firstPickText": "黃蜂 受讓（+3平）",
+      "manualLock": false,
+      "settled": false,
+      "homeScore": null,
+      "awayScore": null,
+      "resultCode": null,
+      "resultLabel": "待開打",
+      "profit": null,
+      "profitRealHk": null
+    },
     {
       "modelVer": "v4_lean_quant",
       "gameId": "401910240",
@@ -429,13 +1712,13 @@
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "塞爾提克 讓分（8+50）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 107,
+      "awayScore": 121,
+      "resultCode": "L",
+      "resultLabel": "全輸",
+      "profit": -1.0,
+      "profitRealHk": -1.0
     },
     {
       "modelVer": "v4_lean_quant",
