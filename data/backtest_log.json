@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 16:30:02",
+  "updated_at_tw": "2027-01-02 17:25:28",
   "bucket_summary": {
     "overall": {
       "n": 116,
@@ -311,8 +311,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": 1.538,
           "spreadRaw": 1.5,
           "spreadStr": "1.5",
@@ -406,7 +406,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 1.5，重算後僅 0.7 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/02 16:30",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 14:26",
       "firstPickText": "拓荒者 受讓（+1.5）",
       "manualLock": false,
@@ -453,8 +453,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": -12.926,
           "spreadRaw": -13.0,
           "spreadStr": "13+25",
@@ -549,7 +549,7 @@
         }
       ],
       "summaryText": "因為 對照去水等效 13+25，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/02 16:30",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "國王 受讓（+13+25）",
       "manualLock": false,
@@ -571,15 +571,15 @@
       "homeZh": "勇士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "8平",
-      "spreadEffHome": -7.944,
+      "spreadStr": "8+25",
+      "spreadEffHome": -7.815,
       "firstSpread": "8-75",
       "firstEffHome": -8.315,
-      "closingSpread": "8平",
-      "closingEffHome": -7.944,
-      "clvHome": -0.371,
-      "clvForPick": 0.371,
-      "clvFromFirst": 0.371,
+      "closingSpread": "8+25",
+      "closingEffHome": -7.815,
+      "clvHome": -0.5,
+      "clvForPick": 0.5,
+      "clvFromFirst": 0.5,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -596,23 +596,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
-          "effHome": -7.944,
-          "spreadRaw": -8.5,
-          "spreadStr": "8平",
-          "homeHk": 1.02,
-          "awayHk": 0.87,
-          "vigPct": 3.0,
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
+          "effHome": -7.815,
+          "spreadRaw": -8.0,
+          "spreadStr": "8+25",
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "8平",
-      "fairEffHome": -7.944,
-      "vigPct": 3.0,
+      "fairSpreadDisplay": "8+25",
+      "fairEffHome": -7.815,
+      "vigPct": 2.8,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.87,
+      "realJuiceHk": 0.92,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -620,13 +620,14 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "籃網 受讓（+8平）",
+      "pickText": "籃網 受讓（+8+25）",
       "modelMargin": 6.03,
-      "edge": -1.91,
+      "edge": -1.79,
       "edgeBucket": "1.5-2.2",
-      "tags": [],
+      "tags": [
+        "美盤較甜"
+      ],
       "warnings": [
-        "獨贏背離1.8",
         "推薦側連客4"
       ],
       "fatigueFlags": [
@@ -689,8 +690,8 @@
           "note": "僅影子記帳 主8場/客8場｜主深讓100%(1場)｜客深受75%(4場)"
         }
       ],
-      "summaryText": "因為 對照去水等效 8平，但觸發「獨贏背離1.8、推薦側連客4」 → 偏向 籃網 受讓（+8平），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 Pinnacle 較美盤偏客 0.5 分，但觸發「推薦側連客4」 → 偏向 籃網 受讓（+8+25），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "籃網 受讓（+8-75）",
       "manualLock": false,
@@ -713,14 +714,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "7+25",
-      "spreadEffHome": 6.926,
+      "spreadEffHome": 6.889,
       "firstSpread": "7-25",
       "firstEffHome": 7.111,
       "closingSpread": "7+25",
-      "closingEffHome": 6.926,
-      "clvHome": 0.185,
-      "clvForPick": 0.185,
-      "clvFromFirst": 0.185,
+      "closingEffHome": 6.889,
+      "clvHome": 0.222,
+      "clvForPick": 0.222,
+      "clvFromFirst": 0.222,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -737,50 +738,55 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
-          "effHome": 6.926,
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
+          "effHome": 6.889,
           "spreadRaw": 7.0,
           "spreadStr": "7+25",
           "homeHk": 0.93,
-          "awayHk": 0.95,
-          "vigPct": 3.1,
+          "awayHk": 0.96,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "7+25",
-      "fairEffHome": 6.926,
-      "vigPct": 3.1,
+      "fairEffHome": 6.889,
+      "vigPct": 2.8,
       "spreadHk": 0.95,
       "realJuiceHk": 0.93,
       "spreadHkDefaulted": false,
-      "rating": "playable",
-      "ratingZh": "可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
       "pickText": "公牛 受讓（+7+25）",
-      "modelMargin": -3.19,
-      "edge": 3.74,
-      "edgeBucket": "3.5-4.8",
+      "modelMargin": -1.64,
+      "edge": 5.25,
+      "edgeBucket": ">4.8",
       "tags": [
-        "美盤較甜"
+        "美盤較甜",
+        "主力GTD",
+        "異常偏差"
       ],
-      "warnings": [],
+      "warnings": [
+        "主力GTD(2)",
+        "異常偏差(先查新聞)"
+      ],
       "fatigueFlags": [],
       "steamSignal": false,
       "shadowModels": {
         "rawMargin": -4.45,
         "srsMargin": -3.19,
         "srsNo3ptMargin": -3.19,
-        "srsHalf3ptMargin": -3.19,
-        "srs3ptMargin": -3.19,
-        "v3StyleMargin": -4.45,
-        "withDualHcaMargin": -3.52,
-        "withFatigueMargin": -3.19,
-        "withAtsMargin": -2.34
+        "srsHalf3ptMargin": -2.41,
+        "srs3ptMargin": -1.64,
+        "v3StyleMargin": -4.85,
+        "withDualHcaMargin": -1.97,
+        "withFatigueMargin": -1.64,
+        "withAtsMargin": -0.79
       },
       "atsShadowAdv": 0.85,
       "dualHca": 1.68,
@@ -789,12 +795,26 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 103.1,
+          "net_rtg": 0.39,
+          "my_3pt_pct": 0.356,
+          "opp_3pt_pct": 0.369,
+          "three_pt_adj": 0.63
+        },
+        "away": {
+          "games": 5,
+          "pace": 99.7,
+          "net_rtg": -1.8,
+          "my_3pt_pct": 0.377,
+          "opp_3pt_pct": 0.358,
+          "three_pt_adj": -0.92
+        }
       },
       "injNewCount": 0,
-      "injLongTermCount": 0,
-      "coreGtdCount": 0,
+      "injLongTermCount": 1,
+      "coreGtdCount": 2,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -804,21 +824,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+0.00",
-          "impact": 0.0,
-          "note": "樣本收集累積中"
+          "valText": "+1.55",
+          "impact": 1.55,
+          "note": "主投35.6%(被投36.9%) / 客投37.7%(被投35.8%)"
         },
         {
           "label": "突發傷兵加權",
           "valText": "公牛-0.00 / 湖人-0.00",
           "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "note": "長期缺陣略過 1 人"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主103.1/客99.7",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主+0.4/客-1.8（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -827,8 +847,8 @@
           "note": "僅影子記帳 主7場/客8場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，重算後空間 +3.7 分且護欄全過 → 建議留意【公牛 受讓（+7+25）】。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 公牛:Jalen Smith(Out) 新列缺陣、三分回歸修正(+1.6)、Pinnacle 較美盤偏主 0.5 分，但觸發「主力GTD(2)、異常偏差(先查新聞)」 → 偏向 公牛 受讓（+7+25），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "公牛 受讓（+7-25）",
       "manualLock": false,
@@ -875,8 +895,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": -11.765,
           "spreadRaw": -11.5,
           "spreadStr": "12+50",
@@ -900,15 +920,17 @@
       "isFavPick": false,
       "pickIsHome": false,
       "pickText": "爵士 受讓（+12+50）",
-      "modelMargin": 9.77,
-      "edge": -2.0,
-      "edgeBucket": "1.5-2.2",
+      "modelMargin": 8.71,
+      "edge": -3.05,
+      "edgeBucket": "2.2-3.5",
       "tags": [
         "B2B",
+        "主力GTD",
         "深盤"
       ],
       "warnings": [
         "推薦側B2B",
+        "主力GTD(1)",
         "推薦側4天3戰"
       ],
       "fatigueFlags": [
@@ -918,13 +940,13 @@
       "shadowModels": {
         "rawMargin": 11.89,
         "srsMargin": 9.77,
-        "srsNo3ptMargin": 9.77,
-        "srsHalf3ptMargin": 9.77,
-        "srs3ptMargin": 9.77,
-        "v3StyleMargin": 11.89,
-        "withDualHcaMargin": 9.49,
-        "withFatigueMargin": 10.52,
-        "withAtsMargin": 10.14
+        "srsNo3ptMargin": 10.16,
+        "srsHalf3ptMargin": 9.44,
+        "srs3ptMargin": 8.71,
+        "v3StyleMargin": 10.69,
+        "withDualHcaMargin": 8.43,
+        "withFatigueMargin": 9.46,
+        "withAtsMargin": 9.08
       },
       "atsShadowAdv": 0.37,
       "dualHca": 1.9,
@@ -933,12 +955,26 @@
         "away": []
       },
       "recentEff": {
-        "home": null,
-        "away": null
+        "home": {
+          "games": 5,
+          "pace": 96.1,
+          "net_rtg": 10.61,
+          "my_3pt_pct": 0.419,
+          "opp_3pt_pct": 0.372,
+          "three_pt_adj": -1.93
+        },
+        "away": {
+          "games": 5,
+          "pace": 99.8,
+          "net_rtg": -0.8,
+          "my_3pt_pct": 0.355,
+          "opp_3pt_pct": 0.349,
+          "three_pt_adj": -0.48
+        }
       },
-      "injNewCount": 0,
-      "injLongTermCount": 0,
-      "coreGtdCount": 0,
+      "injNewCount": 1,
+      "injLongTermCount": 6,
+      "coreGtdCount": 1,
       "factors": [
         {
           "label": "SRS對戰與主場",
@@ -948,21 +984,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+0.00",
-          "impact": 0.0,
-          "note": "樣本收集累積中"
+          "valText": "-1.45",
+          "impact": -1.45,
+          "note": "主投41.9%(被投37.2%) / 客投35.5%(被投34.9%)"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "雷霆-0.00 / 爵士-0.00",
-          "impact": 0.0,
-          "note": "長期缺陣略過 0 人"
+          "valText": "雷霆-0.00 / 爵士-0.39",
+          "impact": 0.39,
+          "note": "Jusuf Nurkic(輪替-0.4|近1場)"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "樣本收集累積中",
+          "valText": "節奏 主96.1/客99.8",
           "impact": 0.0,
-          "note": "僅輔助觀察（需各隊滿3場近期數據）"
+          "note": "淨效率 主+10.6/客-0.8（近5/5場・未加權）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -971,8 +1007,8 @@
           "note": "僅影子記帳 主8場/客7場｜主深讓0%(1場)｜客深受50%(4場)"
         }
       ],
-      "summaryText": "因為 對照去水等效 12+50，但觸發「推薦側B2B、推薦側4天3戰」 → 偏向 爵士 受讓（+12+50），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 雷霆:Chet Holmgren(Out)、雷霆:Ajay Mitchell(Out) 新列缺陣、三分回歸修正(-1.4)，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰」 → 偏向 爵士 受讓（+12+50），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "爵士 受讓（+11.5）",
       "manualLock": false,
@@ -1019,8 +1055,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": -6.802,
           "spreadRaw": -6.5,
           "spreadStr": "7+50",
@@ -1128,8 +1164,8 @@
           "note": "僅影子記帳 主8場/客7場"
         }
       ],
-      "summaryText": "因為 老鷹:Jock Landale(Out)、老鷹:Mouhamed Gueye(Out) 新列缺陣、三分回歸修正(+2.1)，但觸發「推薦側B2B、獨贏背離1.5、主力GTD(3)」 → 偏向 獨行俠 受讓（+7+50），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 三分回歸修正(+2.1)，但觸發「推薦側B2B、獨贏背離1.5、主力GTD(3)」 → 偏向 獨行俠 受讓（+7+50），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "獨行俠 受讓（+7+50）",
       "manualLock": false,
@@ -1151,15 +1187,15 @@
       "homeZh": "溜馬",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "3+25",
-      "spreadEffHome": 2.815,
+      "spreadStr": "3+75",
+      "spreadEffHome": 2.629,
       "firstSpread": "3+75",
       "firstEffHome": 2.592,
-      "closingSpread": "3+25",
-      "closingEffHome": 2.815,
-      "clvHome": -0.223,
-      "clvForPick": 0.223,
-      "clvFromFirst": 0.223,
+      "closingSpread": "3+75",
+      "closingEffHome": 2.629,
+      "clvHome": -0.037,
+      "clvForPick": 0.037,
+      "clvFromFirst": 0.037,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -1176,23 +1212,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
-          "effHome": 2.815,
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
+          "effHome": 2.629,
           "spreadRaw": 3.0,
-          "spreadStr": "3+25",
-          "homeHk": 0.92,
-          "awayHk": 0.97,
-          "vigPct": 2.8,
+          "spreadStr": "3+75",
+          "homeHk": 0.89,
+          "awayHk": 0.99,
+          "vigPct": 3.2,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "3+25",
-      "fairEffHome": 2.815,
-      "vigPct": 2.8,
+      "fairSpreadDisplay": "3+75",
+      "fairEffHome": 2.629,
+      "vigPct": 3.2,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.97,
+      "realJuiceHk": 0.99,
       "spreadHkDefaulted": false,
       "rating": "avoid",
       "ratingZh": "不可碰",
@@ -1200,13 +1236,11 @@
       "sideType": "讓分",
       "isFavPick": true,
       "pickIsHome": false,
-      "pickText": "灰狼 讓分（3+25）",
+      "pickText": "灰狼 讓分（3+75）",
       "modelMargin": -3.07,
-      "edge": -0.25,
+      "edge": -0.44,
       "edgeBucket": "<1.5",
-      "tags": [
-        "美盤較甜"
-      ],
+      "tags": [],
       "warnings": [],
       "fatigueFlags": [],
       "steamSignal": false,
@@ -1280,8 +1314,8 @@
           "note": "僅影子記帳 主8場/客7場"
         }
       ],
-      "summaryText": "因為 溜馬:Quenton Jackson(Out)、溜馬:Tyrese Haliburton(Out) 新列缺陣、三分回歸修正(-2.1)、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 三分回歸修正(-2.1)，重算後僅 0.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "灰狼 讓分（3+75）",
       "manualLock": false,
@@ -1304,14 +1338,14 @@
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
       "spreadStr": "7+75",
-      "spreadEffHome": 6.63,
+      "spreadEffHome": 6.685,
       "firstSpread": "6.5",
       "firstEffHome": 6.482,
       "closingSpread": "7+75",
-      "closingEffHome": 6.63,
-      "clvHome": -0.148,
-      "clvForPick": -0.148,
-      "clvFromFirst": -0.148,
+      "closingEffHome": 6.685,
+      "clvHome": -0.203,
+      "clvForPick": -0.203,
+      "clvFromFirst": -0.203,
       "clvFromT60": null,
       "pinSnapshots": {
         "first": {
@@ -1328,23 +1362,23 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
-          "effHome": 6.63,
-          "spreadRaw": 6.0,
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
+          "effHome": 6.685,
+          "spreadRaw": 6.5,
           "spreadStr": "7+75",
-          "homeHk": 1.03,
-          "awayHk": 0.86,
-          "vigPct": 3.0,
+          "homeHk": 0.97,
+          "awayHk": 0.92,
+          "vigPct": 2.8,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
       "fairSpreadDisplay": "7+75",
-      "fairEffHome": 6.63,
-      "vigPct": 3.0,
+      "fairEffHome": 6.685,
+      "vigPct": 2.8,
       "spreadHk": 0.95,
-      "realJuiceHk": 1.03,
+      "realJuiceHk": 0.97,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -1354,10 +1388,9 @@
       "pickIsHome": true,
       "pickText": "鵜鶘 受讓（+7+75）",
       "modelMargin": -2.49,
-      "edge": 4.14,
+      "edge": 4.19,
       "edgeBucket": "3.5-4.8",
       "tags": [
-        "美盤較甜",
         "主力GTD"
       ],
       "warnings": [
@@ -1440,8 +1473,8 @@
           "note": "僅影子記帳 主8場/客8場"
         }
       ],
-      "summaryText": "因為 Pinnacle 較美盤偏主 0.5 分，但觸發「主力GTD(4)、推薦側4天3戰」 → 偏向 鵜鶘 受讓（+7+75），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 16:30",
+      "summaryText": "因為 對照去水等效 7+75，但觸發「主力GTD(4)、推薦側4天3戰」 → 偏向 鵜鶘 受讓（+7+75），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "鵜鶘 受讓（+6.5）",
       "manualLock": false,
@@ -1488,8 +1521,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": -4.741,
           "spreadRaw": -5.0,
           "spreadStr": "5+50",
@@ -1602,7 +1635,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)，但觸發「主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 尼克 受讓（+5+50），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 16:30",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "尼克 受讓（+5+75）",
       "manualLock": false,
@@ -1649,8 +1682,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798878602.5,
-          "tsTw": "01/02 16:30",
+          "ts": 1798881928.3,
+          "tsTw": "01/02 17:25",
           "effHome": 2.908,
           "spreadRaw": 2.5,
           "spreadStr": "3+25",
@@ -1756,7 +1789,7 @@
         }
       ],
       "summaryText": "因為 三分回歸修正(-2.2)，重算後僅 1.0 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/02 16:30",
+      "lockedAt": "01/02 17:25",
       "firstLockedAt": "01/02 13:23",
       "firstPickText": "黃蜂 受讓（+3平）",
       "manualLock": false,
