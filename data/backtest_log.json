@@ -1,18 +1,18 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 11:10:28",
+  "updated_at_tw": "2027-01-02 11:51:16",
   "bucket_summary": {
     "overall": {
-      "n": 113,
+      "n": 114,
       "w": 61,
-      "l": 52,
+      "l": 53,
       "p": 0,
-      "winRate": 0.5398,
-      "profitCredit": 5.089,
-      "roiCredit": 0.045,
-      "profitReal": 4.971,
-      "roiReal": 0.044,
-      "avgClvFirst": -0.259
+      "winRate": 0.5351,
+      "profitCredit": 4.679,
+      "roiCredit": 0.041,
+      "profitReal": 4.561,
+      "roiReal": 0.04,
+      "avgClvFirst": -0.258
     },
     "byRating": {
       "playable": {
@@ -28,16 +28,16 @@
         "avgClvFirst": -0.512
       },
       "wait": {
-        "n": 67,
+        "n": 68,
         "w": 35,
-        "l": 32,
+        "l": 33,
         "p": 0,
-        "winRate": 0.5224,
-        "profitCredit": 0.389,
-        "roiCredit": 0.0058,
-        "profitReal": 0.351,
-        "roiReal": 0.0052,
-        "avgClvFirst": -0.511
+        "winRate": 0.5147,
+        "profitCredit": -0.021,
+        "roiCredit": -0.0003,
+        "profitReal": -0.059,
+        "roiReal": -0.0009,
+        "avgClvFirst": -0.505
       },
       "avoid": {
         "n": 40,
@@ -90,16 +90,16 @@
         "avgClvFirst": -0.311
       },
       "3.5-4.8": {
-        "n": 16,
+        "n": 17,
         "w": 10,
-        "l": 6,
+        "l": 7,
         "p": 0,
-        "winRate": 0.625,
-        "profitCredit": 3.5,
-        "roiCredit": 0.2188,
-        "profitReal": 3.49,
-        "roiReal": 0.2181,
-        "avgClvFirst": -0.042
+        "winRate": 0.5882,
+        "profitCredit": 3.09,
+        "roiCredit": 0.1818,
+        "profitReal": 3.08,
+        "roiReal": 0.1812,
+        "avgClvFirst": -0.051
       },
       ">4.8": {
         "n": 21,
@@ -152,29 +152,29 @@
         "avgClvFirst": 0.487
       },
       "deep_dog": {
-        "n": 16,
+        "n": 17,
         "w": 6,
-        "l": 10,
+        "l": 11,
         "p": 0,
-        "winRate": 0.375,
-        "profitCredit": -4.3,
-        "roiCredit": -0.2687,
-        "profitReal": -4.1,
-        "roiReal": -0.2562,
-        "avgClvFirst": -0.959
+        "winRate": 0.3529,
+        "profitCredit": -4.71,
+        "roiCredit": -0.2771,
+        "profitReal": -4.51,
+        "roiReal": -0.2653,
+        "avgClvFirst": -0.913
       }
     },
     "shadowCompare": {
       "rawMargin": {
-        "n": 31,
+        "n": 32,
         "w": 17,
-        "l": 14,
+        "l": 15,
         "p": 0,
-        "winRate": 0.5484,
-        "profitCredit": 2.93,
-        "roiCredit": 0.0945,
-        "profitReal": 2.93,
-        "roiReal": 0.0945,
+        "winRate": 0.5312,
+        "profitCredit": 2.52,
+        "roiCredit": 0.0788,
+        "profitReal": 2.52,
+        "roiReal": 0.0788,
         "avgClvFirst": null
       },
       "srsMargin": {
@@ -190,39 +190,39 @@
         "avgClvFirst": null
       },
       "srsNo3ptMargin": {
-        "n": 23,
+        "n": 24,
         "w": 12,
-        "l": 11,
+        "l": 12,
         "p": 0,
-        "winRate": 0.5217,
-        "profitCredit": 0.4,
-        "roiCredit": 0.0174,
-        "profitReal": 0.4,
-        "roiReal": 0.0174,
+        "winRate": 0.5,
+        "profitCredit": -0.01,
+        "roiCredit": -0.0004,
+        "profitReal": -0.01,
+        "roiReal": -0.0004,
         "avgClvFirst": null
       },
       "srsHalf3ptMargin": {
-        "n": 23,
+        "n": 24,
         "w": 13,
-        "l": 10,
+        "l": 11,
         "p": 0,
-        "winRate": 0.5652,
-        "profitCredit": 2.35,
-        "roiCredit": 0.1022,
-        "profitReal": 2.35,
-        "roiReal": 0.1022,
+        "winRate": 0.5417,
+        "profitCredit": 1.94,
+        "roiCredit": 0.0808,
+        "profitReal": 1.94,
+        "roiReal": 0.0808,
         "avgClvFirst": null
       },
       "srs3ptMargin": {
-        "n": 35,
+        "n": 36,
         "w": 21,
-        "l": 14,
+        "l": 15,
         "p": 0,
-        "winRate": 0.6,
-        "profitCredit": 5.209,
-        "roiCredit": 0.1488,
-        "profitReal": 5.209,
-        "roiReal": 0.1488,
+        "winRate": 0.5833,
+        "profitCredit": 4.799,
+        "roiCredit": 0.1333,
+        "profitReal": 4.799,
+        "roiReal": 0.1333,
         "avgClvFirst": null
       },
       "v3StyleMargin": {
@@ -238,15 +238,15 @@
         "avgClvFirst": null
       },
       "withDualHcaMargin": {
-        "n": 29,
+        "n": 30,
         "w": 15,
-        "l": 14,
+        "l": 15,
         "p": 0,
-        "winRate": 0.5172,
-        "profitCredit": 0.25,
-        "roiCredit": 0.0086,
-        "profitReal": 0.25,
-        "roiReal": 0.0086,
+        "winRate": 0.5,
+        "profitCredit": -0.16,
+        "roiCredit": -0.0053,
+        "profitReal": -0.16,
+        "roiReal": -0.0053,
         "avgClvFirst": null
       },
       "withFatigueMargin": {
@@ -262,15 +262,15 @@
         "avgClvFirst": null
       },
       "withAtsMargin": {
-        "n": 35,
+        "n": 36,
         "w": 22,
-        "l": 13,
+        "l": 14,
         "p": 0,
-        "winRate": 0.6286,
-        "profitCredit": 7.159,
-        "roiCredit": 0.2045,
-        "profitReal": 7.159,
-        "roiReal": 0.2045,
+        "winRate": 0.6111,
+        "profitCredit": 6.749,
+        "roiCredit": 0.1875,
+        "profitReal": 6.749,
+        "roiReal": 0.1875,
         "avgClvFirst": null
       }
     }
@@ -761,13 +761,13 @@
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "公鹿 受讓（+11.5）",
       "manualLock": false,
-      "settled": false,
-      "homeScore": null,
-      "awayScore": null,
-      "resultCode": null,
-      "resultLabel": "待開打",
-      "profit": null,
-      "profitRealHk": null
+      "settled": true,
+      "homeScore": 101,
+      "awayScore": 113,
+      "resultCode": "HL",
+      "resultLabel": "輸 41%",
+      "profit": -0.41,
+      "profitRealHk": -0.41
     },
     {
       "modelVer": "v4_lean_quant",
