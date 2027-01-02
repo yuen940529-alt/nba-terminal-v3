@@ -1,7 +1,7 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 20:22:36",
-  "api_credits_remaining": 19892,
+  "updated_at_tw": "2027-01-02 21:36:18",
+  "api_credits_remaining": 19889,
   "health": {
     "status": "ok",
     "model_version": "v4_lean_quant",
@@ -9,9 +9,9 @@
     "espn_err": 0,
     "odds_ok": true,
     "odds_status": "fetched",
-    "last_odds_ok_tw": "2027-01-02 20:22:36",
-    "api_credits_remaining": 19892,
-    "pin_available_cnt": 7,
+    "last_odds_ok_tw": "2027-01-02 21:36:18",
+    "api_credits_remaining": 19889,
+    "pin_available_cnt": 10,
     "srs_teams_cnt": 30
   },
   "bucket_summary": {
@@ -304,16 +304,16 @@
       "home_spread": 2.5,
       "open_home_spread": 2.5,
       "total": 217.0,
-      "home_spread_odds": 0.99,
-      "away_spread_odds": 0.9,
+      "home_spread_odds": 0.98,
+      "away_spread_odds": 0.93,
       "us_avg_spread": 2.5,
       "sharp_diff": 0.0,
-      "ml_home_prob": 0.4263,
-      "ml_implied_spread": 2.01,
-      "pin_age_min": 0.2,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 0.9 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "ml_home_prob": 0.4303,
+      "ml_implied_spread": 1.9,
+      "pin_age_min": 0.1,
+      "auto_verdict": "因為 三分回歸修正(-2.2)，重算後僅 0.8 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "黃蜂 受讓（+3+25）",
+      "auto_pick_text": "黃蜂 受讓（+3+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(1)"
@@ -371,19 +371,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": 2.833,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": 2.684,
           "spreadRaw": 2.5,
-          "spreadStr": "3+25",
-          "homeHk": 0.99,
-          "awayHk": 0.9,
-          "vigPct": 2.9,
+          "spreadStr": "3+75",
+          "homeHk": 0.98,
+          "awayHk": 0.93,
+          "vigPct": 2.3,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910242",
@@ -397,29 +397,28 @@
       "away_score": 0,
       "odds_provider": "Pinnacle",
       "has_pinnacle": true,
-      "home_spread": -5.0,
+      "home_spread": -4.5,
       "open_home_spread": -4.5,
       "total": 226.0,
-      "home_spread_odds": 0.98,
-      "away_spread_odds": 0.91,
-      "us_avg_spread": -4.83,
-      "sharp_diff": -0.17,
-      "ml_home_prob": 0.627,
-      "ml_implied_spread": -3.51,
+      "home_spread_odds": 1.01,
+      "away_spread_odds": 0.9,
+      "us_avg_spread": -4.5,
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.6054,
+      "ml_implied_spread": -2.89,
       "pin_age_min": 0.2,
-      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「主力GTD(1)、推薦側4天3戰、推薦側連客3、異常偏差(先查新聞)」 → 偏向 尼克 受讓（+5+50），建議先觀望或查臨場新聞。",
+      "auto_verdict": "因為 三分回歸修正(-2.2)，但觸發「獨贏背離1.6、主力GTD(1)、推薦側4天3戰、推薦側連客3」 → 偏向 尼克 受讓（+4-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "尼克 受讓（+5+50）",
+      "auto_pick_text": "尼克 受讓（+4-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
+        "獨贏背離1.6",
         "主力GTD(1)",
         "推薦側4天3戰",
-        "推薦側連客3",
-        "異常偏差(先查新聞)"
+        "推薦側連客3"
       ],
       "tags": [
-        "主力GTD",
-        "異常偏差"
+        "主力GTD"
       ],
       "fatigue_flags": [
         "尼克4天3戰",
@@ -474,19 +473,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": -4.741,
-          "spreadRaw": -5.0,
-          "spreadStr": "5+50",
-          "homeHk": 0.98,
-          "awayHk": 0.91,
-          "vigPct": 2.9,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -4.095,
+          "spreadRaw": -4.5,
+          "spreadStr": "4-25",
+          "homeHk": 1.01,
+          "awayHk": 0.9,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910243",
@@ -503,19 +502,21 @@
       "home_spread": 3.0,
       "open_home_spread": 2.5,
       "total": 226.5,
-      "home_spread_odds": 0.92,
-      "away_spread_odds": 0.97,
-      "us_avg_spread": 2.83,
-      "sharp_diff": 0.17,
-      "ml_home_prob": 0.431,
-      "ml_implied_spread": 1.88,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 三分回歸修正(-2.1)，重算後僅 0.2 分屬貼盤區間 → 建議【不碰】，等更好價差。",
+      "home_spread_odds": 0.91,
+      "away_spread_odds": 0.98,
+      "us_avg_spread": 2.5,
+      "sharp_diff": 0.5,
+      "ml_home_prob": 0.4317,
+      "ml_implied_spread": 1.86,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(-2.1)、Pinnacle 較美盤偏客 0.5 分，重算後僅 0.3 分屬貼盤區間 → 建議【不碰】，等更好價差。",
       "auto_rating_zh": "不可碰",
-      "auto_pick_text": "灰狼 讓分（3+25）",
+      "auto_pick_text": "灰狼 讓分（3+50）",
       "auto_tolerance": "甜蜜區 2.2~4.8 且無護欄警報",
       "risk_flags": [],
-      "tags": [],
+      "tags": [
+        "美盤較甜"
+      ],
       "fatigue_flags": [],
       "starters": {
         "home": [],
@@ -566,19 +567,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": 2.815,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": 2.741,
           "spreadRaw": 3.0,
-          "spreadStr": "3+25",
-          "homeHk": 0.92,
-          "awayHk": 0.97,
-          "vigPct": 2.8,
+          "spreadStr": "3+50",
+          "homeHk": 0.91,
+          "awayHk": 0.98,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910244",
@@ -597,11 +598,11 @@
       "total": 230.5,
       "home_spread_odds": 0.98,
       "away_spread_odds": 0.91,
-      "us_avg_spread": 6.5,
-      "sharp_diff": 0.0,
+      "us_avg_spread": 6.83,
+      "sharp_diff": -0.33,
       "ml_home_prob": 0.3081,
       "ml_implied_spread": 5.47,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 對照去水等效 7+50，但觸發「主力GTD(4)、推薦側4天3戰」 → 偏向 鵜鶘 受讓（+7+50），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "鵜鶘 受讓（+7+50）",
@@ -667,8 +668,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
           "effHome": 6.759,
           "spreadRaw": 6.5,
           "spreadStr": "7+50",
@@ -679,7 +680,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910245",
@@ -691,25 +692,24 @@
       "away_zh": "獨行俠",
       "home_score": 0,
       "away_score": 0,
-      "odds_provider": "DraftKings",
-      "has_pinnacle": false,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": -6.5,
       "open_home_spread": -6.5,
       "total": 224.5,
-      "home_spread_odds": 0.87,
-      "away_spread_odds": 0.95,
+      "home_spread_odds": 0.88,
+      "away_spread_odds": 1.02,
       "us_avg_spread": -6.5,
-      "sharp_diff": null,
-      "ml_home_prob": 0.6755,
-      "ml_implied_spread": -4.95,
-      "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(+2.1)，但觸發「推薦側B2B、獨贏背離1.5、主力GTD(3)」 → 偏向 獨行俠 受讓（+7+50），建議先觀望或查臨場新聞。",
+      "sharp_diff": 0.0,
+      "ml_home_prob": 0.6828,
+      "ml_implied_spread": -5.18,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+2.1)，但觸發「推薦側B2B、主力GTD(3)」 → 偏向 獨行俠 受讓（+7平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "獨行俠 受讓（+7+50）",
+      "auto_pick_text": "獨行俠 受讓（+7平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
-        "獨贏背離1.5",
         "主力GTD(3)"
       ],
       "tags": [
@@ -753,32 +753,32 @@
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798867389.8,
-          "tsTw": "01/02 13:23",
-          "effHome": -6.802,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -7.017,
           "spreadRaw": -6.5,
-          "spreadStr": "7+50",
-          "homeHk": 0.87,
-          "awayHk": 0.95,
-          "vigPct": 4.8,
-          "provider": "DraftKings",
-          "isPin": false
+          "spreadStr": "7平",
+          "homeHk": 0.88,
+          "awayHk": 1.02,
+          "vigPct": 2.7,
+          "provider": "Pinnacle",
+          "isPin": true
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": -6.802,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -7.017,
           "spreadRaw": -6.5,
-          "spreadStr": "7+50",
-          "homeHk": 0.87,
-          "awayHk": 0.95,
-          "vigPct": 4.8,
-          "provider": "DraftKings",
-          "isPin": false
+          "spreadStr": "7平",
+          "homeHk": 0.88,
+          "awayHk": 1.02,
+          "vigPct": 2.7,
+          "provider": "Pinnacle",
+          "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910246",
@@ -794,24 +794,23 @@
       "has_pinnacle": true,
       "home_spread": 7.0,
       "open_home_spread": 6.5,
-      "total": 233.0,
-      "home_spread_odds": 0.93,
+      "total": 232.0,
+      "home_spread_odds": 0.95,
       "away_spread_odds": 0.95,
-      "us_avg_spread": 7.5,
-      "sharp_diff": -0.5,
-      "ml_home_prob": 0.2974,
-      "ml_implied_spread": 5.81,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 三分回歸修正(+1.6)、Pinnacle 較美盤偏主 0.5 分，但觸發「主力GTD(2)、異常偏差(先查新聞)」 → 偏向 公牛 受讓（+7+25），建議先觀望或查臨場新聞。",
+      "us_avg_spread": 7.17,
+      "sharp_diff": -0.17,
+      "ml_home_prob": 0.2955,
+      "ml_implied_spread": 5.87,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+1.6)，但觸發「主力GTD(2)、異常偏差(先查新聞)」 → 偏向 公牛 受讓（+7平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "公牛 受讓（+7+25）",
+      "auto_pick_text": "公牛 受讓（+7平）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(2)",
         "異常偏差(先查新聞)"
       ],
       "tags": [
-        "美盤較甜",
         "主力GTD",
         "異常偏差"
       ],
@@ -865,19 +864,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": 6.926,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": 7.0,
           "spreadRaw": 7.0,
-          "spreadStr": "7+25",
-          "homeHk": 0.93,
+          "spreadStr": "7平",
+          "homeHk": 0.95,
           "awayHk": 0.95,
-          "vigPct": 3.1,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910247",
@@ -889,24 +888,25 @@
       "away_zh": "爵士",
       "home_score": 0,
       "away_score": 0,
-      "odds_provider": "DraftKings",
-      "has_pinnacle": false,
-      "home_spread": -11.5,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
+      "home_spread": -12.0,
       "open_home_spread": -11.5,
-      "total": 230.5,
-      "home_spread_odds": 0.87,
-      "away_spread_odds": 0.94,
+      "total": 230.0,
+      "home_spread_odds": 0.93,
+      "away_spread_odds": 0.98,
       "us_avg_spread": -11.5,
-      "sharp_diff": null,
-      "ml_home_prob": 0.8264,
-      "ml_implied_spread": -10.54,
-      "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(-1.4)，但觸發「推薦側B2B、主力GTD(1)、推薦側4天3戰」 → 偏向 爵士 受讓（+12+50），建議先觀望或查臨場新聞。",
+      "sharp_diff": -0.5,
+      "ml_home_prob": 0.8312,
+      "ml_implied_spread": -10.77,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(-1.4)、Pinnacle 較美盤偏主 0.5 分，但觸發「推薦側B2B、歐美分歧0.5、主力GTD(1)、推薦側4天3戰」 → 偏向 爵士 受讓（+12-25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "爵士 受讓（+12+50）",
+      "auto_pick_text": "爵士 受讓（+12-25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "推薦側B2B",
+        "歐美分歧0.5",
         "主力GTD(1)",
         "推薦側4天3戰"
       ],
@@ -954,32 +954,32 @@
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798867389.8,
-          "tsTw": "01/02 13:23",
-          "effHome": -11.5,
-          "spreadRaw": -11.5,
-          "spreadStr": "11.5",
-          "homeHk": 0.91,
-          "awayHk": 0.91,
-          "vigPct": 4.7,
-          "provider": "DraftKings",
-          "isPin": false
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -12.184,
+          "spreadRaw": -12.0,
+          "spreadStr": "12-25",
+          "homeHk": 0.93,
+          "awayHk": 0.98,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": -11.765,
-          "spreadRaw": -11.5,
-          "spreadStr": "12+50",
-          "homeHk": 0.87,
-          "awayHk": 0.94,
-          "vigPct": 5.0,
-          "provider": "DraftKings",
-          "isPin": false
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -12.184,
+          "spreadRaw": -12.0,
+          "spreadStr": "12-25",
+          "homeHk": 0.93,
+          "awayHk": 0.98,
+          "vigPct": 2.3,
+          "provider": "Pinnacle",
+          "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910248",
@@ -996,19 +996,19 @@
       "home_spread": -8.0,
       "open_home_spread": -8.5,
       "total": 226.0,
-      "home_spread_odds": 0.98,
+      "home_spread_odds": 0.99,
       "away_spread_odds": 0.9,
       "us_avg_spread": -7.83,
       "sharp_diff": -0.17,
-      "ml_home_prob": 0.7208,
-      "ml_implied_spread": -6.41,
-      "pin_age_min": 0.3,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.6、主力GTD(1)、推薦側連客4」 → 偏向 籃網 受讓（+8+50），建議先觀望或查臨場新聞。",
+      "ml_home_prob": 0.7184,
+      "ml_implied_spread": -6.33,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「獨贏背離1.7、主力GTD(1)、推薦側連客4」 → 偏向 籃網 受讓（+8+75），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "籃網 受讓（+8+50）",
+      "auto_pick_text": "籃網 受讓（+8+75）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
-        "獨贏背離1.6",
+        "獨贏背離1.7",
         "主力GTD(1)",
         "推薦側連客4"
       ],
@@ -1067,19 +1067,19 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": -7.703,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": -7.667,
           "spreadRaw": -8.0,
-          "spreadStr": "8+50",
-          "homeHk": 0.98,
+          "spreadStr": "8+75",
+          "homeHk": 0.99,
           "awayHk": 0.9,
-          "vigPct": 3.1,
+          "vigPct": 2.9,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910249",
@@ -1102,7 +1102,7 @@
       "sharp_diff": 0.17,
       "ml_home_prob": 0.8352,
       "ml_implied_spread": -10.97,
-      "pin_age_min": 0.3,
+      "pin_age_min": 0.2,
       "auto_verdict": "因為 三分回歸修正(-1.9)，但觸發「獨贏背離2.0、主力GTD(1)」 → 偏向 國王 受讓（+13平），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
       "auto_pick_text": "國王 受讓（+13平）",
@@ -1168,8 +1168,8 @@
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
           "effHome": -13.0,
           "spreadRaw": -13.0,
           "spreadStr": "13平",
@@ -1180,7 +1180,7 @@
           "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     },
     {
       "id": "401910250",
@@ -1192,27 +1192,28 @@
       "away_zh": "塞爾提克",
       "home_score": 0,
       "away_score": 0,
-      "odds_provider": "DraftKings",
-      "has_pinnacle": false,
+      "odds_provider": "Pinnacle",
+      "has_pinnacle": true,
       "home_spread": 1.5,
       "open_home_spread": 2.5,
-      "total": 221.5,
-      "home_spread_odds": 0.92,
-      "away_spread_odds": 0.91,
-      "us_avg_spread": 1.83,
-      "sharp_diff": null,
-      "ml_home_prob": 0.4696,
-      "ml_implied_spread": 0.82,
-      "pin_age_min": null,
-      "auto_verdict": "因為 三分回歸修正(+2.2)，但觸發「主力GTD(3)」 → 偏向 拓荒者 受讓（+1.5），建議先觀望或查臨場新聞。",
+      "total": 222.5,
+      "home_spread_odds": 1.01,
+      "away_spread_odds": 0.9,
+      "us_avg_spread": 2.17,
+      "sharp_diff": -0.67,
+      "ml_home_prob": 0.4652,
+      "ml_implied_spread": 0.94,
+      "pin_age_min": 0.2,
+      "auto_verdict": "因為 三分回歸修正(+2.2)、Pinnacle 較美盤偏主 0.7 分，但觸發「主力GTD(3)」 → 偏向 拓荒者 受讓（+2+25），建議先觀望或查臨場新聞。",
       "auto_rating_zh": "觀望",
-      "auto_pick_text": "拓荒者 受讓（+1.5）",
+      "auto_pick_text": "拓荒者 受讓（+2+25）",
       "auto_tolerance": "觸發護欄・降級觀望",
       "risk_flags": [
         "主力GTD(3)"
       ],
       "tags": [
         "B2B",
+        "美盤較甜",
         "主力GTD"
       ],
       "fatigue_flags": [
@@ -1256,32 +1257,32 @@
       "steam_signal": false,
       "pin_snapshots": {
         "first": {
-          "ts": 1798871179.6,
-          "tsTw": "01/02 14:26",
-          "effHome": 1.538,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": 1.905,
           "spreadRaw": 1.5,
-          "spreadStr": "1.5",
-          "homeHk": 0.92,
-          "awayHk": 0.91,
-          "vigPct": 4.4,
-          "provider": "DraftKings",
-          "isPin": false
+          "spreadStr": "2+25",
+          "homeHk": 1.01,
+          "awayHk": 0.9,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
         },
         "t60": null,
         "closing": {
-          "ts": 1798892556.1,
-          "tsTw": "01/02 20:22",
-          "effHome": 1.538,
+          "ts": 1798896978.3,
+          "tsTw": "01/02 21:36",
+          "effHome": 1.905,
           "spreadRaw": 1.5,
-          "spreadStr": "1.5",
-          "homeHk": 0.92,
-          "awayHk": 0.91,
-          "vigPct": 4.4,
-          "provider": "DraftKings",
-          "isPin": false
+          "spreadStr": "2+25",
+          "homeHk": 1.01,
+          "awayHk": 0.9,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
         }
       },
-      "updated_at_tw": "2027-01-02 20:22:36"
+      "updated_at_tw": "2027-01-02 21:36:18"
     }
   ]
 }
