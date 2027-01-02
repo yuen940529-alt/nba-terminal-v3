@@ -1,6 +1,6 @@
 {
   "model_version": "v4_lean_quant",
-  "updated_at_tw": "2027-01-02 08:31:05",
+  "updated_at_tw": "2027-01-02 09:40:15",
   "bucket_summary": {
     "overall": {
       "n": 111,
@@ -286,16 +286,16 @@
       "homeZh": "爵士",
       "lineSource": "Pinnacle去水基準",
       "favSide": "away",
-      "spreadStr": "9+75",
-      "spreadEffHome": 8.684,
+      "spreadStr": "9+25",
+      "spreadEffHome": 8.832,
       "firstSpread": "8+50",
       "firstEffHome": 7.759,
-      "closingSpread": "9+75",
-      "closingEffHome": 8.684,
-      "clvHome": -0.925,
-      "clvForPick": -0.925,
-      "clvFromFirst": -0.925,
-      "clvFromT60": null,
+      "closingSpread": "9+25",
+      "closingEffHome": 8.832,
+      "clvHome": -1.073,
+      "clvForPick": -1.073,
+      "clvFromFirst": -1.073,
+      "clvFromT60": 0.0,
       "pinSnapshots": {
         "first": {
           "ts": 1798781757.2,
@@ -309,36 +309,47 @@
           "provider": "Pinnacle",
           "isPin": true
         },
-        "t60": null,
-        "closing": {
-          "ts": 1798849866.0,
-          "tsTw": "01/02 08:31",
-          "effHome": 8.684,
+        "t60": {
+          "ts": 1798854015.8,
+          "tsTw": "01/02 09:40",
+          "effHome": 8.832,
           "spreadRaw": 8.5,
-          "spreadStr": "9+75",
-          "homeHk": 0.98,
-          "awayHk": 0.93,
-          "vigPct": 2.3,
+          "spreadStr": "9+25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
+          "provider": "Pinnacle",
+          "isPin": true
+        },
+        "closing": {
+          "ts": 1798854015.8,
+          "tsTw": "01/02 09:40",
+          "effHome": 8.832,
+          "spreadRaw": 8.5,
+          "spreadStr": "9+25",
+          "homeHk": 1.0,
+          "awayHk": 0.91,
+          "vigPct": 2.4,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "9+75",
-      "fairEffHome": 8.684,
-      "vigPct": 2.3,
+      "fairSpreadDisplay": "9+25",
+      "fairEffHome": 8.832,
+      "vigPct": 2.4,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.98,
+      "realJuiceHk": 1.0,
       "spreadHkDefaulted": false,
-      "rating": "avoid",
-      "ratingZh": "不可碰",
+      "rating": "wait",
+      "ratingZh": "觀望",
       "sideKey": "home_dog",
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": true,
-      "pickText": "爵士 受讓（+9+75）",
+      "pickText": "爵士 受讓（+9+25）",
       "modelMargin": -7.32,
-      "edge": 1.36,
-      "edgeBucket": "<1.5",
+      "edge": 1.51,
+      "edgeBucket": "1.5-2.2",
       "tags": [],
       "warnings": [],
       "fatigueFlags": [],
@@ -413,8 +424,8 @@
           "note": "僅影子記帳 主6場/客6場｜客深讓60%(5場)｜主深受67%(3場)"
         }
       ],
-      "summaryText": "因為 三分回歸修正(+2.2)、較首見基準移動 0.9 分，重算後僅 1.4 分屬貼盤區間 → 建議【不碰】，等更好價差。",
-      "lockedAt": "01/02 08:31",
+      "summaryText": "因為 三分回歸修正(+2.2)、較首見基準移動 1.1 分，但觸發「空間未達甜蜜區(2.2~4.8)」 → 偏向 爵士 受讓（+9+25），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 09:40",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "塞爾提克 讓分（8+50）",
       "manualLock": false,
@@ -436,16 +447,16 @@
       "homeZh": "火箭",
       "lineSource": "Pinnacle去水基準",
       "favSide": "home",
-      "spreadStr": "14+50",
-      "spreadEffHome": -13.758,
+      "spreadStr": "14-75",
+      "spreadEffHome": -14.426,
       "firstSpread": "15+25",
       "firstEffHome": -14.889,
-      "closingSpread": "14+50",
-      "closingEffHome": -13.758,
-      "clvHome": -1.131,
-      "clvForPick": 1.131,
-      "clvFromFirst": 1.131,
-      "clvFromT60": -0.0,
+      "closingSpread": "14-75",
+      "closingEffHome": -14.426,
+      "clvHome": -0.463,
+      "clvForPick": 0.463,
+      "clvFromFirst": 0.463,
+      "clvFromT60": -0.668,
       "pinSnapshots": {
         "first": {
           "ts": 1798781757.2,
@@ -472,23 +483,23 @@
           "isPin": true
         },
         "closing": {
-          "ts": 1798849866.0,
-          "tsTw": "01/02 08:31",
-          "effHome": -13.758,
-          "spreadRaw": -13.5,
-          "spreadStr": "14+50",
-          "homeHk": 0.92,
-          "awayHk": 0.99,
-          "vigPct": 2.3,
+          "ts": 1798854015.8,
+          "tsTw": "01/02 09:40",
+          "effHome": -14.426,
+          "spreadRaw": -14.5,
+          "spreadStr": "14-75",
+          "homeHk": 0.96,
+          "awayHk": 0.94,
+          "vigPct": 2.6,
           "provider": "Pinnacle",
           "isPin": true
         }
       },
-      "fairSpreadDisplay": "14+50",
-      "fairEffHome": -13.758,
-      "vigPct": 2.3,
+      "fairSpreadDisplay": "14-75",
+      "fairEffHome": -14.426,
+      "vigPct": 2.6,
       "spreadHk": 0.95,
-      "realJuiceHk": 0.99,
+      "realJuiceHk": 0.94,
       "spreadHkDefaulted": false,
       "rating": "wait",
       "ratingZh": "觀望",
@@ -496,15 +507,18 @@
       "sideType": "受讓",
       "isFavPick": false,
       "pickIsHome": false,
-      "pickText": "獨行俠 受讓（+14+50）",
-      "modelMargin": 10.35,
-      "edge": -3.41,
-      "edgeBucket": "2.2-3.5",
+      "pickText": "獨行俠 受讓（+14-75）",
+      "modelMargin": 4.87,
+      "edge": -9.56,
+      "edgeBucket": ">4.8",
       "tags": [
-        "深盤"
+        "深盤",
+        "異常偏差"
       ],
       "warnings": [
-        "獨贏背離1.7"
+        "獨贏背離2.2",
+        "歐美分歧1.0",
+        "異常偏差(先查新聞)"
       ],
       "fatigueFlags": [
         "火箭4天3戰",
@@ -515,13 +529,13 @@
       "shadowModels": {
         "rawMargin": 3.83,
         "srsMargin": 4.87,
-        "srsNo3ptMargin": 8.93,
-        "srsHalf3ptMargin": 9.64,
-        "srs3ptMargin": 10.35,
-        "v3StyleMargin": 5.43,
-        "withDualHcaMargin": 10.69,
-        "withFatigueMargin": 8.65,
-        "withAtsMargin": 9.15
+        "srsNo3ptMargin": 4.87,
+        "srsHalf3ptMargin": 4.87,
+        "srs3ptMargin": 4.87,
+        "v3StyleMargin": 3.83,
+        "withDualHcaMargin": 5.21,
+        "withFatigueMargin": 3.17,
+        "withAtsMargin": 3.67
       },
       "atsShadowAdv": -1.2,
       "dualHca": 2.52,
@@ -530,25 +544,11 @@
         "away": []
       },
       "recentEff": {
-        "home": {
-          "games": 5,
-          "pace": 99.7,
-          "net_rtg": -2.21,
-          "my_3pt_pct": 0.371,
-          "opp_3pt_pct": 0.373,
-          "three_pt_adj": 0.24
-        },
-        "away": {
-          "games": 5,
-          "pace": 96.8,
-          "net_rtg": 12.6,
-          "my_3pt_pct": 0.415,
-          "opp_3pt_pct": 0.382,
-          "three_pt_adj": -1.18
-        }
+        "home": null,
+        "away": null
       },
-      "injNewCount": 4,
-      "injLongTermCount": 2,
+      "injNewCount": 0,
+      "injLongTermCount": 0,
       "coreGtdCount": 0,
       "factors": [
         {
@@ -559,21 +559,21 @@
         },
         {
           "label": "三分回歸校正",
-          "valText": "+1.42",
-          "impact": 1.42,
-          "note": "主投37.1%(被投37.3%) / 客投41.5%(被投38.2%)"
+          "valText": "+0.00",
+          "impact": 0.0,
+          "note": "樣本收集累積中"
         },
         {
           "label": "突發傷兵加權",
-          "valText": "火箭-1.14 / 獨行俠-5.20",
-          "impact": 4.06,
-          "note": "Marcus Smart(輪替-1.1|近5場) / Caleb Martin(主力-1.6|近5場) / Daniel Gafford(主力-1.5|近5場) / Cooper Flagg(主力-3.2|近5場)"
+          "valText": "火箭-0.00 / 獨行俠-0.00",
+          "impact": 0.0,
+          "note": "長期缺陣略過 0 人"
         },
         {
           "label": "近戰節奏與效率(未加權)",
-          "valText": "節奏 主99.7/客96.8",
+          "valText": "樣本收集累積中",
           "impact": 0.0,
-          "note": "淨效率 主-2.2/客+12.6（近5/5場・未加權）"
+          "note": "僅輔助觀察（需各隊滿3場近期數據）"
         },
         {
           "label": "ATS觀察(未加權)",
@@ -582,8 +582,8 @@
           "note": "僅影子記帳 主6場/客6場｜主深讓0%(2場)｜客深受100%(1場)"
         }
       ],
-      "summaryText": "因為 火箭:Marcus Smart(Out)、獨行俠:Caleb Martin(Out) 新列缺陣、三分回歸修正(+1.4)、較首見基準移動 1.1 分，但觸發「獨贏背離1.7」 → 偏向 獨行俠 受讓（+14+50），建議先觀望或查臨場新聞。",
-      "lockedAt": "01/02 08:31",
+      "summaryText": "因為 Pinnacle 較美盤偏主 1.0 分，但觸發「獨贏背離2.2、歐美分歧1.0、異常偏差(先查新聞)」 → 偏向 獨行俠 受讓（+14-75），建議先觀望或查臨場新聞。",
+      "lockedAt": "01/02 09:40",
       "firstLockedAt": "01/01 13:35",
       "firstPickText": "獨行俠 受讓（+15+25）",
       "manualLock": false,
